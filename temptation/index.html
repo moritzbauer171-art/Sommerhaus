@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Tempto: das Wettspiel für 2 bis 6 Leute zu Temptation Island VIP, Staffel 7.">
+<meta name="description" content="TippTation: das Wettspiel für 2 bis 6 Leute zu Temptation Island VIP, Staffel 7.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Tempto">
+<meta name="apple-mobile-web-app-title" content="TippTation">
 <meta name="theme-color" content="#1E0A2A" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1E0A2A" media="(prefers-color-scheme: dark)">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<title>Tempto</title>
+<title>TippTation</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -627,7 +627,7 @@ input[type=text]:focus,input[type=password]:focus{box-shadow:var(--hl),inset 0 0
 .rk .pts small.cur{font-size:13px;font-weight:700;opacity:.75}
 .rkx{padding-bottom:9px}
 
-/* ---------- Tempto: sportsbook layer ---------- */
+/* ---------- TippTation: sportsbook layer ---------- */
 /* wordmark + balance */
 .brand-t{font-family:var(--round);font-style:italic;font-weight:900;text-transform:none;letter-spacing:-.045em;font-size:clamp(42px,12.5vw,56px);line-height:.9;color:#FFF7FC;text-shadow:0 2px 24px rgba(255,170,230,.3);padding-right:.08em}
 .brand-t::after{content:"";display:block;height:5px;width:58%;margin-top:7px;border-radius:3px;background:var(--goldgrad);transform:skewX(-24deg);transform-origin:left}
@@ -972,12 +972,21 @@ body.showing{overflow:hidden}
 .champ b{font-family:var(--round);font-weight:800;text-wrap:balance}
 .mk-stake .ms-l{font-size:14.5px;overflow:visible;hyphens:auto}
 .blitzcard .mk-h h3{white-space:nowrap}
+/* wordmark TippTation */
+.brand-t{font-size:clamp(38px,11.4vw,56px);white-space:nowrap}
+.bt-a{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 14px rgba(244,164,60,.35));padding-left:.04em;margin-left:-.04em}
+body.inleague .brand-t{font-size:clamp(25px,7.5vw,42px)}
+.bt-a{padding-right:.12em;margin-right:-.12em}
+body.inleague .tb-r{flex:1 1 0;min-width:0;justify-content:flex-end}
+body.inleague .tb-r .txbtn{flex:0 0 auto}
+body.inleague .mechip .me-n{min-width:0;flex:0 1 auto}
+body.inleague .mechip .pdot,body.inleague .mechip .me-bal{flex:0 0 auto}
 </style>
 <div class="night-bg" aria-hidden="true"></div>
 <canvas class="night" id="palms" aria-hidden="true"></canvas>
 <canvas class="night" id="glitter" aria-hidden="true"></canvas>
 <div class="wrap">
-  <header class="top"><div class="topbar"><div class="brand"><span class="brand-t">Tempto</span><span class="brand-l">Wetten auf Temptation Island VIP</span></div><span class="mechip" id="me" hidden></span></div><p class="sub" id="sub">VIP · Staffel 7</p></header>
+  <header class="top"><div class="topbar"><div class="brand"><span class="brand-t"><span class="bt-a">Tipp</span>Tation</span><span class="brand-l">Wetten auf Temptation Island VIP</span></div><span class="mechip" id="me" hidden></span></div><p class="sub" id="sub">VIP · Staffel 7</p></header>
   <main id="view"></main>
   <p class="sync" id="sync"><i></i><span></span></p>
 </div>
@@ -1827,7 +1836,7 @@ function requestRender(){ if(inputFocused()){ ui.deferred=true; return; } render
 /* ================= screens: no league ================= */
 function viewWelcome(){
   enter("welcome");
-  return '<section class="welcome"><h2 class="bigtitle2">Willkommen bei Tempto</h2><p class="hint">Das Wettspiel für 2 bis 6 Leute zu „Temptation Island VIP“, Staffel 7. Jede*r wettet auf dem eigenen Handy, wer richtig liegt, räumt den Pott ab.</p></section>'+
+  return '<section class="welcome"><h2 class="bigtitle2">Willkommen bei TippTation</h2><p class="hint">Das Wettspiel für 2 bis 6 Leute zu „Temptation Island VIP“, Staffel 7. Jede*r wettet auf dem eigenen Handy, wer richtig liegt, räumt den Pott ab.</p></section>'+
     '<section class="card"><h3>Neue Liga</h3><p class="hint">Du richtest die Liga ein, öffnest die Folgen, löst die Wetten auf und schickst den anderen den Link.</p><div class="actions"><button class="btn big primary" data-act="go-create">Neue Liga erstellen</button></div></section>'+
     '<section class="card"><h3>Liga beitreten</h3><p class="hint">Du hast einen Link bekommen? Füge ihn hier ein.</p><input type="text" id="joinlink" data-keep autocomplete="off" placeholder="Link hier einfügen" aria-label="Link zur Liga">'+msgs()+'<div class="actions"><button class="btn" data-act="join-link">Beitreten</button></div></section>'+
     '<section class="card"><h3>Erst mal ausprobieren</h3><p class="hint">Spiel eine Demo mit drei ausgedachten Mitspieler*innen, ganz ohne Anmeldung.</p><div class="actions"><button class="btn" data-act="go" data-v="demo">Demo ausprobieren</button></div></section>';
@@ -2067,7 +2076,7 @@ function resolutionCard(f){
 }
 function championCard(){
   var rk=ranking(), w=rk[0], tie=rk.length>1&&total(rk[0])===total(rk[1]), SL=seasonLedger();
-  var out='<div class="champ '+(tie?"tie":"")+' pc '+pcls(w)+'"><span class="fx-crown">'+CROWN_SVG+'</span><b>'+(tie?"Unentschieden an der Spitze!":(w===ME?"Du gewinnst Tempto!":pname(w)+" gewinnt Tempto!"))+'</b><span>mit '+tl(total(w))+'</span></div>'+rankingCard(), sqa=seasonQuestions().filter(seasonWinner);
+  var out='<div class="champ '+(tie?"tie":"")+' pc '+pcls(w)+'"><span class="fx-crown">'+CROWN_SVG+'</span><b>'+(tie?"Unentschieden an der Spitze!":(w===ME?"Du gewinnst TippTation!":pname(w)+" gewinnt TippTation!"))+'</b><span>mit '+tl(total(w))+'</span></div>'+rankingCard(), sqa=seasonQuestions().filter(seasonWinner);
   if(sqa.length) out+='<section class="card"><h3>Langzeitwetten</h3><div class="sum">'+sqa.map(function(q){ var w=seasonWinner(q)||[]; return '<div><span>'+h(q.title)+'</span><span>'+h(q.opts.filter(function(o){ return w.indexOf(o.id)>=0; }).map(function(o){ return o.label; }).join(", ")||"–")+'</span></div>'; }).join("")+'</div>'+
     '<div class="sum">'+players().map(function(pid){ return '<div><span>'+pname(pid)+'</span><span class="ok">'+sgn(SL.pay[pid]||0)+' T$</span></div>'; }).join("")+'</div></section>';
   return out+titlesCard()+'<div class="actions row2">'+abtn("show-replay","Show ansehen","")+abtn("go","Alle Wetten","","table")+'</div>';
@@ -2457,7 +2466,7 @@ function drawShow(){
   S.rev=!(x.k==="q"||x.k==="treu"); S.busy=false;
   if(!host){ host=document.createElement("div"); host.id="show"; document.body.appendChild(host); }
   var lab=S.kind==="how"?(last?"Los geht’s":"Weiter"):(x.k==="intro"?"Los geht’s":(x.k==="q"?"Auflösen":(x.k==="treu"?"Auflösen":(last?"Fertig":"Weiter"))));
-  host.innerHTML='<div class="shw s-'+S.kind+'" role="dialog" aria-modal="true" aria-label="'+(S.kind==="how"?"Kurze Anleitung":"Auflösung "+epName(S.f))+'"><canvas class="shw-cv" aria-hidden="true"></canvas><div class="shw-top"><div class="shw-bars" aria-hidden="true">'+S.slides.map(function(y,i){ return '<i class="'+(i<=S.i?"on":"")+'"></i>'; }).join("")+'</div><div class="shw-hd"><span>'+(S.kind==="how"?"So geht Tempto":epName(S.f)+(S.fin?" · Finale":""))+'</span>'+(last?'':'<button data-act="show-skip">Überspringen</button>')+'</div></div><div class="shw-body k-'+x.k+'"><div class="shw-in">'+slideHtml(x)+'</div></div><div class="shw-foot"><button class="btn big primary" data-act="show-next">'+lab+'</button></div></div>';
+  host.innerHTML='<div class="shw s-'+S.kind+'" role="dialog" aria-modal="true" aria-label="'+(S.kind==="how"?"Kurze Anleitung":"Auflösung "+epName(S.f))+'"><canvas class="shw-cv" aria-hidden="true"></canvas><div class="shw-top"><div class="shw-bars" aria-hidden="true">'+S.slides.map(function(y,i){ return '<i class="'+(i<=S.i?"on":"")+'"></i>'; }).join("")+'</div><div class="shw-hd"><span>'+(S.kind==="how"?"So geht TippTation":epName(S.f)+(S.fin?" · Finale":""))+'</span>'+(last?'':'<button data-act="show-skip">Überspringen</button>')+'</div></div><div class="shw-body k-'+x.k+'"><div class="shw-in">'+slideHtml(x)+'</div></div><div class="shw-foot"><button class="btn big primary" data-act="show-next">'+lab+'</button></div></div>';
   applyTexts(host); try{ document.body.classList.add("showing"); }catch(e){}
   if(x.k==="rank") later(animateRank,700);
 }
@@ -2503,7 +2512,7 @@ function animateRank(){
   later(function(){
     var t=document.getElementById("shw-rt"); if(!t) return;
     var du=l2===ME, nm2=l2?pnameRaw(l2):"";
-    t.textContent=x.fin?(l2?(du?"Du gewinnst Tempto!":nm2+" gewinnt Tempto!"):"Unentschieden an der Spitze!"):(l2===null?"Gleichstand an der Spitze":(l2===l1?(du?"Du bleibst vorn":nm2+" bleibt vorn"):(l1===null?(du?"Du gehst in Führung":nm2+" geht in Führung"):(du?"Du übernimmst die Spitze":nm2+" übernimmt die Spitze"))));
+    t.textContent=x.fin?(l2?(du?"Du gewinnst TippTation!":nm2+" gewinnt TippTation!"):"Unentschieden an der Spitze!"):(l2===null?"Gleichstand an der Spitze":(l2===l1?(du?"Du bleibst vorn":nm2+" bleibt vorn"):(l1===null?(du?"Du gehst in Führung":nm2+" geht in Führung"):(du?"Du übernimmst die Spitze":nm2+" übernimmt die Spitze"))));
     t.className+=" pop"; if((x.fin||l2!==l1)&&l2&&!reduced()) confetti(document.querySelector("#show .shw-cv"),l2);
   },reduced()?0:1000);
 }

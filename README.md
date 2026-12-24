@@ -1,4 +1,4 @@
-# Sommerhaus-Liga & Tempto
+# Sommerhaus-Liga & TippTation
 
 Fantasy-Liga für zwei Personen zur 11. Staffel von „Das Sommerhaus der Stars“ (RTL, 2026).
 
@@ -21,7 +21,7 @@ Fantasy-Liga für zwei Personen zur 11. Staffel von „Das Sommerhaus der Stars�
 
 Settings → Pages → „Deploy from a branch“ → Branch `main`, Ordner `/ (root)` → Save.
 
-## Tempto: Wettspiel zu Temptation Island VIP, Staffel 7
+## TippTation: Wettspiel zu Temptation Island VIP, Staffel 7
 
 **Spielen:** https://moritzbauer171-art.github.io/Sommerhaus/temptation/
 
