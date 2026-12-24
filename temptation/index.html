@@ -781,12 +781,203 @@ body.txmode #view *,body.txmode .top *{cursor:pointer}
 .seg.bz-dur{grid-template-columns:repeat(4,minmax(0,1fr))}
 .blitzsheet .sheet-list{display:flex;flex-direction:column;gap:10px}
 @media (prefers-reduced-motion: reduce){ .blitzsheet.hot .blitzbadge{animation:none} }
+
+/* ---------- one clear next step ---------- */
+.topbar{align-items:center;flex-wrap:nowrap}
+.tb-r{flex-direction:row;align-items:center;gap:8px;min-width:0}
+.tb-r .txbtn{align-self:center}
+body.inleague .brand-l,body.inleague .top .sub{display:none}
+body.inleague .brand-t{font-size:clamp(34px,10vw,46px)}
+body.inleague .brand-t::after{height:4px;margin-top:5px}
+body.inleague .topbar .brand{flex:0 0 auto}
+body.inleague .topbar{justify-content:space-between;gap:10px}
+body.inleague .mechip{max-width:none;min-width:0;flex:0 1 auto}
+body.inleague main{padding-top:14px}
+.demobar{padding:7px 7px 7px 14px;font-size:13.5px;margin:0}
+.demobar b{margin-right:6px}
+.now{gap:10px;padding:20px 18px 18px;background:linear-gradient(160deg,rgba(247,199,102,.13),rgba(247,199,102,0) 55%),var(--glass);box-shadow:var(--hl),inset 0 0 0 1.5px rgba(247,199,102,.42),var(--shadow)}
+.now .bigtitle{font-size:clamp(25px,7vw,30px);line-height:1.12;text-wrap:balance}
+.now .label,.card>.label{margin:0}
+.now .actions{margin-top:4px}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;list-style:none;margin:0 0 4px;padding:0}
+.phases li{font-size:12.5px;font-weight:700;color:var(--muted);border-top:4px solid var(--hair);border-radius:2px;padding-top:6px}
+.phases li.done{border-color:rgba(247,199,102,.55)}
+.phases li.on{border-color:var(--gold);color:var(--gold)}
+.todo{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column}
+.todo li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--hair)}
+.todo.plain li:first-child{border-top:0;padding-top:4px}
+.td-n{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 15px/1 var(--round);color:var(--muted);box-shadow:inset 0 0 0 2px var(--hair)}
+.todo li.on .td-n,.todo.plain .td-n{background:var(--goldgrad);color:#2B1305;box-shadow:none}
+.todo li.ok .td-n{background:var(--good-tint);color:var(--good);box-shadow:none}
+.td-b{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.td-b>b{font-size:16.5px;line-height:1.25;padding-top:5px}
+.td-b>small{color:var(--muted);font-size:14px;margin-top:-5px}
+.td-b>.btn{align-self:flex-start}
+.td-b .num-in>span{font-size:14px;color:var(--muted)}
+.plainlist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.finseg{align-items:center;padding:4px 0}
+.finseg>span{font-weight:650;font-size:15px;min-width:0}
+.finseg small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.finseg .seg{flex:0 0 136px}
+.finseg .seg button[aria-pressed="true"],.bz-dur button[aria-pressed="true"]{background:var(--goldgrad);color:#2B1305}
+.actions.row2{flex-direction:row}
+.actions.row2 .btn{flex:1 1 0;padding-inline:10px}
+.rk .pts{text-align:right;line-height:1.1}
+.rk .pts .ip{display:block;font:600 12px/1.3 var(--font);color:var(--muted);margin-top:1px}
+.gold{color:var(--gold)}
+/* payout on every answer */
+.tile{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}
+.tl-w{font:750 13.5px/1.2 var(--round);color:var(--gold);font-variant-numeric:tabular-nums}
+.tile.on .tl-w{color:#2B1305}
+.tiles.many .tl-w{font-size:12.5px}
+.tiles.many .tile{align-items:flex-start}
+.mk-bet{border-radius:14px;background:rgba(247,199,102,.10);box-shadow:inset 0 0 0 1px rgba(247,199,102,.35)}
+.mk-bet .mk-stake{background:none;box-shadow:none;padding-bottom:2px}
+.ms-win{margin:0;padding:0 12px 10px;font-size:14px;color:var(--muted)}
+.ms-win b{color:var(--gold)}
+.bz-play{display:flex;flex-direction:column;gap:10px}
+.bz-step{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted)}
+.blitzsheet .tile{min-height:62px}
+.blitzsheet .tile .tl-l{font-size:17px}
+/* who bet on what */
+.tafel{gap:4px}
+.tf-q{padding:12px 0;border-top:1px solid var(--hair);display:flex;flex-direction:column;gap:9px}
+.tafel>.mk-t+.tf-q{border-top:0}
+.tafel .mk-t small{font-size:13.5px}
+.tf-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tf-h b{font-size:15.5px;line-height:1.25}
+.tf-o{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:10px;align-items:start}
+.tf-l{font-size:14px;color:var(--muted);padding-top:3px;overflow-wrap:break-word}
+.tf-c{display:flex;flex-wrap:wrap;gap:6px}
+.chip-pc.bet{font-weight:600;gap:4px;max-width:100%;font-size:13px}
+.chip-pc.bet b{font-weight:850}
+.chip-pc.me{background:color-mix(in srgb,var(--pc) 22%,transparent)}
+/* how the last episode went */
+.ers{display:flex;flex-direction:column}
+.er{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair)}
+.er:last-child{border-bottom:0}
+.er-e{font-size:23px;line-height:1;text-align:center}
+.er-n{display:flex;flex-direction:column;min-width:0}
+.er-n b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.er-n small{font-size:13px;color:var(--muted)}
+.er-p{font:800 18px/1 var(--round);color:var(--pc);white-space:nowrap}
+.tsm{display:grid;grid-template-columns:minmax(0,26%) minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--hair);align-items:start}
+.tsm:last-child{border-bottom:0}
+.tsm>b{color:var(--pc);overflow:hidden;text-overflow:ellipsis;padding-top:3px}
+.tsm>span{display:flex;flex-wrap:wrap;gap:6px}
+.tsm-t{font-size:13.5px;padding:4px 10px;border-radius:999px;background:var(--glass-soft)}
+.tsm-t i{font-style:normal;font-weight:800;color:var(--gold)}
+.eppick{flex-wrap:nowrap;overflow-x:auto;padding:2px;margin:0 -2px}
+.eppick .chip{flex:0 0 auto}
+.ansrow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid var(--hair);background:none;color:var(--ink);font:inherit;text-align:left;padding:11px 0;cursor:pointer}
+.ansrow:last-child{border-bottom:0}
+.ansrow span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ansrow small{color:var(--muted);font-size:13px}
+.ansrow b{font-size:16px}
+.ar-e{color:var(--gold);font-weight:650;font-size:14px;flex:0 0 auto}
+/* rules */
+.ex{padding:10px 0;border-bottom:1px solid var(--hair);display:flex;flex-direction:column;gap:2px}
+.ex:last-child{border-bottom:0}
+.ex b{font-size:15.5px}
+.ex span{color:var(--muted);font-size:14.5px}
+.pp{display:flex;flex-direction:column;gap:6px;text-align:left}
+.pp-t{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:650;font-size:15px;margin-bottom:4px}
+.pp-r{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--glass-soft);font-size:14px;color:var(--muted)}
+.pp-r b{color:var(--ink)}
+.pp-r strong{font-weight:700;white-space:nowrap}
+.pp-r.ok{background:rgba(247,199,102,.13);box-shadow:inset 0 0 0 1px rgba(247,199,102,.4)}
+.pp-r.ok strong{color:var(--gold)}
+/* ---------- the show ---------- */
+body.showing{overflow:hidden}
+.shw{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;color:var(--ink);
+  background:radial-gradient(90vmax 60vmax at 50% -12%,#7A2F9B 0%,rgba(122,47,155,0) 62%),radial-gradient(80vmax 50vmax at 50% 116%,#8A3E1C 0%,rgba(138,62,28,0) 60%),linear-gradient(180deg,#2B0D3A 0%,#170920 60%,#12061A 100%);
+  padding:calc(env(safe-area-inset-top,0px) + 12px) max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(18px,env(safe-area-inset-left,0px))}
+.shw-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.shw-top,.shw-body,.shw-foot{width:100%;max-width:560px;margin-inline:auto;position:relative}
+.shw-bars{display:flex;gap:5px}
+.shw-bars i{flex:1 1 0;height:4px;border-radius:2px;background:rgba(255,255,255,.2)}
+.shw-bars i.on{background:var(--gold)}
+.shw-hd{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:700;font-size:14.5px;color:var(--muted)}
+.shw-hd button{border:0;background:none;color:var(--muted);font:600 14.5px/1 var(--font);padding:12px 0 12px 12px;cursor:pointer}
+.shw-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex}
+.shw-in{margin:auto 0;width:100%;padding:10px 2px 18px;display:flex;flex-direction:column;gap:12px}
+.shw-in p{margin:0;color:var(--muted);font-size:16.5px;line-height:1.45}
+.shw .label{margin:0}
+.shw-t{font:800 clamp(27px,7.8vw,36px)/1.1 var(--round);letter-spacing:-.025em;margin:0;text-wrap:balance}
+.shw-big{font:900 clamp(56px,18vw,92px)/.95 var(--round);letter-spacing:-.05em;font-style:italic;margin:0}
+.shw-c{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.shw-pile{display:flex;justify-content:center;padding:6px 0 0 14px}
+.shw-pile .gcoin{width:44px;height:44px;margin-left:-14px;animation:coinDrop .55s cubic-bezier(.3,1.5,.5,1) both}
+.shw-pile .gcoin:nth-child(2n){margin-top:-10px}
+.shw-pile .gcoin:nth-child(1){animation-delay:.1s}.shw-pile .gcoin:nth-child(2){animation-delay:.18s}.shw-pile .gcoin:nth-child(3){animation-delay:.26s}.shw-pile .gcoin:nth-child(4){animation-delay:.34s}.shw-pile .gcoin:nth-child(5){animation-delay:.42s}.shw-pile .gcoin:nth-child(6){animation-delay:.5s}.shw-pile .gcoin:nth-child(7){animation-delay:.58s}
+@keyframes coinDrop{from{transform:translateY(-46vh);opacity:0}to{transform:none;opacity:1}}
+.shw-pot{color:var(--gold)!important;font-weight:750}
+.shw-opts{display:flex;flex-direction:column;gap:7px}
+.so{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border-radius:14px;background:rgba(255,236,255,.07);box-shadow:inset 0 0 0 1px var(--hair)}
+.so-l{font-weight:700;font-size:16.5px;line-height:1.2;flex:1 1 auto;min-width:0}
+.so-l small{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-top:2px}
+.so-c{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;flex:0 1 auto;max-width:62%}
+.so.hl{background:rgba(247,199,102,.28);box-shadow:inset 0 0 0 2px var(--gold)}
+.so.win{background:var(--goldgrad);box-shadow:0 10px 30px rgba(244,164,60,.4);color:#2B1305}
+.so.win .chip-pc{background:#2B1305;box-shadow:none}
+.so.win .so-l small{color:#5B3410}
+.so.lose{opacity:.42}
+.so-r{font:800 17px/1 var(--round);color:var(--muted);white-space:nowrap}
+.so-r.ok{color:#2B1305}
+.shw-res{display:flex;flex-direction:column;gap:6px;min-height:92px;font-size:16px;color:var(--muted)}
+.shw-res>*{animation:fxFade .35s ease both}
+.shw-m{font:800 25px/1.15 var(--round);letter-spacing:-.02em;color:var(--ink)}
+.shw-m.good{color:var(--good)}
+.shw-m.bad{color:var(--exit)}
+.shw-win{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.shw-titles{display:flex;flex-direction:column;gap:9px}
+.tt{display:grid;grid-template-columns:50px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:rgba(255,236,255,.07);box-shadow:inset 0 0 0 1.5px var(--pc);animation:ttIn .5s cubic-bezier(.2,1.2,.3,1) both}
+.tt-e{font-size:36px;line-height:1;text-align:center}
+.tt-b{display:flex;flex-direction:column;gap:1px;min-width:0}
+.tt-b small{color:var(--pc);font-weight:750;font-size:14px}
+.tt-b b{font:800 20px/1.15 var(--round);letter-spacing:-.015em}
+.tt-b span{color:var(--muted);font-size:14px}
+@keyframes ttIn{from{transform:translateY(26px) scale(.94);opacity:0}to{transform:none;opacity:1}}
+.shw-rank{position:relative;margin-top:6px}
+.sr{position:absolute;left:0;right:0;top:0;height:54px;display:grid;grid-template-columns:26px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:0 14px;border-radius:16px;background:#3A1650;box-shadow:inset 0 0 0 1px var(--hair)}
+.sr.go{transition:transform .95s cubic-bezier(.5,0,.2,1)}
+.sr.lead{box-shadow:inset 0 0 0 2px var(--gold),0 10px 26px rgba(0,0,0,.35);z-index:1}
+.sr-p{font:800 17px/1 var(--round);color:var(--muted)}
+.sr.lead .sr-p{color:var(--gold)}
+.sr-n{font-weight:700;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-d{font:750 14px/1 var(--round);opacity:0;color:var(--muted)}
+.sr.go .sr-d{opacity:1;transition:opacity .4s .3s}
+.sr-d.up{color:var(--good)}.sr-d.dn{color:var(--exit)}
+.sr-b{font:800 20px/1 var(--round);color:var(--pc);min-width:70px;text-align:right;font-variant-numeric:tabular-nums}
+.shw-t.pop{animation:popIn .5s cubic-bezier(.2,1.4,.3,1)}
+@keyframes popIn{0%{transform:scale(.9);opacity:.2}100%{transform:none;opacity:1}}
+.shw.s-how .shw-in{gap:16px}
+.shw-pic{min-height:230px;display:flex;flex-direction:column;justify-content:center}
+.card.mini{pointer-events:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.card.mini .tile{cursor:default}
+.blitzmini{box-shadow:var(--hl),inset 0 0 0 2px rgba(255,225,90,.65),0 0 40px rgba(255,180,40,.25)}
+.blitzmini .livehead{margin:0}
+@media (prefers-reduced-motion:reduce){.shw-pile .gcoin,.tt,.shw-t.pop,.shw-res>*{animation:none}.sr.go{transition:none}}
+.tok{font-size:14px;text-align:center}
+.bolt{width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.3em;flex:0 0 auto}
+.blitzbadge .bolt{margin-right:0;vertical-align:0}
+.gcoin{display:block;width:46px;height:46px;border-radius:50%;margin-left:-14px;background:radial-gradient(circle at 34% 30%,#FFF3CC 0 12%,#F8C95C 38%,#D2922A 78%,#A86A12 100%);box-shadow:inset 0 0 0 2px rgba(110,64,6,.55),inset 0 0 0 6px rgba(255,236,170,.35),0 4px 10px rgba(0,0,0,.4)}
+.fx-card b{font-family:var(--round);font-weight:800}
+.fx-kicker{text-wrap:balance}
+.stepper b{white-space:nowrap}
+.shw-body{max-width:none;width:auto;align-self:stretch;margin-inline:calc(-1*max(18px,env(safe-area-inset-left,0px)));padding-inline:max(18px,env(safe-area-inset-left,0px))}
+.shw-in{max-width:560px;margin-inline:auto}
+.mk-stake .ms-l{white-space:normal;line-height:1.2}
+.champ{align-items:center}
+.champ b{font-family:var(--round);font-weight:800;text-wrap:balance}
+.mk-stake .ms-l{font-size:14.5px;overflow:visible;hyphens:auto}
+.blitzcard .mk-h h3{white-space:nowrap}
 </style>
 <div class="night-bg" aria-hidden="true"></div>
 <canvas class="night" id="palms" aria-hidden="true"></canvas>
 <canvas class="night" id="glitter" aria-hidden="true"></canvas>
 <div class="wrap">
-  <header class="top"><div class="topbar"><div class="brand"><span class="brand-t">Tempto</span><span class="brand-l">Wetten auf Temptation Island VIP, Staffel 7</span></div><span class="mechip" id="me" hidden></span></div><p class="sub" id="sub">VIP · Staffel 7</p></header>
+  <header class="top"><div class="topbar"><div class="brand"><span class="brand-t">Tempto</span><span class="brand-l">Wetten auf Temptation Island VIP</span></div><span class="mechip" id="me" hidden></span></div><p class="sub" id="sub">VIP · Staffel 7</p></header>
   <main id="view"></main>
   <p class="sync" id="sync"><i></i><span></span></p>
 </div>
@@ -802,6 +993,7 @@ var PUBLIC_URL="https://moritzbauer171-art.github.io/Sommerhaus/temptation/";
 var FIRST_EP="2026-10-12";
 var MAX_PLAYERS=6;
 var LS="temptation-liga";
+var BOLT='<svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1 4 13.6h6.2L8.6 23 20 9.4h-6.8z" fill="currentColor"/></svg>';
 var WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
 var COUPLES=[
   ["c1","Gloria & Micha",["gloria","Gloria","Gloria Schwesinger"],["micha","Micha","Micha Scherer"]],
@@ -811,17 +1003,17 @@ var COUPLES=[
 ];
 var TEMPTERS=[["Veysel",33,"m"],["Lukasz",31,"m"],["Bless",26,"m"],["Timo",24,"m"],["Emanuel",24,"m"],["Jerry",31,"m"],["Simon",25,"m"],["Samuel",26,"m"],["Chris",29,"m"],["Frederik",29,"m"],["Sergej",27,"m"],["David",27,"m"],
   ["Chayenne",22,"w"],["Jasmin",22,"w"],["Deniz",24,"w"],["Mara",22,"w"],["Saskia-Alina",29,"w"],["Jana",26,"w"],["Bella",25,"w"],["Selina",20,"w"],["Nina",21,"w"],["Angelina",28,"w"],["Saskia H.",27,"w"]];
-var DEF_BETS={start:100,ep:25,season:30,treu:5,blitz:10};
-var BLITZ_PRESETS=["Gibt es in den nächsten 10 Minuten einen Kuss?","Fließen gleich Tränen?","Kommt heute noch ein Lagerfeuer?","Wird gleich jemand eifersüchtig?"];
+var DEF_BETS={start:100,ep:25,season:30,treu:5,blitz:10,epn:25,fin:50,bzn:3}; /* bzn = blitz bets per player and episode; */ /* ep = cap of the episode that is open now (the server reads it), epn = normal episode, fin = finale */
+var FINALE_EP=13;
+var BLITZ_PRESETS=["Gibt es in den nächsten 10 Minuten einen Kuss?","Fließen gleich Tränen?","Kommt heute noch ein Lagerfeuer?","Wird gleich jemand eifersüchtig?","Verlässt gleich jemand wütend die Runde?"];
 var BLITZ_DUR=[30,60,120,300];
-var BET_LIM={start:[10,1000,10],ep:[1,500,5],season:[0,500,5],treu:[0,50,1],blitz:[1,100,1]};
-var LIVE_PRESETS=["Gibt es in den nächsten 10 Minuten einen Kuss?","Fließen beim nächsten Lagerfeuer Tränen?","Gibt es heute noch eine gemeinsame Nacht?","Verlässt jemand wütend das Lagerfeuer?"];
+var BET_LIM={start:[10,1000,10],ep:[1,500,5],season:[0,500,5],treu:[0,50,1],blitz:[1,100,1],epn:[1,500,5],fin:[1,500,5],bzn:[0,10,1]};
 var EP_STATES=["open","live","review","done"];
 var CROWN_SVG='<svg viewBox="-4 -2 72 52" aria-hidden="true"><path d="M6 40 L2 12 L18 24 L32 4 L46 24 L62 12 L58 40 Z" fill="currentColor"/><rect x="6" y="41" width="52" height="6" rx="2" fill="currentColor"/><circle cx="2" cy="12" r="3.5" fill="currentColor"/><circle cx="32" cy="4" r="3.5" fill="currentColor"/><circle cx="62" cy="12" r="3.5" fill="currentColor"/></svg>';
 
 /* ================= helpers ================= */
 function h(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
-function sgn(n){ return n>0?"+"+n:String(n); }
+function sgn(n){ return n>0?"+"+n:(n<0?"−"+(-n):"0"); }
 function copyObj(o){ var r={}; Object.keys(o).forEach(function(k){ r[k]=o[k]; }); return r; }
 function rnd(){ try{ var a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]/4294967296; }catch(e){ return Math.random(); } }
 function makeCode(n){ var a="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789", out=""; for(var i=0;i<(n||22);i++) out+=a[Math.floor(rnd()*a.length)]; return out; }
@@ -911,10 +1103,11 @@ function normalizeMain(raw){
       qs:normSnap(e.qs),res:(function(){ var o={}; Object.keys(rs).forEach(function(k){ if(k==="untreu"||k==="treuDone") return; var x=rs[k]; if(typeof x==="string") o[k]=[x]; else if(Array.isArray(x)&&x.length) o[k]=x.map(String).slice(0,20); }); return o; })(),
       tr:{untreu:(Array.isArray(e.tr&&e.tr.untreu)?e.tr.untreu:(Array.isArray(rs.untreu)?rs.untreu:[])).map(String).slice(0,20),done:!!((e.tr&&e.tr.done)||rs.treuDone)},
       custom:Array.isArray(e.custom)?e.custom.filter(function(q){ return q&&q.id&&Array.isArray(q.opts); }).map(normQ):[],
-      live:Array.isArray(e.live)?e.live.filter(function(q){ return q&&q.id&&Array.isArray(q.opts); }).map(function(q){ var r=normQ(q); r.state=["open","closed","done"].indexOf(q.state)>=0?q.state:"closed"; return r; }):[]};
+      live:Array.isArray(e.live)?e.live.filter(function(q){ return q&&q.id&&Array.isArray(q.opts); }).map(function(q){ var r=normQ(q); r.state=["open","closed","done"].indexOf(q.state)>=0?q.state:"closed"; if(q.box) r.box=true; return r; }):[]};
   });
   if(raw.rules){
     if(raw.rules.bets && (raw.v|0)>=4) Object.keys(DEF_BETS).forEach(function(k){ var x=raw.rules.bets[k]; if(typeof x==="number"&&isFinite(x)) d.rules.bets[k]=Math.max(BET_LIM[k][0],Math.min(BET_LIM[k][1],Math.round(x))); });
+    if(raw.rules.bets && (raw.v|0)>=4 && typeof raw.rules.bets.epn!=="number"){ d.rules.bets.epn=d.rules.bets.ep; d.rules.bets.fin=Math.min(BET_LIM.fin[1],d.rules.bets.ep*2); }
   }
   if(Array.isArray(raw.removed)) d.removed=raw.removed.filter(function(x){ return typeof x==="string"; });
   if(raw.sres && typeof raw.sres==="object") Object.keys(raw.sres).forEach(function(k){ var x=raw.sres[k]; if(typeof x==="string") d.sres[k]=[x]; else if(Array.isArray(x)&&x.length) d.sres[k]=x.map(String).slice(0,20); });
@@ -923,7 +1116,7 @@ function normalizeMain(raw){
   d.sqs=normSnap(raw.sqs);
   if(Array.isArray(raw.blitz)) d.blitz=raw.blitz.filter(function(b){ return b&&b.id&&Array.isArray(b.opts); }).slice(-200).map(function(b){
     return {id:String(b.id).replace(/[^0-9]/g,"").slice(0,4)||"0",q:String(b.q||"").slice(0,100),opts:b.opts.filter(function(o){ return o&&o.id; }).slice(0,14).map(function(o){ return {id:String(o.id).slice(0,30),label:String(o.label||"").slice(0,40)}; }),
-      until:typeof b.until==="number"&&isFinite(b.until)?b.until:null,at:typeof b.at==="number"?b.at:0,state:["open","closed","done"].indexOf(b.state)>=0?b.state:"closed",win:Array.isArray(b.win)&&b.win.length?b.win.map(String):null};
+      until:typeof b.until==="number"&&isFinite(b.until)?b.until:null,at:typeof b.at==="number"?b.at:0,f:b.f>=1?b.f|0:null,by:typeof b.by==="string"?b.by.slice(0,40):null,src:typeof b.src==="string"?b.src.slice(0,60):null,state:["open","closed","done"].indexOf(b.state)>=0?b.state:"closed",win:Array.isArray(b.win)&&b.win.length?b.win.map(String):null};
   });
   if(raw.texts && typeof raw.texts==="object") Object.keys(raw.texts).slice(0,600).forEach(function(k){ var x=raw.texts[k]; if(typeof x==="string" && k.length<=400) d.texts[k]=x.slice(0,400); });
   if(raw.rules && typeof raw.rules.treuOn==="boolean") d.rules.treuOn=raw.rules.treuOn;
@@ -986,7 +1179,9 @@ function isAdmin(){ return !!ui.adminOk; }
 function personById(id){ for(var i=0;i<main.persons.length;i++) if(main.persons[i].id===id) return main.persons[i]; return null; }
 function ep(f){ return main.episodes[f]||null; }
 function epNums(){ return Object.keys(main.episodes).map(Number).sort(function(a,b){ return a-b; }); }
-function closed(f){ var e=ep(f); return !!e && (e.status==="review"||e.status==="done"); }
+function closed(f){ var e=ep(f); return !!e && e.status==="done"; } /* only now money moves: until then nobody sees results */
+function inReview(f){ var e=ep(f); return !!e && (e.status==="review"||e.status==="done"); }
+function applyCap(){ var c=curEp(), b=main.rules.bets; b.ep=(c&&ep(c).finale)?Math.max(b.fin,b.epn):b.epn; }
 function curEp(){ var ns=epNums(); for(var i=0;i<ns.length;i++) if(main.episodes[ns[i]].status!=="done") return ns[i]; return null; }
 function lastDone(){ var l=null; epNums().forEach(function(n){ if(main.episodes[n].status==="done") l=n; }); return l; }
 function nextToOpen(){ var ns=epNums(); return ns.length?ns[ns.length-1]+1:(main.start||tvNext()); }
@@ -1013,7 +1208,7 @@ function epQuestions(f){
   C.q[f]=qs; return qs;
 }
 function qWinners(f,q){
-  if(!closed(f)) return null;
+  if(!inReview(f)) return null;
   if(q.custom) return Array.isArray(q.custom.win)&&q.custom.win.length?q.custom.win:null;
   var a=ep(f).res[q.id]; return a&&a.length?a:null;
 }
@@ -1025,7 +1220,8 @@ function resolveSteps(f){
   epQuestions(f).forEach(function(q){ if(hasPot("bet",f+":"+q.id)) steps.push({k:"q",q:q}); });
   if(treuPicks(f).length) steps.push({k:"treu"});
   e.live.forEach(function(l){ if(hasPot("live",f+":"+l.id)) steps.push({k:"live",l:l}); });
-  steps.push({k:"finale"});
+  (main.blitz||[]).forEach(function(b){ if(hasPot("blitz",b.id) && !blitzOpen(b) && (b.state!=="done"||(ui.rbz||[]).indexOf(b.id)>=0)) steps.push({k:"blitz",b:b}); });
+  if(f>=10||e.finale) steps.push({k:"finale"});
   if(e.finale) seasonQuestions().forEach(function(q){ if(hasPot("season",q.id)) steps.push({k:"season",q:q}); });
   steps.push({k:"sum"});
   return steps;
@@ -1035,6 +1231,7 @@ function stepOpen(f,st){
   if(st.k==="q") return qWinners(f,st.q)===null;
   if(st.k==="treu") return !e.tr.done;
   if(st.k==="live") return st.l.state!=="done";
+  if(st.k==="blitz") return st.b.state!=="done";
   if(st.k==="season") return seasonWinner(st.q)===null;
   return false;
 }
@@ -1131,6 +1328,35 @@ function blitzLedger(){
     Object.keys(r.pay).forEach(function(pid){ out.pay[pid]=(out.pay[pid]||0)+r.pay[pid]; });
   });
   C.bz=out; return out;
+}
+function openBox(){ var f=curEp(), e=f&&ep(f); return e&&e.status==="live"?e.live.filter(function(l){ return l.box&&l.state==="open"; })[0]||null:null; }
+function boxAsks(pid){ /* requests of a player that did not become a bet yet */
+  var f=curEp(), out=[]; if(!f) return out;
+  entries.forEach(function(r){ var m=/^live:(\d+):(\d+)$/.exec(r.key); if(r.player!==pid||!m||+m[1]!==f||!r.data||!r.data.ask) return; var src=pid+":"+m[1]+":"+m[2]; if(!(main.blitz||[]).some(function(b){ return b.src===src; })) out.push({src:src,ask:r.data.ask,n:m[2],at:r.at}); });
+  return out;
+}
+function blitzUsed(pid,f){ return (main.blitz||[]).filter(function(b){ return b.by===pid&&b.f===f; }).length; }
+function blitzTokens(){ var f=curEp(); return f?Math.max(0,main.rules.bets.bzn-blitzUsed(ME,f)-boxAsks(ME).length):0; }
+function canBlitz(){ if(!main||!ME) return false; if(isAdmin()) return main.phase==="season"; return !!openBox()&&blitzTokens()>0&&!boxAsks(ME).length; }
+function cleanAsk(a){
+  if(!a||typeof a!=="object") return null; var seen={}, q=String(a.q||"").trim().slice(0,100);
+  var opts=(Array.isArray(a.opts)?a.opts:[]).filter(function(o){ var id=o&&cleanId(o.id); if(!id||!o.label||seen[id]) return false; seen[id]=1; return true; }).slice(0,14).map(function(o){ return {id:cleanId(o.id),label:String(o.label).slice(0,40)}; });
+  return q.length>=3&&opts.length>=2?{q:q,opts:opts,dur:BLITZ_DUR.indexOf(a.dur)>=0?a.dur:60}:null;
+}
+function addBlitz(q,opts,dur,by,src){
+  var id=String((main.blitz||[]).reduce(function(mx,x){ return Math.max(mx,+x.id||0); },0)+1);
+  main.blitz=main.blitz||[]; main.blitz.push({id:id,q:q.slice(0,100),opts:opts,until:srvNow()+dur*1000,at:srvNow(),f:curEp(),by:by,src:src||null,state:"open",win:null}); return id;
+}
+function serveBox(){ /* admin's phone: collect requests, keep one box open */
+  if(!main||!isAdmin()||mainBusy()||net.mainFailed||main.phase!=="season") return;
+  var f=curEp(), e=f&&ep(f), ch=false; if(!e||e.status!=="live") return;
+  players().forEach(function(pid){ if(pid===ME) return; boxAsks(pid).forEach(function(a){
+    var ok=cleanAsk(a.ask); if(!ok||blitzUsed(pid,f)>=main.rules.bets.bzn) return;
+    addBlitz(ok.q,ok.opts,ok.dur,pid,a.src); ch=true; }); });
+  var bx=openBox();
+  if(bx&&entries.some(function(r){ return r.player!==ME&&r.key==="live:"+f+":"+bx.id; })){ bx.state="closed"; bx=null; ch=true; }
+  if(!bx&&main.rules.bets.bzn>0){ var nid=e.live.reduce(function(mx,x){ return Math.max(mx,+x.id||0); },0)+1; if(nid<=99){ e.live.push({id:String(nid),q:"",opts:[],win:null,state:"open",box:true}); ch=true; } }
+  if(ch) commitQuiet();
 }
 function blitzLeft(id){ var mine=E[ME]&&E[ME].blitz[id], saved=mine&&mine.stake?sumStakes(mine.stake):0; return Math.max(0,Math.min(main.rules.bets.blitz,cash(ME)+saved)); }
 function money(){
@@ -1230,14 +1456,16 @@ function dBotSlip(db,pid,f){
   var amt=av?Math.max(Math.min(5,av),Math.round(av*(0.4+0.5*rnd()))):0;
   dPut(db,pid,"bet:"+f,{stakes:amt?dSpread(amt,qs):{},treu:pool.length&&rnd()<0.9?dPick(pool):null});
 }
-function dLiveLeft(db,pid,f){ return Math.max(0,Math.min(dBud(db.data,"ep",25)-dEpUsed(db,pid,f),dCash(db,pid))); }
-function dBotLive(db,pid,f,l){
-  var left=dLiveLeft(db,pid,f); if(left<=0) return;
-  var stake={}; stake[dPick(l.opts).id]=1+Math.floor(rnd()*Math.min(3,left));
-  dPut(db,pid,"live:"+f+":"+l.id,{stake:stake});
+
+
+function dBotAsk(db,now){
+  var d=db.data, f=Object.keys(d.episodes||{}).filter(function(k){ return d.episodes[k].status==="live"; })[0], e=f&&d.episodes[f]; if(!e) return;
+  db.ask=db.ask||{}; if(!db.ask[f]){ db.ask[f]=now+7000; return; } if(db.ask[f]===1||now<db.ask[f]||(d.blitz||[]).some(function(b){ return b.state!=="done"; })) return;
+  var bx=(e.live||[]).filter(function(l){ return l.box&&l.state==="open"; })[0]; if(!bx) return;
+  db.ask[f]=1; dPut(db,dPick(DEMO_BOTS)[0],"live:"+f+":"+bx.id,{stake:{},ask:{q:dPick(BLITZ_PRESETS),opts:[{id:"ja",label:"Ja"},{id:"nein",label:"Nein"}],dur:60}}); dSave();
 }
 function dBots(db){
-  var now=Date.now(); if(now<(db.nextBot||0)) return;
+  var now=Date.now(); dBotAsk(db,now); if(now<(db.nextBot||0)) return;
   var d=db.data, bots=DEMO_BOTS.map(function(b){ return b[0]; }).filter(function(b){ return db.players[b] && (d.removed||[]).indexOf(b)<0; });
   var acted=false, act=function(){ acted=true; db.nextBot=now+600+Math.floor(rnd()*900); dSave(); };
   var ob=(d.blitz||[]).filter(function(b){ return b.state==="open" && (typeof b.until!=="number"||Date.now()<b.until-1500); });
@@ -1256,16 +1484,6 @@ function dBots(db){
   Object.keys(d.episodes).forEach(function(f){
     if(acted) return; var e=d.episodes[f];
     if(e.status==="open"){ var bb=bots.filter(function(b){ return !dEnt(db,b,"bet:"+f); })[0]; if(bb){ dBotSlip(db,bb,+f); act(); } }
-    else if(e.status==="live"){
-      db.skip=db.skip||{};
-      (e.live||[]).forEach(function(l){
-        if(acted||l.state!=="open") return;
-        var bl=bots.filter(function(b){ return !dEnt(db,b,"live:"+f+":"+l.id) && !db.skip[f+":"+l.id+":"+b]; })[0];
-        if(!bl) return;
-        if(rnd()<0.8) dBotLive(db,bl,+f,l); else db.skip[f+":"+l.id+":"+bl]=1;
-        act();
-      });
-    }
   });
 }
 /* fake server */
@@ -1357,17 +1575,16 @@ function dBuildMid(db,me){
     var e=d.episodes[f]={status:"open",finale:false,qs:buildQs(d,"ep",f),res:{},tr:{untreu:[],done:false},custom:[],live:[]};
     if(f===2) e.custom.push({id:"demo1",q:"Wer bekommt das Gruppendate?",opts:[{id:"o0",label:"Gloria"},{id:"o1",label:"Tara"},{id:"o2",label:"Carina"}],win:null});
     d.order.forEach(function(pid){ dBotSlip(db,pid,f); });
-    e.status="live"; e.live.push({id:"1",q:LIVE_PRESETS[f-1],opts:[{id:"o0",label:"Ja"},{id:"o1",label:"Nein"}],win:null,state:"open"});
-    d.order.forEach(function(pid){ dBotLive(db,pid,f,e.live[0]); });
+    d.blitz.push({id:String(f),q:BLITZ_PRESETS[f-1],opts:[{id:"ja",label:"Ja"},{id:"nein",label:"Nein"}],until:Date.now()-60000,at:Date.now()-120000,f:f,state:"done",win:[dPick(["ja","nein"])]});
+    d.order.forEach(function(pid){ if(rnd()<0.8){ var bs={}; bs[dPick(["ja","nein"])]=1+Math.floor(rnd()*5); dPut(db,pid,"blitz:"+f,{stake:bs}); } });
     var picks=[]; dRows(db).forEach(function(r){ if(r.key==="bet:"+f && r.data.treu && picks.indexOf(r.data.treu)<0) picks.push(r.data.treu); });
     var rr=dRandRes(d,f,picks); e.res=rr.res; e.tr=rr.tr;
-    e.live[0].state="done"; e.live[0].win=[dPick(["o0","o1"])];
     e.custom.forEach(function(c){ c.win=[dPick(c.opts).id]; });
     e.status="done";
   });
   d.updated=Date.now(); db.version=3;
 }
-function dropCodeKeys(c){ if(!c) return; ["me","secret","isadmin","cache","demo"].forEach(function(k){ lsSet(LS+":"+k+":"+c,null); }); }
+function dropCodeKeys(c){ if(!c) return; ["me","secret","isadmin","cache","demo","shown","bzseen","latehint"].forEach(function(k){ lsSet(LS+":"+k+":"+c,null); }); }
 function demoStart(mode){
   var myName=(main&&ME&&prof(ME)&&!isDemo())?prof(ME).name:"Ich";
   var code=DEMO_PRE+makeCode(16), me="pdemo"+makeCode(8), sec=dSecret(), d=defaultMain(), t0=Date.now()-60000;
@@ -1379,19 +1596,20 @@ function demoStart(mode){
   if(mode==="mid") dBuildMid(db,me);
   if(isDemo()){ dropCodeKeys(CODE); } else lsSet(LS+":predemo",CODE||"");
   DDB=db; dSave();
-  setCode(code); setMe(me,sec,true);
-  ui.screen="home"; ui.key=""; ui.liveSeen=[]; ui.lastLead=undefined;
-  ui.flash=mode==="mid"?"Demo gestartet: Zwei Folgen sind gespielt. Öffne jetzt Folge 3.":"Demo gestartet: Paula, Kenan und Lotte sind schon da. Gib deinen Langzeitschein ab und starte die Saison.";
+  if(mode==="mid") lsSet(LS+":shown:"+code,'{"2":"*"}');
+  setCode(code); setMe(me,sec,true); closeShow();
+  ui.screen="home"; ui.key=""; ui.lastLead=undefined;
+  ui.flash=mode==="mid"?"Demo gestartet: Zwei Folgen sind schon gespielt.":"Demo gestartet: Paula, Kenan und Lotte sind schon da.";
   render(); goTop(); pull();
 }
 function demoEnd(){
   dropCodeKeys(CODE); DDB=null; net.pend={}; net.pots={};
   var prev=lsGet(LS+":predemo"); lsSet(LS+":predemo",null);
-  ui.screen="home"; ui.key=""; ui.liveSeen=[]; ui.lastLead=undefined;
+  ui.screen="home"; ui.key=""; ui.lastLead=undefined; closeShow();
   if(prev){ setCode(prev); ui.flash="Demo beendet. Du bist wieder in deiner Liga."; render(); goTop(); pull(); }
   else { lsSet(LS+":code",null); CODE=null; main=null; ME=null; SECRET=null; entries=[]; try{ history.replaceState(null,"",location.pathname); }catch(x){} render(); goTop(); }
 }
-function demoBar(){ return '<div class="demobar" role="note"><span><b>Demo</b> mit Paula, Kenan und Lotte. Nichts davon zählt, alles bleibt auf diesem Handy.</span><button class="btn sm" data-act="demo-end">Beenden</button></div>'; }
+function demoBar(){ return '<div class="demobar" role="note"><span><b>Demo</b> Nichts davon zählt.</span><button class="btn sm" data-act="demo-end">Beenden</button></div>'; }
 function viewDemo(){
   enter("demo");
   return flowHead("home","Demo")+'<h2 class="q">Demo ausprobieren</h2><p class="hint">Spiel die Liga mit drei ausgedachten Mitspieler*innen durch. Paula, Kenan und Lotte setzen und wetten von selbst, du bist Admin. Alles bleibt auf diesem Handy'+(CODE&&!isDemo()?', deine echte Liga bleibt unberührt':'')+'.</p>'+
@@ -1449,11 +1667,12 @@ function pull(){
     var stk=res.stk||{}; if(JSON.stringify(stk)!==JSON.stringify(net.stk||{})){ net.stk=stk; changed=true; }
     var odds=res.odds||{}; if(JSON.stringify(odds)!==JSON.stringify(net.odds||{})){ net.odds=odds; changed=true; }
     if(typeof res.now==="number") net.skew=res.now-Date.now();
-    if(main && ui.adminOk && !mainBusy() && !net.mainFailed){ CACHE=null; var po=payoutDone(); if((res.data&&(res.data.v|0)<3) || !sameMap(po,main.payout)){ main.payout=po; commitMain(); changed=false; } }
+    if(main && ui.adminOk && !mainBusy() && !net.mainFailed){ CACHE=null; var po=payoutDone(); if((res.data&&(res.data.v|0)<3) || !sameMap(po,main.payout)){ main.payout=po; commitQuiet(); changed=false; } }
     saveCache();
     if(net.mode!=="online") setNet("online");
     flushPend();
     if(net.mainFailed && !mainBusy()) flushMain();
+    CACHE=null; serveBox();
     if(changed){ CACHE=null; requestRender(); }
   },function(){ net.pulling=false; setNet("offline"); });
 }
@@ -1478,6 +1697,7 @@ function commitMain(){
   main.updated=Date.now(); CACHE=null; saveCache(); render();
   clearTimeout(net.mainTimer); net.mainTimer=setTimeout(flushMain,300);
 }
+function commitQuiet(){ main.updated=Date.now(); CACHE=null; saveCache(); requestRender(); clearTimeout(net.mainTimer); net.mainTimer=setTimeout(flushMain,300); } /* background change: never interrupts typing */
 function flushMain(){
   clearTimeout(net.mainTimer); net.mainTimer=null;
   if(main && ui.adminOk){ CACHE=null; main.payout=payoutDone(); }
@@ -1510,20 +1730,33 @@ function stepper(act,key,val){ return '<div class="stepper"><button data-act="'+
 function plainStepper(act,val,label){ return '<div class="stepper"><button data-act="'+act+'" data-d="-1" aria-label="Weniger">−</button><b>'+h(label||val)+'</b><button data-act="'+act+'" data-d="1" aria-label="Mehr">+</button></div>'; }
 function chip(pid,extra,cls){ return '<span class="chip-pc '+pcls(pid)+(cls?" "+cls:"")+'"><span class="pdot"></span>'+pname(pid)+(extra?" "+h(extra):"")+'</span>'; }
 function oddsFor(kind,key){ var o=net.odds&&net.odds[kind]; return (o&&o[key])||null; }
-function quoteStr(T,S){ return S>0&&T>0?quote(T,S):"–"; }
+/* what a stake would pay right now. x={pot,odds,saved,draft,multi}; without the split per answer only the upper limit is known */
+function winEst(x,o,n){
+  var sv=x.saved||{}, dr=x.draft||{}, others=x.pot-sumStakes({a:sv}), T=others+sumStakes({a:dr})-(dr[o]|0)+n;
+  if(n<=0||others<=0) return null;
+  if(!x.odds) return {w:T,upto:true};
+  return {w:Math.floor(T*n/Math.max(n,(x.odds[o]|0)-(sv[o]|0)+n)),upto:!!x.multi};
+}
+function winTxt(n,w){ return n+" → "+(w.upto?"bis ":"")+w.w+" T$"; }
+function winLine(w){ return w?"Stimmt’s, bekommst du "+(w.upto?"bis zu ":"aktuell ")+"<b>"+tl(w.w)+"</b>.":"Noch ist sonst niemand im Pott. Du bekämst nur deinen Einsatz zurück."; }
+function savedStakes(scope,qid){ var me=E[ME]||{}, f=curEp(); if(scope==="blitz"){ var b=(me.blitz||{})[qid]; return (b&&b.stake)||{}; } var src=scope==="season"?me.season:(me.bets||{})[f]; return (src&&src.stakes&&src.stakes[qid])||{}; }
+function tilesFor(scope,q,mine,x){
+  var ref=Math.min(stepSize(),ui.leftNow>0?ui.leftNow:stepSize());
+  return '<div class="tiles'+(q.opts.length>4?" many":"")+'">'+q.opts.map(function(o){ var st=mine[o.id]|0, n=st||ref, w=winEst(x,o.id,n);
+      return '<button class="tile'+(st?" on":"")+'" data-act="tile" data-s="'+scope+'" data-q="'+h(q.id)+'" data-v="'+h(o.id)+'" aria-pressed="'+(!!st)+'"><span class="tl-l">'+h(o.label)+'</span>'+(w||st?'<small class="tl-w">'+(w?winTxt(n,w):tl(st))+'</small>':'')+'</button>';
+    }).join("")+'</div>'+
+    q.opts.filter(function(o){ return mine[o.id]; }).map(function(o){ var st=mine[o.id]|0, at='data-s="'+scope+'" data-q="'+h(q.id)+'" data-v="'+h(o.id)+'"';
+      return '<div class="mk-bet"><div class="mk-stake"><span class="ms-l">'+h(o.label)+'</span><span class="ms-ctl"><button class="sbtn" data-act="stk" '+at+' data-d="-1" aria-label="Weniger auf '+h(o.label)+'">−</button><b class="num">'+tl(st)+'</b><button class="sbtn" data-act="stk" '+at+' data-d="1" aria-label="Mehr auf '+h(o.label)+'"'+(ui.leftNow>0?"":" disabled")+'>+</button></span><button class="sel-x" data-act="rm-sel" '+at+' aria-label="'+h(o.label)+' entfernen">×</button></div><p class="ms-win">'+winLine(winEst(x,o.id,st))+'</p></div>';
+    }).join("");
+}
 function marketCard(scope,q,map,odds,pot,note){
   var mine=map[q.id]||{}, n=sumStakes({x:mine});
-  return '<section class="card market'+(n?" has":"")+'"><div class="mk-h"><div class="mk-t"><h3>'+h(q.title)+'</h3>'+(note?'<small>'+note+'</small>':'')+'</div><span class="mk-pot">'+coinTxt(pot)+'</span></div>'+
-    '<div class="tiles'+(q.opts.length>4?" many":"")+'">'+q.opts.map(function(o){ var st=mine[o.id]|0;
-      return '<button class="tile'+(st?" on":"")+'" data-act="tile" data-s="'+scope+'" data-q="'+h(q.id)+'" data-v="'+h(o.id)+'" aria-pressed="'+(!!st)+'"><span class="tl-l">'+h(o.label)+(st?'<small>'+tl(st)+'</small>':'')+'</span>'+(odds?'<b class="tl-q">'+quoteStr(pot,odds[o.id]|0)+'</b>':'')+'</button>';
-    }).join("")+'</div>'+
-    q.opts.filter(function(o){ return mine[o.id]; }).map(function(o){ var st=mine[o.id]|0;
-      return '<div class="mk-stake"><span class="ms-l">'+h(o.label)+'</span><span class="ms-ctl"><button class="sbtn" data-act="stk" data-s="'+scope+'" data-q="'+h(q.id)+'" data-v="'+h(o.id)+'" data-d="-1" aria-label="Weniger auf '+h(o.label)+'">−</button><b class="num">'+tl(st)+'</b><button class="sbtn" data-act="stk" data-s="'+scope+'" data-q="'+h(q.id)+'" data-v="'+h(o.id)+'" data-d="1" aria-label="Mehr auf '+h(o.label)+'"'+(ui.leftNow>0?"":" disabled")+'>+</button></span><button class="sel-x" data-act="rm-sel" data-s="'+scope+'" data-q="'+h(q.id)+'" data-v="'+h(o.id)+'" aria-label="'+h(o.label)+' entfernen">×</button></div>';
-    }).join("")+'</section>';
+  return '<section class="card market'+(n?" has":"")+'"><div class="mk-h"><div class="mk-t"><h3>'+h(q.title)+'</h3>'+(note?'<small>'+note+'</small>':'')+'</div><span class="mk-pot" aria-label="Im Pott">'+coinTxt(pot)+'</span></div>'+
+    tilesFor(scope,q,mine,{pot:pot,odds:odds,saved:savedStakes(scope,q.id),draft:mine,multi:q.multi})+'</section>';
 }
 function showStampFx(title,sub,lines,total){
   var host=document.getElementById("fx"); if(!host||typeof document.createElement!=="function") return;
-  clearTimeout(fxTimer);
+  clearTimeout(fxTimer); fxFree=Date.now()+3200;
   var reduce=false; try{ reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
   host.innerHTML='<div class="fx-slip'+(reduce?" calm":"")+'" role="status" aria-live="polite"><button class="fx-slip-in" data-act="fx-close" aria-label="Wettschein abgegeben. Schließen">'+
     '<span class="ticket"><span class="tk-head"><span><span class="tk-title">'+h(title)+'</span><span class="tk-sub">'+h(sub)+'</span></span></span>'+
@@ -1535,12 +1768,12 @@ function showStampFx(title,sub,lines,total){
   fxTimer=setTimeout(function(){ var w=host.querySelector(".fx-slip"); if(w) w.className+=" out"; fxTimer=setTimeout(function(){ host.innerHTML=""; host.style.pointerEvents=""; },380); },reduce?1800:2600);
 }
 function clearStampFx(){ var host=document.getElementById("fx"); if(host && host.querySelector && host.querySelector(".fx-slip")){ clearTimeout(fxTimer); host.innerHTML=""; host.style.pointerEvents=""; } }
-function stepRow(left){ return '<div class="steprow"><span><b class="num">'+tl(Math.max(0,left))+'</b> frei</span><span class="sr-r"><small>Schritt</small>'+stepPicker()+'</span></div>'; }
+function stepRow(left){ return '<div class="steprow"><span><b class="num">'+tl(Math.max(0,left))+'</b> noch setzbar</span><span class="sr-r">'+stepPicker()+'</span></div>'; }
 function selections(qs,map){ var out=[]; qs.forEach(function(q){ var m=map[q.id]||{}; q.opts.forEach(function(o){ if(m[o.id]) out.push({q:q,o:o,n:m[o.id]}); }); }); return out; }
 function stepPicker(){ return '<span class="cb-step" role="group" aria-label="Schrittweite">'+[1,5,10].map(function(n){ return '<button data-act="step-set" data-v="'+n+'" aria-pressed="'+(stepSize()===n)+'">'+n+'</button>'; }).join("")+'</span>'; }
 function slipBar(c){
   var sel=selections(c.qs,c.map).length, sum=sumStakes(c.map);
-  return (ui.err?'<p class="err" role="alert">'+h(ui.err)+'</p>':'')+'<div class="actions dock slipbar"><button class="sb-sum" data-act="slip-open" data-v="'+c.scope+'" aria-haspopup="dialog"><span class="sb-n">'+sel+'</span><span class="sb-t"><b>'+h(c.title)+'</b><small>'+(sel?tl(sum)+" gesetzt, "+tl(Math.max(0,c.left))+" frei":"Tipp auf eine Antwort")+(c.extraTxt?", "+h(c.extraTxt):"")+'</small></span><span class="sb-chev" aria-hidden="true"></span></button>'+
+  return (ui.err?'<p class="err" role="alert">'+h(ui.err)+'</p>':'')+'<div class="actions dock slipbar"><button class="sb-sum" data-act="slip-open" data-v="'+c.scope+'" aria-haspopup="dialog"><span class="sb-n">'+sel+'</span><span class="sb-t"><b>'+h(c.title)+'</b><small>'+(sel?sum+" von "+tl(Math.max(sum,c.left+sum))+" gesetzt":"Tipp auf eine Antwort")+(c.extraTxt?", "+h(c.extraTxt):"")+'</small></span><span class="sb-chev" aria-hidden="true"></span></button>'+
     '<button class="btn primary sb-go" data-act="'+c.saveAct+'"'+(c.disabled?" disabled":"")+'>'+h(c.short)+'</button></div>';
 }
 function slipSheet(c){
@@ -1552,23 +1785,15 @@ function slipSheet(c){
     '<div class="ticket"><div class="tk-head"><div><span class="tk-title" id="slip-t">'+h(c.title)+'</span><span class="tk-sub">'+h(c.sub)+'</span></div>'+(c.stampOn?stamp("Abgegeben"):'')+'<button class="xbtn ink" data-act="slip-close" aria-label="Schließen">×</button></div>'+
     '<div class="sel-list">'+(rows||'<p class="hint">Noch keine Tipps. Tipp auf eine Antwort, dann landet sie hier.</p>')+(c.extra||'')+'</div>'+
     '<div class="sel-step"><span>Schritt</span>'+stepPicker()+'</div>'+
-    '<div class="rc-total"><span>Einsatz '+tl(sum)+(c.max?' von max. '+tl(c.max):'')+'</span><span>Frei <b>'+tl(Math.max(0,c.left))+'</b></span></div>'+
-    (c.after!=null?'<p class="hint sel-after">Danach bleiben dir '+tl(Math.max(0,c.after))+' auf dem Konto.</p>':'')+
+    '<div class="rc-total"><span>Einsatz '+tl(sum)+(c.max?' von max. '+tl(c.max):'')+'</span><span>Noch setzbar <b>'+tl(Math.max(0,c.left))+'</b></span></div>'+
     '<div class="tk-foot"><span class="barcode" aria-hidden="true"></span><span class="tk-no">'+h(c.no)+'</span></div></div>'+
     '<div class="actions"><button class="btn big primary" data-act="'+c.saveAct+'"'+(c.disabled?" disabled":"")+'>'+h(c.label)+'</button></div></div></div>';
   ui.slipAnim=false; return html;
 }
-function stakeRows(scope,qid,opts,map,left,odds,pot){
-  return '<div class="stakes">'+opts.map(function(o){ var n=(map&&map[qid]&&map[qid][o.id])|0;
-    return '<div class="srow'+(n?" on":"")+'"><span class="sl">'+h(o.label)+(odds?' <em class="sq">'+quoteStr(pot,odds[o.id]|0)+'</em>':'')+'</span><button class="sbtn" data-act="stk" data-s="'+scope+'" data-q="'+h(qid)+'" data-v="'+h(o.id)+'" data-d="-1" aria-label="Weniger auf '+h(o.label)+'"'+(n?"":" disabled")+'>−</button><b class="num">'+n+'</b><button class="sbtn" data-act="stk" data-s="'+scope+'" data-q="'+h(qid)+'" data-v="'+h(o.id)+'" data-d="1" aria-label="Mehr auf '+h(o.label)+'"'+(left>0?"":" disabled")+'>+</button></div>';
-  }).join("")+'</div>';
-}
-function coinBar(left,B,sub){
-  return '<div class="coinbar"><div class="cb-row"><span class="cb-t"><b class="num">'+Math.max(0,left)+'</b> T$ frei</span><span class="cb-step" role="group" aria-label="Schrittweite">'+[1,5,10].map(function(n){ return '<button data-act="step-set" data-v="'+n+'" aria-pressed="'+(stepSize()===n)+'">'+n+'</button>'; }).join("")+'</span></div>'+
-    '<div class="coinmeter"><i style="width:'+(B?Math.min(100,Math.round(100*(B-left)/B)):100)+'%"></i></div>'+(sub?'<span class="cb-sub">'+h(sub)+'</span>':'')+'</div>';
-}
+
+
 function coinTxt(n){ return '<span class="ci" aria-hidden="true"></span>'+n+' T$'; }
-function quote(T,SW){ var x=T/SW; return x.toFixed(x<10?1:0).replace(".",","); }
+
 function ticketNo(f){ var n=7; String(ME||"").split("").forEach(function(c){ n=(n*31+c.charCodeAt(0))%9973; }); return (f!=null?"F"+("0"+f).slice(-2)+"-":"LZ-")+("000"+n).slice(-4); }
 function stamp(txt){ var cls=ui.stampAnim?" thump":""; ui.stampAnim=false; return '<span class="stamp'+cls+'">'+h(txt)+'</span>'; }
 function ticker(items){
@@ -1590,10 +1815,9 @@ function tickerItems(f){
     if(sum) out.push(sum+" T$ im Spiel");
   } else if(e.status==="live"){
     out.push(epName(f)+" läuft");
-    var lp=(net.pots&&net.pots.live)||{};
-    e.live.filter(function(l){ return l.state==="open"; }).forEach(function(l){ out.push("Live-Wette: "+l.q+" Pott "+(lp[f+":"+l.id]|0)); });
     if(sum) out.push(sum+" T$ im Spiel");
-  }
+    if(jp2&&jqq) out.push("Jackpot "+jp2+" T$ bei „"+jqq.title+"“");
+  } else if(e.status==="review") out.push("Gleich kommt die Auflösung von "+epName(f));
   return out;
 }
 function goTop(){ try{ window.scrollTo(0,0); }catch(e){} }
@@ -1605,13 +1829,13 @@ function viewWelcome(){
   enter("welcome");
   return '<section class="welcome"><h2 class="bigtitle2">Willkommen bei Tempto</h2><p class="hint">Das Wettspiel für 2 bis 6 Leute zu „Temptation Island VIP“, Staffel 7. Jede*r wettet auf dem eigenen Handy, wer richtig liegt, räumt den Pott ab.</p></section>'+
     '<section class="card"><h3>Neue Liga</h3><p class="hint">Du richtest die Liga ein, öffnest die Folgen, löst die Wetten auf und schickst den anderen den Link.</p><div class="actions"><button class="btn big primary" data-act="go-create">Neue Liga erstellen</button></div></section>'+
-    '<section class="card"><h3>Liga beitreten</h3><p class="hint">Du hast einen Link bekommen? Füge ihn hier ein.</p><input type="text" id="joinlink" autocomplete="off" placeholder="Link hier einfügen" aria-label="Link zur Liga">'+msgs()+'<div class="actions"><button class="btn" data-act="join-link">Beitreten</button></div></section>'+
+    '<section class="card"><h3>Liga beitreten</h3><p class="hint">Du hast einen Link bekommen? Füge ihn hier ein.</p><input type="text" id="joinlink" data-keep autocomplete="off" placeholder="Link hier einfügen" aria-label="Link zur Liga">'+msgs()+'<div class="actions"><button class="btn" data-act="join-link">Beitreten</button></div></section>'+
     '<section class="card"><h3>Erst mal ausprobieren</h3><p class="hint">Spiel eine Demo mit drei ausgedachten Mitspieler*innen, ganz ohne Anmeldung.</p><div class="actions"><button class="btn" data-act="go" data-v="demo">Demo ausprobieren</button></div></section>';
 }
 function viewCreate(){
   enter("create");
   return flowHead("go-welcome","Neue Liga")+'<h2 class="q">Neue Liga erstellen</h2><p class="hint">Du bist dann Admin: Du startest die Saison, öffnest die Folgen und löst die Wetten auf. Danach bekommst du deinen persönlichen Anmeldecode.</p>'+
-    '<section class="card"><label class="f">Dein Name<input type="text" id="cname" maxlength="16" autocomplete="off" placeholder="Name"></label>'+msgs()+'</section>'+
+    '<section class="card"><label class="f">Dein Name<input type="text" id="cname" data-keep maxlength="16" autocomplete="off" placeholder="Name"></label>'+msgs()+'</section>'+
     primary("create",ui.busy?"Liga wird erstellt …":"Liga erstellen",ui.busy);
 }
 function viewRemoved(){ return '<section class="card"><h3>Du bist nicht mehr in dieser Liga</h3><p class="hint">Der Admin hat dich entfernt. Frag ihn, wenn das ein Versehen war.</p><div class="actions"><button class="btn" data-act="logout-yes">Abmelden</button></div></section>'; }
@@ -1624,11 +1848,11 @@ function viewWho(){
   enter("who");
   var inf=net.info, out='<h2 class="q">Willkommen in der Liga</h2>';
   if(ui.whoMsg) out+='<p class="err" role="alert">'+h(ui.whoMsg)+'</p>';
-  out+='<section class="card"><h3>Ich spiele schon mit</h3><p class="hint">Gib deinen Anmeldecode ein, zum Beispiel auf einem neuen Handy.</p><label class="f">Anmeldecode<input type="text" id="lcode" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" class="codein"></label>'+
+  out+='<section class="card"><h3>Ich spiele schon mit</h3><p class="hint">Gib deinen Anmeldecode ein, zum Beispiel auf einem neuen Handy.</p><label class="f">Anmeldecode<input type="text" id="lcode" data-keep maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" class="codein"></label>'+
     (ui.err&&ui.errAt==="login"?'<p class="err" role="alert">'+h(ui.err)+'</p>':"")+'<div class="actions"><button class="btn big primary" data-act="login"'+(ui.busy?" disabled":"")+'>Einloggen</button></div></section>';
   if(!inf) out+='<p class="hint">Liga wird geladen …</p>';
   else if(inf.phase==="join" && inf.players<MAX_PLAYERS){
-    out+='<section class="card"><h3>Neu dabei</h3><p class="hint">'+inf.players+' von '+MAX_PLAYERS+' Plätzen sind schon vergeben.</p><label class="f">Dein Name<input type="text" id="jname" maxlength="16" autocomplete="off" placeholder="Name"></label>'+
+    out+='<section class="card"><h3>Neu dabei</h3><p class="hint">'+inf.players+' von '+MAX_PLAYERS+' Plätzen sind schon vergeben.</p><label class="f">Dein Name<input type="text" id="jname" data-keep maxlength="16" autocomplete="off" placeholder="Name"></label>'+
       (ui.err&&ui.errAt==="join"?'<p class="err" role="alert">'+h(ui.err)+'</p>':"")+'<div class="actions"><button class="btn big" data-act="join-new"'+(ui.busy?" disabled":"")+'>Mitspielen</button></div></section>';
   } else if(inf.phase!=="join") out+='<p class="hint">Neue Anmeldungen sind geschlossen, weil die Saison schon läuft.</p>';
   else out+='<p class="hint">Die Liga ist mit '+MAX_PLAYERS+' Leuten voll.</p>';
@@ -1647,143 +1871,210 @@ function rankingCard(){
   var rk=ranking(), lead=rk.length>1&&total(rk[0])>total(rk[1]);
   return '<section class="card"><h3>Kontostand</h3><div class="rank">'+rk.map(function(pid,i){
     var pos=rk.filter(function(x){ return total(x)>total(pid); }).length+1, ip=mon(pid).inPlay;
-    return '<div class="rk '+pcls(pid)+(lead&&i===0?" lead":"")+'"><span class="pos">'+pos+'</span><span class="nm"><span class="pdot"></span><span>'+pname(pid)+'</span>'+(pid===ME?'<small>du</small>':"")+(lead&&i===0?'<span class="crown">'+CROWN_SVG+'</span>':"")+'</span><span class="pts num">'+total(pid)+'<small class="cur"> T$</small></span></div>'+
-      (ip?'<div class="rkx">davon '+tl(ip)+' im Spiel</div>':'');
+    return '<div class="rk '+pcls(pid)+(lead&&i===0?" lead":"")+'"><span class="pos">'+pos+'</span><span class="nm"><span class="pdot"></span><span>'+pname(pid)+'</span>'+(pid===ME?'<small>du</small>':"")+(lead&&i===0?'<span class="crown">'+CROWN_SVG+'</span>':"")+'</span><span class="pts num">'+total(pid)+'<small class="cur"> T$</small>'+(ip?'<small class="ip">'+ip+' davon gesetzt</small>':'')+'</span></div>';
   }).join("")+'</div></section>';
 }
+function phases(k){ return '<ol class="phases" aria-label="Ablauf der Folge">'+["Tippen","Schauen","Auflösung"].map(function(t,i){ return '<li class="'+(i<k?"done":(i===k?"on":""))+'"'+(i===k?' aria-current="step"':'')+'>'+t+'</li>'; }).join("")+'</ol>'; }
+function abtn(act,label,cls,v){ return '<button class="btn'+(cls?" "+cls:"")+'" data-act="'+act+'"'+(v!=null?' data-v="'+h(v)+'"':'')+'>'+label+'</button>'; }
+/* the one card on top that always says what to do now */
+function nowCard(o){ return '<section class="card now">'+(o.ph!=null?phases(o.ph):'')+(o.label?'<span class="label">'+o.label+'</span>':'')+'<h2 class="bigtitle">'+h(o.title)+'</h2>'+(o.hint?'<p class="hint">'+o.hint+'</p>':'')+(o.mid||'')+(o.btns?'<div class="actions">'+o.btns+'</div>':'')+'</section>'; }
+function names(list,me){ var n=list.map(function(p){ return p===ME&&me?me:pname(p); }); return n.length<2?n.join(""):n.slice(0,-1).join(", ")+" und "+n[n.length-1]; }
+function doneChips(done){ return '<div class="donelist">'+players().map(function(pid){ var d=done.indexOf(pid)>=0; return '<span class="chip-pc '+pcls(pid)+(d?"":" no")+'">'+(d?'<span aria-hidden="true">✓</span>':'<span class="pdot"></span>')+pname(pid)+'</span>'; }).join("")+'</div>'; }
+function finSeg(act,on){ return '<div class="num-in finseg"><span>Ist das das Finale?<small>Im Finale könnt ihr bis zu '+tl(Math.max(main.rules.bets.fin,main.rules.bets.epn))+' setzen.</small></span><div class="seg seg2" role="group" aria-label="Finale"><button data-act="'+act+'" data-v="0" aria-pressed="'+(!on)+'">Nein</button><button data-act="'+act+'" data-v="1" aria-pressed="'+(!!on)+'">Ja</button></div></div>'; }
 function viewHome(){
   enter("home");
-  var out="";
+  var out="", f=curEp(), e=f&&ep(f);
   if(ui.flashErr){ out+='<p class="err" role="alert">'+h(ui.flashErr)+'</p>'; ui.flashErr=""; }
   if(ui.msg) out+='<p class="okmsg" role="status">'+h(ui.msg)+'</p>';
-  if(main.phase!=="join") out+=rankingCard();
-  out+=phaseCard();
-  out+=blitzCard();
+  if(main.phase==="join") out+=joinCards();
+  else if(main.phase==="done") out+=championCard();
+  else {
+    var urgent=(main.blitz||[]).some(function(b){ return blitzOpen(b)||(isAdmin()&&b.state!=="done"); }), bc=blitzCard();
+    out+=(urgent?bc:"")+seasonNow()+ticker(tickerItems(f))+(urgent?"":bc);
+    if(e&&e.status!=="open") out+=tafelCard(f);
+    if(f==null&&lastDone()) out+=lastEpCard(lastDone());
+    out+=rankingCard();
+    if(e&&e.status==="open"&&isAdmin()) out+=adminEpCard(f);
+  }
   out+='<section class="card linkrow">'+
-    (main.phase!=="join"?'<button class="link" data-act="go" data-v="table"><span>Konto &amp; Bilanz pro Folge</span><span>›</span></button>':"")+
     '<button class="link" data-act="go" data-v="rules"><span>So funktioniert’s</span><span>›</span></button>'+
+    (main.phase!=="join"?'<button class="link" data-act="go" data-v="table"><span>Alle Folgen im Detail</span><span>›</span></button>':"")+
+    (main.phase==="season"?'<button class="link" data-act="go" data-v="season"><span>Meine Langzeitwetten</span><span>›</span></button>':"")+
     '<button class="link" data-act="go" data-v="share"><span>Link &amp; Mitspieler*innen</span><span>›</span></button>'+
     (isAdmin()?'<button class="link" data-act="go" data-v="admin"><span>Adminmodus</span><span>›</span></button>':"")+
     '<button class="link" data-act="go" data-v="demo"><span>'+(isDemo()?"Demo neu starten":"Demo ausprobieren")+'</span><span>›</span></button></section>';
   return out;
 }
-function phaseCard(){
-  if(main.phase==="join"){
-    var pl=joined();
-    return '<section class="card"><h3>Mitspieler*innen ('+pl.length+' von '+MAX_PLAYERS+')</h3><div class="donelist">'+pl.map(function(pid){ return chip(pid); }).join("")+'</div>'+
-      '<p class="hint">Schick den anderen den Link. Bis zum Saisonstart kann jede*r einsteigen und die Langzeitwetten abgeben.</p><div class="actions"><button class="btn" data-act="go" data-v="share">Link teilen</button></div></section>'+seasonTipsCard();
-  }
-  if(main.phase==="done") return championCard();
-  return episodeCard();
+function mySeasonStakes(){ return (E[ME]&&E[ME].season&&E[ME].season.stakes)||{}; }
+function seasonDone(){ return players().filter(function(pid){ var se=E[pid]&&E[pid].season; return !!se && (se.hidden || sumStakes(se.stakes)>0); }); }
+var LATE_IDS=["abbruch","erste"];
+function lateMarkets(){
+  if(main.phase!=="join"||!isAdmin()||((ui.dset&&ui.dset.start)||main.start||tvNext())<4||lsGet(LS+":latehint:"+CODE)) return [];
+  return main.markets.filter(function(m){ return m.on && LATE_IDS.indexOf(m.id)>=0 && !mkLocked(m); });
 }
-function seasonTipsCard(){
-  var my=(E[ME]&&E[ME].season&&E[ME].season.stakes)||{};
-  if(!ui.stips) ui.stips=JSON.parse(JSON.stringify(my));
-  var B=seasonBudget(), left=B-sumStakes(ui.stips), pots=(net.pots&&net.pots.season)||{};
-  var done=players().filter(function(pid){ var se=E[pid]&&E[pid].season; return !!se && (se.hidden || sumStakes(se.stakes)>0); });
-  var dirty=JSON.stringify(ui.stips)!==JSON.stringify(my), has=sumStakes(my)>0;
-  var sq=seasonQuestions(); ui.leftNow=left;
-  var out='<section class="card"><h3>Langzeitwetten</h3><p class="hint">Einmal für die ganze Staffel, bis zu '+tl(main.rules.bets.season)+' von deinen '+tl(main.rules.bets.start)+'. Ausgezahlt wird nach dem Finale. Was die anderen gesetzt haben, siehst du erst dann.</p></section>'+stepRow(left);
-  sq.forEach(function(q){ out+=marketCard("season",q,ui.stips,oddsFor("season",q.id),pots[q.id]|0,""); });
-  out+='<section class="card"><span class="label">Schon gesetzt</span><div class="donelist">'+players().map(function(pid){ return chip(pid,"",done.indexOf(pid)>=0?"":"no"); }).join("")+'</div></section>';
-  if(isAdmin()){
+function joinCards(){
+  var np=players().length, mine=sumStakes(mySeasonStakes())>0, done=seasonDone(), out="", late=lateMarkets();
+  if(!isAdmin()){
+    out+=mine?nowCard({label:"Du bist dabei",title:"Alles erledigt ✓",hint:"Sobald alle so weit sind, startet der Admin die Saison.",btns:abtn("go","Langzeitwetten ändern","","season")})
+      :nowCard({label:"Jetzt dran",title:"Gib deine Langzeitwetten ab",hint:"Sie gelten für die ganze Staffel und gehen nur vor dem Start.",btns:abtn("go","Langzeitwetten ausfüllen","big primary","season")});
+  } else {
     if(!ui.dset) ui.dset={start:main.start||tvNext()};
-    var np=players().length;
-    out+='<section class="card"><h3>Saison starten</h3><div class="num-in"><span>Ihr spielt ab</span>'+plainStepper("set-start",ui.dset.start,epName(ui.dset.start)+" · "+epDate(ui.dset.start))+'</div><p class="hint">'+(done.length<np?"Noch nicht alle haben gesetzt. Wer bis zum Start nicht setzt, ist bei den Langzeitwetten nicht dabei.":"Alle haben gesetzt.")+' Danach kann niemand mehr einsteigen, und die Langzeitwetten sind geschlossen.</p>'+
-      (np<2?'<p class="hint">Mindestens 2 Mitspieler*innen nötig.</p>':(ui.confirm==="season-start"?'<div class="actions"><button class="btn big primary" data-act="season-start-yes">Ja, Saison starten</button><button class="btn" data-act="cancel">Abbrechen</button></div>':'<div class="actions"><button class="btn" data-act="season-start">Saison mit '+np+' Leuten starten …</button></div>'))+'</section>';
-  } else out+='<p class="hint">Sobald alle dabei sind, startet der Admin die Saison.</p>';
-  var cfg={scope:"season",title:"Langzeitschein",sub:"Temptation Island VIP, Staffel 7",qs:sq,map:ui.stips,left:left,max:main.rules.bets.season,after:cash(ME)+entryStake(ME,"season",E[ME]&&E[ME].season)-sumStakes(ui.stips),no:ticketNo(null),saveAct:"season-save",
+    var cur=np<2?0:(!mine?1:2), miss=players().filter(function(p){ return done.indexOf(p)<0; });
+    var li=function(i,ok,title,sub,body){ return '<li class="'+(ok?"ok":(i===cur?"on":""))+'"><span class="td-n" aria-hidden="true">'+(ok?"✓":i+1)+'</span><div class="td-b"><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+(body||'')+'</div></li>'; };
+    out+='<section class="card now"><span class="label">Jetzt dran</span><h2 class="bigtitle">In 3 Schritten zum Start</h2><ol class="todo">'+
+      li(0,np>=2,"Freund*innen einladen",np+" von "+MAX_PLAYERS+" sind dabei",abtn("go","Link teilen",cur===0?"primary":"sm","share"))+
+      li(1,mine,"Langzeitwetten abgeben",mine?"Dein Schein ist drin":"Sie gelten für die ganze Staffel",abtn("go",mine?"Ändern":"Ausfüllen",cur===1?"primary":"sm","season"))+
+      li(2,false,"Saison starten",np<2?"Geht ab 2 Leuten":(miss.length?"Langzeitwetten fehlen noch von "+names(miss,"dir"):"Alle haben getippt"),
+        np<2?"":'<div class="num-in"><span>Ihr spielt ab '+epDate(ui.dset.start)+'</span>'+plainStepper("set-start",ui.dset.start,epName(ui.dset.start))+'</div>'+
+        (ui.confirm==="season-start"?'<p class="hint">Danach kann niemand mehr einsteigen, und die Langzeitwetten sind fest.</p><div class="actions"><button class="btn big primary" data-act="season-start-yes">Ja, Saison starten</button><button class="btn" data-act="cancel">Abbrechen</button></div>':abtn("season-start","Saison starten …",cur===2?"primary":"")))+
+      '</ol></section>';
+    if(late.length) out+='<section class="card"><h3>Ihr steigt erst bei Folge '+ui.dset.start+' ein</h3><p class="hint">'+(late.length>1?"Diese Langzeitwetten könnten":"Diese Langzeitwette könnte")+' dann schon entschieden sein:</p><ul class="plainlist">'+late.map(function(m){ return '<li>'+h(m.q)+'</li>'; }).join("")+'</ul><div class="actions">'+abtn("late-drop",late.length>1?"Beide weglassen":"Weglassen","primary")+abtn("late-keep","Trotzdem behalten","")+'</div></section>';
+  }
+  return out+'<section class="card"><h3>Dabei ('+np+' von '+MAX_PLAYERS+')</h3>'+doneChips(done)+'<p class="hint">Der Haken heißt: Langzeitwetten abgegeben.</p></section>';
+}
+function viewSeason(){
+  var my=mySeasonStakes();
+  enter("season",function(){ ui.stips=JSON.parse(JSON.stringify(my)); });
+  var sq=seasonQuestions(), pots=(net.pots&&net.pots.season)||{}, B=seasonBudget();
+  if(main.phase!=="join"){
+    var rows=selections(sq,my).map(function(x){ return '<div class="res-q"><span><b>'+h(x.q.title)+'</b><small>'+h(x.o.label)+'</small></span><span class="num">'+tl(x.n)+'</span></div>'; }).join("");
+    return flowHead("home","Langzeitwetten")+'<h2 class="q">Deine Langzeitwetten</h2><p class="hint">Sie sind fest und werden nach dem Finale ausgezahlt. Erst dann siehst du auch die der anderen.</p><section class="card">'+(rows||'<p class="hint">Du hast keine Langzeitwetten abgegeben.</p>')+'</section>';
+  }
+  if(!ui.stips) ui.stips={};
+  var left=B-sumStakes(ui.stips), dirty=JSON.stringify(ui.stips)!==JSON.stringify(my), has=sumStakes(my)>0; ui.leftNow=left;
+  var out=flowHead("home","Langzeitwetten")+'<h2 class="q">Wetten auf die ganze Staffel</h2><p class="hint">Du musst nicht überall tippen. Ausgezahlt wird nach dem Finale.</p>'+stepRow(left);
+  sq.forEach(function(q){ out+=marketCard("season",q,ui.stips,oddsFor("season",q.id),pots[q.id]|0,q.hint?h(q.hint):""); });
+  var cfg={scope:"season",title:"Langzeitschein",sub:"Temptation Island VIP, Staffel 7",qs:sq,map:ui.stips,left:left,max:main.rules.bets.season,no:ticketNo(null),saveAct:"season-save",
     stampOn:has&&!dirty,disabled:!dirty||!sumStakes(ui.stips)||left<0,short:left<0?"Zu viel":(dirty?"Abgeben":(has?"Abgegeben ✓":"Abgeben")),
     label:left<0?"Zu viel gesetzt":(dirty?(sumStakes(ui.stips)?"Langzeitschein abgeben":"Erst einen Tipp setzen"):(has?"Langzeitschein abgegeben ✓":"Erst einen Tipp setzen"))};
   out+=slipBar(cfg);
   if(ui.sheet==="season") out+=slipSheet(cfg);
   return out;
 }
-function episodeCard(){
-  var f=curEp(), out="";
+function seasonNow(){
+  var f=curEp(), adm=isAdmin();
   if(f==null){
-    var n=nextToOpen(), jp=jackpotFor(n);
-    out+=ticker(tickerItems(null));
-    out+='<section class="card"><span class="label">Als Nächstes</span><h2 class="bigtitle">'+epName(n)+'</h2><p class="hint">'+epDate(n)+' auf RTL+'+(jp?' · <b class="gold">Jackpot '+tl(jp)+'</b>':'')+'</p>';
-    if(isAdmin()) out+='<p class="hint">Öffne die Folge vor dem Schauen. Dann können alle ihren Wettschein ausfüllen.</p>'+primary("ep-open",epName(n)+" öffnen",false,true);
-    else out+='<p class="hint">Sobald der Admin die Folge öffnet, kannst du deinen Wettschein ausfüllen.</p>';
-    out+='</section>';
-    var ld=lastDone(); if(ld) out+=epSummary(ld)+resolutionCard(ld);
-    return out;
+    var n=nextToOpen(), jp=jackpotFor(n), lab=epDate(n)+' auf RTL+'+(jp?' · Jackpot '+tl(jp):'');
+    if(!adm) return nowCard({label:lab,title:"Als Nächstes: "+epName(n),hint:"Sobald der Admin die Folge öffnet, kannst du tippen."});
+    return nowCard({label:lab,title:epName(n)+" öffnen",hint:"Mach das, bevor ihr schaut. Dann können alle ihren Wettschein ausfüllen.",mid:n>=10?finSeg("fin-next",finNext(n)):"",btns:abtn("ep-open",epName(n)+" öffnen","big primary")});
   }
-  var e=ep(f), jp2=jackpotFor(f);
-  out+=ticker(tickerItems(f));
-  out+='<section class="card"><span class="label">'+epDate(f)+(jp2?' · Jackpot '+jp2:'')+'</span><h2 class="bigtitle">'+epName(f)+(e.finale?" · Finale":"")+'</h2>';
+  var e=ep(f), nm=epName(f)+(e.finale?" · Finale":""), jp2=jackpotFor(f);
   if(e.status==="open"){
-    var mb=E[ME]&&E[ME].bets[f];
-    out+='<p class="hint">Die Wetten sind offen, bis der Admin die Folge startet.</p>'+primary("go-slip",mb?"Wettschein ansehen":"Wettschein ausfüllen",false,true)+
-      '<span class="label">Wettschein abgegeben</span><div class="donelist">'+players().map(function(pid){ return chip(pid,"",E[pid]&&E[pid].bets[f]?"":"no"); }).join("")+'</div></section>';
-    if(isAdmin()){
-      var pots=(net.pots&&net.pots.bet)||{};
-      out+='<section class="card"><h3>Eigene Wetten</h3><p class="hint">Du kannst Fragen ergänzen, zum Beispiel „Wer bekommt das Date?“. Die löst du nach der Folge selbst auf.</p>'+
-        e.custom.map(function(c){ var pot=pots[f+":c-"+c.id]|0; return '<div class="admrow"><span class="nm">'+h(c.q)+'</span><span class="hint">'+c.opts.length+' Antworten</span>'+(pot?'<span class="hint">Pott '+pot+'</span>':'<button class="btn sm" data-act="cq-del" data-v="'+h(c.id)+'">Entfernen</button>')+'</div>'; }).join("")+
-        '<label class="f">Frage<input type="text" id="cq" maxlength="80" autocomplete="off" placeholder="Wer bekommt das Date?"></label><label class="f">Antworten, mit Komma getrennt<input type="text" id="co" maxlength="160" autocomplete="off" placeholder="Gloria, Tara, Carina"></label>'+
-        (ui.err?'<p class="err" role="alert">'+h(ui.err)+'</p>':"")+'<div class="actions"><button class="btn" data-act="cq-add">Wette hinzufügen</button></div>';
-      var missing=players().filter(function(pid){ return !(E[pid]&&E[pid].bets[f]); }).length;
-      out+= ui.confirm==="ep-live" ? '<p><b>Wetten schließen?</b> '+(missing?missing+" haben noch keinen Wettschein abgegeben.":"")+'</p><div class="actions"><button class="btn big primary" data-act="ep-live-yes">Ja, Folge starten</button><button class="btn" data-act="cancel">Abbrechen</button></div>'
-        : '<div class="actions"><button class="btn" data-act="ep-live">Wetten schließen und Folge starten …</button></div>';
-      out+='</section>';
-    }
-    return out;
+    var has=function(pid){ return !!(E[pid]&&E[pid].bets[f]); }, done=players().filter(has), miss=players().filter(function(p){ return !has(p); }), mb=has(ME);
+    var close=ui.confirm==="ep-live"?'<p class="hint"><b>Wetten schließen?</b> '+(miss.length?"Ohne Schein: "+names(miss,"du")+". ":"")+'Danach kann niemand mehr etwas ändern.</p><button class="btn big primary" data-act="ep-live-yes">Ja, Folge starten</button><button class="btn" data-act="cancel">Abbrechen</button>':'';
+    return nowCard({ph:0,label:nm+", "+epDate(f)+(jp2?' · Jackpot '+tl(jp2):''),title:mb?"Dein Schein ist drin ✓":"Füll deinen Wettschein aus",
+      hint:(e.finale?"Heute kannst du bis zu <b>"+tl(main.rules.bets.ep)+"</b> setzen. ":"")+(mb?(miss.length?"Es fehlt noch: "+names(miss)+".":(adm?"Alle haben abgegeben. Ihr könnt loslegen.":"Alle haben abgegeben. Gleich geht es los.")):"Das geht, bis die Folge startet."),
+      mid:doneChips(done),
+      btns:close||((mb?(adm?abtn("ep-live","Folge starten",miss.length?"":"big primary"):"")+abtn("go-slip","Wettschein ändern",""):abtn("go-slip","Wettschein ausfüllen","big primary")+(adm?abtn("ep-live","Folge starten …",""):"")))});
   }
-  if(e.status==="live"){
-    var openLive=e.live.filter(function(l){ return l.state==="open"; }).length;
-    out+='<p class="hint">Die Folge läuft. '+(isAdmin()?"Starte Live-Wetten, wenn sich etwas anbahnt.":"Live-Wetten erscheinen automatisch bei dir.")+(openLive?' <b class="gold">'+openLive+' Live-Wette offen.</b>':'')+'</p>'+primary("go-board",isAdmin()?"Live-Wetten & Auflösung":"Live-Wetten & dein Schein",false,true);
-  } else {
-    out+='<p class="hint">'+(isAdmin()?"Die Folge ist vorbei. Tipp die richtigen Antworten an.":"Der Admin löst gerade die Wetten auf.")+'</p>'+primary("go-board",isAdmin()?"Wetten auflösen":"Dein Schein",false,true);
-  }
-  return out+'</section>';
+  if(e.status==="live") return nowCard({ph:1,label:nm,title:adm?"Schaut die Folge":"Lehn dich zurück",hint:adm?"Bahnt sich etwas an? Dann schick eine Blitzwette raus. Wenn die Folge vorbei ist, trägst du die Antworten ein.":"Blitzwetten springen von selbst auf, also lass die Seite offen."+(main.rules.bets.bzn?" Bahnt sich etwas an? Dann schick selbst eine raus.":""),
+    btns:(adm||canBlitz()?abtn("bz-form",BOLT+"Blitzwette rausschicken","big primary"):"")+(adm?abtn("b-live-done","Folge ist vorbei",""):tokenLine())});
+  return nowCard({ph:2,label:nm,title:adm?"Wie ist die Folge ausgegangen?":"Gleich kommt die Auflösung",hint:adm?"Trag die Antworten ein. Erst danach startet bei allen die Show.":"Der Admin trägt gerade die Antworten ein. Lass die Seite offen, dann startet die Show von selbst.",
+    btns:adm?abtn("go-board","Antworten eintragen","big primary"):""});
 }
-function epSummary(f){
-  var rk=players().slice().sort(function(a,b){ return epNet(b,f)-epNet(a,f); });
-  return '<section class="card"><h3>'+epName(f)+': Bilanz</h3><div class="rank">'+rk.map(function(pid){
-    return '<div class="rk '+pcls(pid)+'"><span class="pos"></span><span class="nm"><span class="pdot"></span><span>'+pname(pid)+'</span></span><span class="pts num">'+sgn(epNet(pid,f))+'<small class="cur"> T$</small></span></div><div class="rkx">Einsatz '+epStake(pid,f)+' · Gewinn '+betPts(pid,f)+' · Bonus '+treuPts(pid,f)+'</div>';
-  }).join("")+'</div></section>';
+function tokenLine(){
+  if(!main.rules.bets.bzn) return "";
+  var a=boxAsks(ME)[0], t=blitzTokens();
+  if(a) return '<p class="hint tok">„'+h(a.ask.q)+'“ geht gleich raus. Dafür muss der Admin die App offen haben.</p>';
+  if(t&&!openBox()) return '<p class="hint tok">Gleich kannst du selbst eine rausschicken. Dafür muss der Admin die App offen haben.</p>';
+  return '<p class="hint tok">'+(t?"Du hast noch "+t+" von "+main.rules.bets.bzn+" für diese Folge.":"Deine "+main.rules.bets.bzn+" Blitzwetten für diese Folge sind raus.")+'</p>';
 }
+function finNext(n){ return ui.finNext!=null?ui.finNext:n===FINALE_EP; }
+function adminEpCard(f){
+  var e=ep(f), pots=(net.pots&&net.pots.bet)||{};
+  return '<section class="card"><span class="label">Nur für dich als Admin</span>'+(f>=10||e.finale?finSeg("fin-set",e.finale):"")+
+    e.custom.map(function(c){ var pot=pots[f+":c-"+c.id]|0; return '<div class="admrow"><span class="nm">'+h(c.q)+'</span><span></span>'+(pot?'<span class="hint">Pott '+tl(pot)+'</span>':'<button class="btn sm" data-act="cq-del" data-v="'+h(c.id)+'">Entfernen</button>')+'</div>'; }).join("")+
+    (ui.cqForm?'<label class="f">Extra-Frage für diese Folge<input type="text" id="cq" data-keep maxlength="80" autocomplete="off" placeholder="Wer bekommt das Date?"></label><label class="f">Antworten, mit Komma getrennt<input type="text" id="co" data-keep maxlength="160" autocomplete="off" placeholder="Gloria, Tara, Carina"></label>'+
+      (ui.err?'<p class="err" role="alert">'+h(ui.err)+'</p>':"")+'<div class="actions"><button class="btn primary" data-act="cq-add">Frage hinzufügen</button><button class="btn" data-act="cq-form">Abbrechen</button></div>'
+      :(ui.err?'<p class="err" role="alert">'+h(ui.err)+'</p>':"")+'<div class="actions"><button class="btn" data-act="cq-form">Extra-Frage für diese Folge stellen</button></div>')+'</section>';
+}
+/* ---------- who bet on what ---------- */
+function betStakes(f,qid){ var st={}; players().forEach(function(pid){ var b=E[pid]&&E[pid].bets[f], m=b&&b.stakes&&b.stakes[qid]; if(m&&sumStakes({x:m})) st[pid]=m; }); return st; }
+function seasonStakes(qid){ var st={}; players().forEach(function(pid){ var b=E[pid]&&E[pid].season, m=b&&b.stakes&&b.stakes[qid]; if(m&&sumStakes({x:m})) st[pid]=m; }); return st; }
+function byAnswer(st,T){
+  var o={}; Object.keys(st).forEach(function(pid){ Object.keys(st[pid]).forEach(function(k){ var n=st[pid][k]|0; if(n>0){ o[k]=o[k]||{S:0,l:[]}; o[k].S+=n; o[k].l.push({pid:pid,n:n}); } }); });
+  Object.keys(o).forEach(function(k){ o[k].l.forEach(function(x){ x.w=Math.floor(T*x.n/o[k].S); }); o[k].l.sort(function(a,b){ return b.n-a.n; }); });
+  return o;
+}
+function betChips(x,multi){ return x?x.l.map(function(b){ return '<span class="chip-pc bet '+pcls(b.pid)+(b.pid===ME?" me":"")+'">'+pname(b.pid)+' <b>'+b.n+'</b> → '+(multi?"bis ":"")+'<b>'+b.w+'</b></span>'; }).join(""):""; }
+function tafelCard(f){
+  var rows="", tr="";
+  epQuestions(f).forEach(function(q){
+    var st=betStakes(f,q.id); if(!Object.keys(st).length) return;
+    var T=sumStakes(st)+(q.jackpot?jackpotFor(f):0), by=byAnswer(st,T);
+    rows+='<div class="tf-q"><div class="tf-h"><b>'+h(q.title)+'</b><span class="mk-pot">'+coinTxt(T)+'</span></div>'+q.opts.filter(function(o){ return by[o.id]; }).map(function(o){ return '<div class="tf-o"><span class="tf-l">'+h(o.label)+'</span><span class="tf-c">'+betChips(by[o.id],q.multi)+'</span></div>'; }).join("")+'</div>';
+  });
+  treuPicks(f).forEach(function(id){ var p=personById(id); if(p) tr+='<div class="tf-o"><span class="tf-l">'+h(p.name)+'</span><span class="tf-c">'+players().filter(function(pid){ var b=E[pid]&&E[pid].bets[f]; return b&&b.treu===id; }).map(function(pid){ return '<span class="chip-pc bet '+pcls(pid)+(pid===ME?" me":"")+'">'+pname(pid)+'</span>'; }).join("")+'</span></div>'; });
+  if(tr) rows+='<div class="tf-q"><div class="tf-h"><b>Treue-Tipp: Wer bleibt brav?</b><span class="mk-pot bonus">+'+tl(main.rules.bets.treu)+'</span></div>'+tr+'</div>';
+  return '<section class="card tafel"><div class="mk-t"><h3>Wett-Tafel</h3>'+(rows?'<small>Wer hat worauf gesetzt? Hinter dem Pfeil steht, was es bringt, wenn es stimmt.</small>':'')+'</div>'+(rows||'<p class="hint">Auf diese Folge hat niemand gesetzt.</p>')+'</section>';
+}
+/* ---------- a title for everybody ---------- */
+function epTitles(f){
+  var C=cache(); C.tt=C.tt||{}; if(C.tt[f]) return C.tt[f];
+  var out={}, L=betLedger().ep[f]; if(!L||!closed(f)) return out;
+  var pl=players(), D={}, cap=ep(f).finale?Math.max(main.rules.bets.fin,main.rules.bets.epn):main.rules.bets.epn;
+  pl.forEach(function(pid){ D[pid]={pid:pid,has:!!(E[pid]&&E[pid].bets[f]),st:epStake(pid,f),pay:betPts(pid,f),net:epNet(pid,f),solo:null,bz:0,treu:treuPts(pid,f)}; });
+  epQuestions(f).forEach(function(q){ var r=L.q[q.id], w=r?Object.keys(r.pay):[]; if(w.length===1 && Object.keys(betStakes(f,q.id)).length>1) D[w[0]].solo=q.title; });
+  (main.blitz||[]).forEach(function(b){ var r=blitzLedger().q[b.id]; if(b.f!==f||b.state!=="done"||!r) return; pl.forEach(function(pid){ var x=E[pid]&&E[pid].blitz[b.id]; if(x&&x.stake) D[pid].bz+=((r.pay||{})[pid]||0)-sumStakes({x:x.stake}); }); });
+  var free=function(){ return pl.filter(function(p){ return !out[p]; }).map(function(p){ return D[p]; }); };
+  var give=function(d,e,n,why){ if(d) out[d.pid]={e:e,n:n,why:why}; };
+  var top=function(list,val,uniq){ var s=list.slice().sort(function(a,b){ return val(b)-val(a); }); return s.length&&(!uniq||s.length<2||val(s[0])>val(s[1]))?s[0]:null; };
+  pl.forEach(function(p){ if(!D[p].has&&!D[p].st) give(D[p],"💤","Schlafmütze","Hat keinen Wettschein abgegeben"); });
+  var x=top(free().filter(function(d){ return d.pay>0&&d.net>0; }),function(d){ return d.net; }); if(x) give(x,"🔮","Hellseher*in",sgn(x.net)+" T$, das beste Ergebnis der Folge");
+  x=top(free().filter(function(d){ return d.net<0&&d.pay===0&&d.st>0; }),function(d){ return -d.net; }); if(x) give(x,"🌧️","Pechvogel",sgn(x.net)+" T$, heute lief nichts");
+  x=free().filter(function(d){ return d.solo; })[0]; if(x) give(x,"🐺","Einzelgänger*in","Lag als Einzige*r richtig: „"+x.solo+"“");
+  x=top(free().filter(function(d){ return d.bz>0; }),function(d){ return d.bz; }); if(x) give(x,"⚡","Blitzmerker*in",sgn(x.bz)+" T$ mit Blitzwetten");
+  x=top(free().filter(function(d){ return d.st>=cap*0.6; }),function(d){ return d.st; },true); if(x) give(x,"🎰","Zocker*in",tl(x.st)+" auf eine einzige Folge gesetzt");
+  x=top(free().filter(function(d){ return d.has&&d.st<=cap*0.4; }),function(d){ return -d.st; },true); if(x) give(x,"🐰","Angsthase",x.st?"Hat nur "+tl(x.st)+" riskiert":"Hat nichts riskiert");
+  free().forEach(function(d){ if(d.treu&&!d.pay) give(d,"🕊️","Treue Seele","Nur der Treue-Tipp hat gesessen"); else if(d.net>0) give(d,"🧲","Abstauber*in",sgn(d.net)+" T$ mitgenommen"); else if(d.net<0) give(d,"💸","Spendierhose",tl(-d.net)+" in fremde Pötte gesteckt"); else give(d,"🪙","Nullnummer","Nichts gewonnen, nichts verloren"); });
+  C.tt[f]=out; return out;
+}
+function lastEpCard(f){
+  var T=epTitles(f), rk=players().slice().sort(function(a,b){ return epNet(b,f)-epNet(a,f); });
+  return '<section class="card"><h3>So lief '+epName(f)+'</h3><div class="ers">'+rk.map(function(pid){ var t=T[pid]; return '<div class="er '+pcls(pid)+'"><span class="er-e" aria-hidden="true">'+(t?t.e:"")+'</span><span class="er-n"><b>'+pname(pid)+'</b><small>'+(t?h(t.n):"")+'</small></span><b class="er-p num">'+sgn(epNet(pid,f))+' T$</b></div>'; }).join("")+'</div>'+
+    '<div class="actions row2">'+abtn("show-replay","Show ansehen","")+abtn("go","Alle Wetten","","table")+'</div></section>';
+}
+
 function resolutionCard(f){
   var L=betLedger().ep[f]; if(!L||!closed(f)) return "";
   var e=ep(f), rows="", rc="", inS=0;
   var labels=function(opts,ids){ return opts.filter(function(o){ return ids.indexOf(o.id)>=0; }).map(function(o){ return o.label; }).join(", ")||"–"; };
   var row=function(title,opts,r){
-    if(!r) return "";
-    if(!r.S) return '<div class="res-q"><span><b>'+h(title)+'</b><small>Niemand hat gesetzt</small></span><span class="num">'+(r.T?'Jackpot '+r.T+' bleibt':'kein Einsatz')+'</span></div>';
-    if(r.open) return '<div class="res-q"><span><b>'+h(title)+'</b><small>Noch nicht aufgelöst</small></span><span class="num">Pott '+r.T+'</span></div>';
-    var res=r.T?(r.SW?'Pott '+r.T+' · Quote '+quote(r.T,r.SW):(e.finale?'Pott '+r.T+' · ohne Gewinner':'Pott '+r.T+' → Jackpot')):'kein Einsatz';
-    return '<div class="res-q"><span><b>'+h(title)+'</b><small>Richtig: '+h(labels(opts,r.w))+'</small></span><span class="num">'+res+'</span></div>';
+    if(!r||!r.S) return "";
+    var who=Object.keys(r.pay).sort(function(a,b){ return r.pay[b]-r.pay[a]; }).map(function(pid){ return pname(pid)+" "+r.pay[pid]; }).join(", ");
+    return '<div class="res-q"><span><b>'+h(title)+'</b><small>Richtig: '+h(labels(opts,r.w))+'</small></span><span class="num">'+(r.SW?who+' T$':(e.finale?tl(r.T)+' verfallen':tl(r.T)+' → Jackpot'))+'</span></div>';
   };
   var line=function(title,opts,my,r){
     var picks=opts.filter(function(o){ return my[o.id]; }), st=sumStakes({x:my});
     if(!st||!r||r.open) return; inS+=st;
     var pay=r.pay[ME]||0;
-    rc+='<div class="rc"><span><b>'+h(title)+'</b><small>'+picks.map(function(o){ return h(o.label)+' '+my[o.id]; }).join(", ")+'</small></span><span class="'+(pay?"won":"lost")+'">'+(pay?'×'+quote(r.T,r.SW)+' = +'+pay:'verloren')+'</span></div>';
+    rc+='<div class="rc"><span><b>'+h(title)+'</b><small>'+picks.map(function(o){ return h(o.label)+' '+my[o.id]; }).join(", ")+'</small></span><span class="'+(pay?"won":"lost")+'">'+(pay?st+' → '+tl(pay):tl(st)+' weg')+'</span></div>';
   };
   var mineB=(E[ME]&&E[ME].bets[f]&&E[ME].bets[f].stakes)||{};
   epQuestions(f).forEach(function(q){ rows+=row(q.title,q.opts,L.q[q.id]); line(q.title,q.opts,mineB[q.id]||{},L.q[q.id]); });
   e.live.forEach(function(l){ rows+=row("Live: "+l.q,l.opts,L.live[l.id]); var ml=E[ME]&&E[ME].live[f+":"+l.id]; line("Live: "+l.q,l.opts,(ml&&ml.stake)||{},L.live[l.id]); });
   var sr=treuLedger()[ME]&&treuLedger()[ME].res[f];
-  if(sr&&sr.pick&&!sr.open){ var sp=personById(sr.pick); rc+='<div class="rc"><span><b>Treue-Tipp</b><small>'+h(sp?sp.name:"?")+'</small></span><span class="'+(sr.ok?"won":"lost")+'">'+(sr.ok?'treu = '+sgn(treuPts(ME,f)):'nicht treu')+'</span></div>'; }
+  if(sr&&sr.pick&&!sr.open){ var sp=personById(sr.pick); rc+='<div class="rc"><span><b>Treue-Tipp</b><small>'+h(sp?sp.name:"?")+'</small></span><span class="'+(sr.ok?"won":"lost")+'">'+(sr.ok?sgn(treuPts(ME,f))+' T$':'nicht treu')+'</span></div>'; }
   var receipt="";
   if(rc){
     var paid=betPts(ME,f)+treuPts(ME,f);
     receipt='<div class="ticket receipt"><div class="tk-head"><div><span class="tk-title">Quittung</span><span class="tk-sub">'+epName(f)+', dein Schein</span></div>'+(paid>inS?'<span class="stamp won">Gewinn</span>':'')+'</div>'+rc+
-      '<div class="rc-total"><span>Eingesetzt '+tl(inS)+'</span><span>Ausgezahlt <b>'+tl(paid)+'</b></span></div><div class="tk-foot"><span class="barcode" aria-hidden="true"></span><span class="tk-no">'+ticketNo(f)+'</span></div></div>';
+      '<div class="rc-total"><span>Gesetzt '+tl(inS)+'</span><span>Bekommen <b>'+tl(paid)+'</b></span></div><div class="tk-foot"><span class="barcode" aria-hidden="true"></span><span class="tk-no">'+ticketNo(f)+'</span></div></div>';
   }
   var surv=players().map(function(pid){ var r=treuLedger()[pid]&&treuLedger()[pid].res[f]; if(!r||!r.pick||r.open) return ""; var p=personById(r.pick);
-    return '<div class="res-q"><span><b>'+pname(pid)+' · Treue-Tipp</b><small>'+h(p?p.name:"?")+'</small></span><span class="'+(r.ok?"ok":"bad")+'">'+(r.ok?"treu · "+sgn(treuPts(pid,f)):"nicht treu")+'</span></div>'; }).join("");
-  return receipt+'<section class="card"><h3>Auflösung '+epName(f)+'</h3><div>'+rows+surv+'</div>'+(L.roll&&!e.finale?'<p class="hint">'+tl(L.roll)+' ohne Gewinner wandern als Jackpot in die nächste Folge.</p>':'')+'</section>';
+    return '<div class="res-q"><span><b>'+pname(pid)+': Treue-Tipp</b><small>'+h(p?p.name:"?")+'</small></span><span class="'+(r.ok?"ok":"bad")+'">'+(r.ok?sgn(treuPts(pid,f))+" T$":"nicht treu")+'</span></div>'; }).join("");
+  return receipt+'<section class="card"><h3>'+epName(f)+': Wer hat was bekommen?</h3><div>'+(rows+surv||'<p class="hint">Auf diese Folge hat niemand gesetzt.</p>')+'</div></section>';
 }
 function championCard(){
   var rk=ranking(), w=rk[0], tie=rk.length>1&&total(rk[0])===total(rk[1]), SL=seasonLedger();
-  var out='<div class="champ '+(tie?"tie":"")+' pc '+pcls(w)+'"><span>Die Liga ist entschieden</span><b>'+(tie?"Unentschieden an der Spitze!":pname(w)+" gewinnt!")+'</b><span>mit '+tl(total(w))+'</span></div>';
-  out+='<section class="card"><h3>Langzeitwetten</h3><div class="sum">'+seasonQuestions().map(function(q){ var w=seasonWinner(q)||[]; return '<div><span>'+h(q.title)+'</span><span>'+h(q.opts.filter(function(o){ return w.indexOf(o.id)>=0; }).map(function(o){ return o.label; }).join(", ")||"–")+'</span></div>'; }).join("")+'</div>'+
+  var out='<div class="champ '+(tie?"tie":"")+' pc '+pcls(w)+'"><span class="fx-crown">'+CROWN_SVG+'</span><b>'+(tie?"Unentschieden an der Spitze!":(w===ME?"Du gewinnst Tempto!":pname(w)+" gewinnt Tempto!"))+'</b><span>mit '+tl(total(w))+'</span></div>'+rankingCard(), sqa=seasonQuestions().filter(seasonWinner);
+  if(sqa.length) out+='<section class="card"><h3>Langzeitwetten</h3><div class="sum">'+sqa.map(function(q){ var w=seasonWinner(q)||[]; return '<div><span>'+h(q.title)+'</span><span>'+h(q.opts.filter(function(o){ return w.indexOf(o.id)>=0; }).map(function(o){ return o.label; }).join(", ")||"–")+'</span></div>'; }).join("")+'</div>'+
     '<div class="sum">'+players().map(function(pid){ return '<div><span>'+pname(pid)+'</span><span class="ok">'+sgn(SL.pay[pid]||0)+' T$</span></div>'; }).join("")+'</div></section>';
-  var ld=lastDone(); if(ld) out+=resolutionCard(ld);
-  return out;
+  return out+titlesCard()+'<div class="actions row2">'+abtn("show-replay","Show ansehen","")+abtn("go","Alle Wetten","","table")+'</div>';
+}
+function titlesCard(){
+  var got={}, any=false; epNums().forEach(function(f){ if(f>=(main.start||1)&&closed(f)){ var T=epTitles(f); Object.keys(T).forEach(function(pid){ got[pid]=got[pid]||{}; var k=T[pid].e+" "+T[pid].n; got[pid][k]=(got[pid][k]||0)+1; any=true; }); } });
+  return any?'<section class="card"><h3>Titelsammlung</h3>'+players().map(function(pid){ var g=got[pid]||{}; return '<div class="tsm"><b class="'+pcls(pid)+'">'+pname(pid)+'</b><span>'+Object.keys(g).sort(function(a,b){ return g[b]-g[a]; }).map(function(k){ return '<span class="tsm-t">'+h(k)+(g[k]>1?' <i>×'+g[k]+'</i>':'')+'</span>'; }).join("")+'</span></div>'; }).join("")+'</section>':"";
 }
 /* ================= betting slip & live bets (player) ================= */
 function viewBetslip(){
@@ -1791,20 +2082,20 @@ function viewBetslip(){
   if(!e||e.status!=="open"){ ui.screen="home"; return viewHome(); }
   var mine=(E[ME]&&E[ME].bets[f])||{};
   enter("slip-"+f,function(){ ui.slip=JSON.parse(JSON.stringify(mine.stakes||{})); ui.treu=mine.treu||null; });
-  var B=slipBudget(f), left=B-sumStakes(ui.slip), pots=(net.pots&&net.pots.bet)||{}, savedS=entryStake(ME,"bet:"+f,mine), after=cash(ME)+savedS-sumStakes(ui.slip);
+  var B=slipBudget(f), left=B-sumStakes(ui.slip), pots=(net.pots&&net.pots.bet)||{}, savedS=entryStake(ME,"bet:"+f,mine);
   var dirty=JSON.stringify(ui.slip)!==JSON.stringify(mine.stakes||{}) || (ui.treu||null)!==(mine.treu||null), had=!!(mine.stakes||mine.treu), qs=epQuestions(f);
   ui.leftNow=left;
-  var out=flowHead("home",epName(f))+'<h2 class="q">Wetten auf '+epName(f)+'</h2><p class="hint">Tipp auf eine Antwort und stell darunter deinen Einsatz ein. Die Quote zeigt, was ein T$ bringt, wenn die Antwort stimmt. Sie erscheint, sobald drei Leute auf eine Frage gesetzt haben.</p>'+
-    (cash(ME)+savedS<=0?'<p class="okmsg">Du bist pleite. Der Treue-Tipp kostet nichts und bringt dir Bonus-T$.</p>':'')+stepRow(left);
+  var out=flowHead("home",epName(f))+'<h2 class="q">Was passiert in '+epName(f)+'?</h2><p class="hint">Tipp auf eine Antwort. Dort steht: <b class="gold">dein Einsatz → was du bekommst</b>, wenn sie stimmt. Der Betrag ändert sich, solange andere setzen.'+(e.finale?' Heute ist Finale: Du kannst bis zu <b>'+tl(main.rules.bets.ep)+'</b> setzen.':'')+'</p>'+
+    (cash(ME)+savedS<=0?'<p class="okmsg">Du bist gerade pleite. Der Treue-Tipp unten kostet nichts und bringt dir neues Geld.</p>':'')+stepRow(left);
   qs.forEach(function(q){
     var bank=q.jackpot?jackpotFor(f):0, pot=(pots[f+":"+q.id]|0)+bank;
-    var note=[q.hint?h(q.hint):"",bank?"inkl. "+tl(bank)+" Jackpot":"",q.custom?"Frage vom Admin":""].filter(function(x){ return x; }).join(". ");
+    var note=[q.hint?h(q.hint):"",bank?"<b class=\"gold\">Mit "+tl(bank)+" Jackpot</b>":"",q.custom?"Frage vom Admin":""].filter(function(x){ return x; }).join(". ");
     out+=marketCard("slip",q,ui.slip,oddsFor("bet",f+":"+q.id),pot,note);
   });
   var tv=treuLedger()[ME]||{}, lastPick=tv.last, tp=ui.treu&&personById(ui.treu), bonus=main.rules.bets.treu;
-  if(main.rules.treuOn) out+='<section class="card market surv'+(tp?" has":"")+'"><div class="mk-h"><div class="mk-t"><h3>Treue-Tipp</h3><small>Kostenlos. Wer bleibt heute beim Flirten und geht nicht weiter? Nicht zweimal hintereinander dieselbe Person.</small></div><span class="mk-pot bonus">+'+bonus+' T$</span></div><div class="tiles many">'+
+  if(main.rules.treuOn) out+='<section class="card market surv'+(tp?" has":"")+'"><div class="mk-h"><div class="mk-t"><h3>Treue-Tipp</h3><small>Gratis. Wer bleibt heute brav und geht nicht weiter als Flirten?</small></div><span class="mk-pot bonus">+'+bonus+' T$</span></div><div class="tiles many">'+
     vergebeneAt(f).map(function(p){ var on=ui.treu===p.id, blocked=p.id===lastPick; return '<button class="tile'+(on?" on":"")+(blocked?" off":"")+'" data-act="treu-sel" data-v="'+h(p.id)+'" aria-pressed="'+on+'"'+(blocked?' disabled aria-label="'+h(p.name)+', letzte Folge schon gewählt"':'')+'><span class="tl-l">'+h(p.name)+(blocked?'<small>letzte Folge</small>':'')+'</span></button>'; }).join("")+'</div></section>';
-  var cfg={scope:"slip",title:"Wettschein",sub:epName(f)+", "+epDate(f),qs:qs,map:ui.slip,left:left,max:main.rules.bets.ep,after:after,no:ticketNo(f),saveAct:"slip-save",
+  var cfg={scope:"slip",title:"Wettschein",sub:epName(f)+", "+epDate(f),qs:qs,map:ui.slip,left:left,max:main.rules.bets.ep,no:ticketNo(f),saveAct:"slip-save",
     stampOn:had&&!dirty,disabled:!dirty||left<0,extraTxt:tp?"Treue: "+tp.name:"",
     extra:tp?'<div class="sel"><span class="sel-l"><small>Treue-Tipp, kostenlos</small><b>'+h(tp.name)+'</b></span><span class="sel-st"><b class="bonus">+'+bonus+' T$</b></span><button class="sel-x" data-act="treu-sel" data-v="'+h(tp.id)+'" aria-label="Treue-Tipp entfernen">×</button></div>':'',
     short:left<0?"Zu viel":(dirty?"Abgeben":(had?"Abgegeben ✓":"Abgeben")),label:left<0?"Zu viel gesetzt":(dirty?(had?"Änderungen abgeben":"Wettschein abgeben"):(had?"Wettschein abgegeben ✓":"Erst einen Tipp setzen"))};
@@ -1823,7 +2114,7 @@ function blitzOpts(type,lines){
 function blitzForm(){
   var d=ui.bform;
   return '<div class="sheet-wrap anim" role="dialog" aria-modal="true" aria-labelledby="bz-t" data-notx><button class="sheet-bg" data-act="bz-form-close" aria-label="Schließen" tabindex="-1"></button><div class="sheet blitzsheet"><span class="grab" aria-hidden="true"></span>'+
-    '<div class="sheet-h"><div><span class="livehead"><span class="blitzbadge">⚡ Blitz</span></span><h2 id="bz-t">Blitzwette rausschicken</h2></div><button class="xbtn" data-act="bz-form-close" aria-label="Schließen">×</button></div>'+
+    '<div class="sheet-h"><div><span class="livehead"><span class="blitzbadge">'+BOLT+'Blitz</span></span><h2 id="bz-t">Blitzwette rausschicken</h2></div><button class="xbtn" data-act="bz-form-close" aria-label="Schließen">×</button></div>'+
     '<div class="sheet-list"><span class="sublabel">Schnell gewählt</span><div class="chips">'+BLITZ_PRESETS.map(function(t,i){ return '<button class="chip'+(d.q===t?" on":"")+'" data-act="bz-preset" data-v="'+i+'">'+h(t)+'</button>'; }).join("")+'</div>'+
     '<label class="f">Frage<input type="text" id="bz-q" maxlength="100" autocomplete="off" value="'+h(d.q)+'" placeholder="Was passiert gleich?"></label>'+
     '<span class="sublabel">Antworten</span><div class="chips">'+[["yesno","Ja / Nein"],["couples","Paare"],["people","Vergebene"],["custom","Eigene"]].map(function(t){ return '<button class="chip'+(d.type===t[0]?" on":"")+'" data-act="bz-type" data-v="'+t[0]+'">'+t[1]+'</button>'; }).join("")+'</div>'+
@@ -1831,143 +2122,93 @@ function blitzForm(){
     '<span class="sublabel">Zeit zum Setzen</span><div class="seg bz-dur" role="group" aria-label="Zeit">'+BLITZ_DUR.map(function(sec){ return '<button data-act="bz-dur" data-v="'+sec+'" aria-pressed="'+(d.dur===sec)+'">'+(sec<60?sec+" s":(sec/60)+" Min")+'</button>'; }).join("")+'</div>'+
     '<p class="hint">Jede*r kann bis zu '+tl(main.rules.bets.blitz)+' setzen. Liegt niemand richtig, bekommen alle ihren Einsatz zurück.</p>'+
     (ui.err?'<p class="err" role="alert">'+h(ui.err)+'</p>':'')+'</div>'+
-    '<div class="actions"><button class="btn big primary" data-act="bz-send">⚡ Blitzwette rausschicken</button></div></div></div>';
+    '<div class="actions"><button class="btn big primary" data-act="bz-send">'+BOLT+'Blitzwette rausschicken</button></div></div></div>';
 }
 function blitzSheet(){
-  if(!main||main.phase==="done"||!ME) return "";
+  if(!main||main.phase==="done"||!ME||SHOW) return "";
   ui.blitzSeen=ui.blitzSeen||[];
   var b=(main.blitz||[]).filter(function(x){ return blitzOpen(x) && !(E[ME]&&E[ME].blitz[x.id]) && ui.blitzSeen.indexOf(x.id)<0; })[0];
   if(!b||blitzLeft(b.id)<=0) return "";
   if(ui.blitzFor!==b.id){ ui.blitzFor=b.id; ui.blitzStake={}; ui.blitzAnim=true; try{ if(navigator.vibrate) navigator.vibrate([60,40,60,40,120]); }catch(x){} }
-  var put=sumStakes(ui.blitzStake), left=blitzLeft(b.id)-put, pot=((net.pots&&net.pots.blitz)||{})[b.id]|0, m={}; m[b.id]=ui.blitzStake;
+  var put=sumStakes({x:ui.blitzStake}), left=blitzLeft(b.id)-put, pot=((net.pots&&net.pots.blitz)||{})[b.id]|0, pick=b.opts.filter(function(o){ return ui.blitzStake[o.id]; })[0];
+  ui.leftNow=left;
   var html='<div class="sheet-wrap'+(ui.blitzAnim?" anim":"")+'" role="dialog" aria-modal="true" aria-labelledby="bzs-t"><button class="sheet-bg" data-act="bz-skip" data-v="'+h(b.id)+'" aria-label="Diesmal nicht" tabindex="-1"></button><div class="sheet blitzsheet hot"><span class="grab" aria-hidden="true"></span>'+
-    '<div class="sheet-h"><div><span class="livehead"><span class="blitzbadge">⚡ Blitz</span><b class="bz-clock num" data-until="'+(b.until||"")+'">'+(b.until?fmtLeft(b.until-srvNow()):"offen")+'</b>'+coinTxt(pot)+' im Pott</span><h2 id="bzs-t">'+h(b.q)+'</h2></div><button class="xbtn" data-act="bz-skip" data-v="'+h(b.id)+'" aria-label="Diesmal nicht">×</button></div>'+
-    '<p class="hint">Du kannst bis zu '+tl(Math.max(0,left))+' setzen. Wenn die Zeit abläuft, ist Schluss.</p>'+stepPicker()+stakeRows("blitz",b.id,b.opts,m,left,oddsFor("blitz",b.id),pot)+
-    '<div class="actions"><button class="btn big primary" data-act="bz-bet" data-v="'+h(b.id)+'"'+(put?"":" disabled")+'>'+(put?tl(put)+" setzen":"Erst T$ setzen")+'</button></div></div></div>';
+    '<div class="sheet-h"><div><span class="livehead"><span class="blitzbadge">'+BOLT+(b.by&&prof(b.by)?(b.by===ME?"Von dir":"Von "+pname(b.by)):"Blitz")+'</span><b class="bz-clock num" data-until="'+(b.until||"")+'">'+(b.until?fmtLeft(b.until-srvNow()):"offen")+'</b><span class="mk-pot">'+coinTxt(pot)+'</span></span><h2 id="bzs-t">'+h(b.q)+'</h2></div><button class="xbtn" data-act="bz-skip" data-v="'+h(b.id)+'" aria-label="Diesmal nicht">×</button></div>'+
+    '<div class="bz-play">'+tilesFor("blitz",{id:b.id,opts:b.opts,multi:false},ui.blitzStake,{pot:pot,odds:oddsFor("blitz",b.id),saved:{},draft:ui.blitzStake,multi:false})+(put?'<div class="bz-step"><small>Höchstens '+tl(blitzLeft(b.id))+'</small>'+stepPicker()+'</div>':'')+'</div>'+
+    '<div class="actions"><button class="btn big primary" data-act="bz-bet" data-v="'+h(b.id)+'"'+(put?"":" disabled")+'>'+(put?tl(put)+" auf „"+h(pick.label)+"“ setzen":"Tipp auf eine Antwort")+'</button></div></div></div>';
   ui.blitzAnim=false; return html;
 }
 function blitzCard(){
   if(!main) return "";
   var list=(main.blitz||[]).slice().reverse(), pots=(net.pots&&net.pots.blitz)||{}, L=blitzLedger();
   var open=list.filter(blitzOpen), toResolve=list.filter(function(b){ return b.state!=="done" && !blitzOpen(b); }), recent=list.filter(function(b){ return b.state==="done"; }).slice(0,3);
-  if(!isAdmin() && !open.length && !recent.length) return "";
-  var out='<section class="card blitzcard"><div class="mk-h"><h3>⚡ Blitzwetten</h3>'+(isAdmin()&&main.phase!=="done"?'<button class="btn sm primary" data-act="bz-form">Blitzwette rausschicken</button>':'')+'</div>';
+  var ce=curEp(), liveNow=ce!=null&&ep(ce).status==="live";
+  recent=ce!=null&&ep(ce).status!=="open"?recent.filter(function(b){ return !b.f||b.f===ce; }):[];
+  if((!isAdmin()||liveNow) && !open.length && !recent.length && !(isAdmin()&&toResolve.length)) return "";
+  var out='<section class="card blitzcard"><div class="mk-h"><h3>⚡ Blitzwetten</h3>'+(isAdmin()&&main.phase!=="done"&&!liveNow?'<button class="btn sm" data-act="bz-form">Rausschicken</button>':'')+'</div>';
   open.forEach(function(b){ var mine=E[ME]&&E[ME].blitz[b.id], put=mine&&mine.stake?sumStakes(mine.stake):0;
-    out+='<div class="livebet"><div class="lt"><span class="livehead"><span class="blitzbadge">⚡ läuft</span><b class="bz-clock num" data-until="'+(b.until||"")+'">'+(b.until?fmtLeft(b.until-srvNow()):"")+'</b></span><b>'+h(b.q)+'</b><small>Pott '+(pots[b.id]|0)+(put?" · du hast "+tl(put)+" gesetzt":"")+'</small></div>'+
+    out+='<div class="livebet"><div class="lt"><span class="livehead"><span class="blitzbadge">'+BOLT+'läuft</span><b class="bz-clock num" data-until="'+(b.until||"")+'">'+(b.until?fmtLeft(b.until-srvNow()):"")+'</b></span><b>'+h(b.q)+'</b><small>Im Pott '+tl(pots[b.id]|0)+(put?", du hast "+tl(put)+" gesetzt":"")+'</small></div>'+
       '<div class="chips">'+(!put&&!isAdmin()?'<button class="btn sm" data-act="bz-reopen" data-v="'+h(b.id)+'">Jetzt setzen</button>':'')+(isAdmin()?(!put?'<button class="btn sm" data-act="bz-reopen" data-v="'+h(b.id)+'">Selbst setzen</button>':'')+'<button class="btn sm" data-act="bz-close" data-v="'+h(b.id)+'">Jetzt schließen</button>':'')+'</div></div>'; });
   if(isAdmin()) toResolve.forEach(function(b){ var pot=pots[b.id]|0;
-    out+='<div class="livebet todo"><div class="lt"><b>'+h(b.q)+'</b><small>'+(pot?"Zeit ist um. Was ist richtig? Pott "+pot:"Zeit ist um. Niemand hat gesetzt.")+'</small></div>'+
+    out+='<div class="livebet todo"><div class="lt"><b>'+h(b.q)+'</b><small>'+(pot?"Zeit ist um. Was ist richtig? Im Pott "+tl(pot):"Zeit ist um. Niemand hat gesetzt.")+'</small></div>'+
       (pot?'<div class="chips">'+b.opts.map(function(o){ return '<button class="chip" data-act="bz-win" data-c="'+h(b.id)+'" data-v="'+h(o.id)+'">'+h(o.label)+'</button>'; }).join("")+'</div>':'<div><button class="btn sm" data-act="bz-drop" data-v="'+h(b.id)+'">Erledigt</button></div>')+'</div>'; });
   else if(toResolve.length) out+='<p class="hint">'+toResolve.length+' Blitzwette'+(toResolve.length>1?"n warten":" wartet")+' auf die Auflösung.</p>';
   recent.forEach(function(b){ var r=L.q[b.id]||{}, mine=E[ME]&&E[ME].blitz[b.id], put=mine&&mine.stake?sumStakes(mine.stake):0, got=(r.pay||{})[ME]||0;
     var w=b.opts.filter(function(o){ return (b.win||[]).indexOf(o.id)>=0; }).map(function(o){ return o.label; }).join(", ")||"–";
-    out+='<div class="res-q"><span><b>'+h(b.q)+'</b><small>Richtig: '+h(w)+(r.refund&&r.T?" · niemand lag richtig, Einsatz zurück":(r.T?" · Pott "+r.T:""))+'</small></span><span class="'+(put?(got>put?"ok":(got===put?"":"bad")):"")+'">'+(put?(got-put>=0?"+":"")+(got-put)+" T$":"")+'</span></div>'; });
-  return out+'</section>';
-}
-function liveSheet(){
-  if(!main||main.phase!=="season") return "";
-  var f=curEp(), e=f&&ep(f); if(!e||e.status!=="live") return "";
-  ui.liveSeen=ui.liveSeen||[];
-  var l=e.live.filter(function(x){ return x.state==="open" && !(E[ME]&&E[ME].live[f+":"+x.id]) && ui.liveSeen.indexOf(f+":"+x.id)<0; })[0];
-  if(!l||liveLeft(ME,f)<=0) return "";
-  if(ui.liveFor!==f+":"+l.id){ ui.liveFor=f+":"+l.id; ui.liveStake={}; ui.liveAnim=true; try{ if(navigator.vibrate) navigator.vibrate([40,40,40]); }catch(x){} }
-  var put=sumStakes(ui.liveStake), left=liveLeft(ME,f)-put, pot=((net.pots&&net.pots.live)||{})[f+":"+l.id]|0;
-  var html='<div class="sheet-wrap'+(ui.liveAnim?" anim":"")+'" role="dialog" aria-modal="true" aria-labelledby="live-t"><button class="sheet-bg" data-act="live-skip" data-v="'+h(l.id)+'" aria-label="Diesmal nicht" tabindex="-1"></button><div class="sheet"><span class="grab" aria-hidden="true"></span>'+
-    '<div class="sheet-h"><div><span class="livehead"><span class="livebadge"><i></i>Live</span>'+coinTxt(pot)+' im Pott</span><h2 id="live-t">'+h(l.q)+'</h2></div><button class="xbtn" data-act="live-skip" data-v="'+h(l.id)+'" aria-label="Diesmal nicht">×</button></div>'+
-    '<p class="hint">Du kannst noch '+tl(left)+' setzen. Schnell sein: Der Admin schließt die Wette gleich.</p>'+stepPicker()+stakeRows("live",l.id,l.opts,liveMap(l.id),left,oddsFor("live",f+":"+l.id),pot)+
-    '<div class="actions"><button class="btn big primary" data-act="live-bet" data-v="'+h(l.id)+'"'+(put?"":" disabled")+'>'+(put?tl(put)+" setzen":"Erst T$ setzen")+'</button></div></div></div>';
-  ui.liveAnim=false; return html;
-}
-function liveMap(id){ var m={}; m[id]=ui.liveStake||{}; return m; }
-function liveList(f,admin){
-  var e=ep(f), pots=(net.pots&&net.pots.live)||{};
-  if(!e.live.length && !admin) return "";
-  var out='<section class="card"><h3>Live-Wetten</h3>';
-  if(!e.live.length) out+='<p class="hint">Noch keine Live-Wette in dieser Folge.</p>';
-  e.live.forEach(function(l){
-    var mine=E[ME]&&E[ME].live[f+":"+l.id], put=mine&&mine.stake?sumStakes(mine.stake):0, pot=pots[f+":"+l.id]|0;
-    var st=l.state==="open"?"Wetten offen":(l.state==="closed"?"Wetten geschlossen":"Richtig: "+l.opts.filter(function(o){ return (l.win||[]).indexOf(o.id)>=0; }).map(function(o){ return o.label; }).join(", "));
-    var my=put?" · Du: "+l.opts.filter(function(o){ return mine.stake[o.id]; }).map(function(o){ return o.label+" "+mine.stake[o.id]; }).join(", "):"";
-    out+='<div class="livebet"><div class="lt">'+(l.state==="open"?'<span class="livebadge"><i></i>Live</span>':'')+'<b>'+h(l.q)+'</b><small>'+h(st)+' · Pott '+pot+h(my)+'</small></div>';
-    if(admin){
-      if(l.state==="open") out+='<div class="chips"><button class="btn sm" data-act="live-close" data-v="'+h(l.id)+'">Wetten schließen</button>'+(!put&&liveLeft(ME,f)>0?'<button class="btn sm" data-act="live-reopen" data-v="'+h(l.id)+'">Selbst mitsetzen</button>':'')+'</div>';
-      else if(l.state==="closed") out+='<div class="chips">'+l.opts.map(function(o){ return '<button class="chip" data-act="live-win" data-c="'+h(l.id)+'" data-v="'+h(o.id)+'">'+h(o.label)+' ist richtig</button>'; }).join("")+'</div>';
-      else out+='<div><button class="btn sm" data-act="live-undo" data-v="'+h(l.id)+'">Auflösung ändern</button></div>';
-    } else if(l.state==="open" && !put && liveLeft(ME,f)>0) out+='<div><button class="btn sm" data-act="live-reopen" data-v="'+h(l.id)+'">Jetzt setzen</button></div>';
-    out+='</div>';
-  });
-  if(admin && ep(f).status==="live"){
-    if(ui.liveForm){
-      out+='<div class="editor"><span class="sublabel">Vorschläge</span><div class="chips">'+LIVE_PRESETS.map(function(t,i){ return '<button class="chip'+(ui.liveQ===t?" on":"")+'" data-act="live-preset" data-v="'+i+'">'+h(t)+'</button>'; }).join("")+'</div>'+
-        '<label class="f">Frage<input type="text" id="lq" maxlength="80" autocomplete="off" value="'+h(ui.liveQ||"")+'"></label><label class="f">Antworten, mit Komma getrennt<input type="text" id="lo" maxlength="160" autocomplete="off" value="'+h(ui.liveO||"Ja, Nein")+'"></label>'+
-        (ui.err?'<p class="err" role="alert">'+h(ui.err)+'</p>':"")+'<div class="actions"><button class="btn big primary" data-act="live-start">Live-Wette starten</button><button class="btn" data-act="live-form-close">Abbrechen</button></div></div>';
-    } else out+='<div class="actions"><button class="btn" data-act="live-form">Neue Live-Wette starten</button></div>';
-  }
+    out+='<div class="res-q"><span><b>'+h(b.q)+'</b><small>Richtig: '+h(w)+(r.refund&&r.T?". Niemand lag richtig, Einsatz zurück":"")+'</small></span><span class="'+(put?(got>put?"ok":(got===put?"":"bad")):"")+'">'+(put?(got-put>=0?"+":"")+(got-put)+" T$":"")+'</span></div>'; });
   return out+'</section>';
 }
 
+
+
+
 /* ================= board: live bets + resolution ================= */
-function mySlipCard(f){
-  var mine=E[ME]&&E[ME].bets[f], rows="";
-  if(!mine||mine.hidden) return '<section class="card"><h3>Dein Wettschein</h3><p class="hint">Für diese Folge hast du keinen Wettschein abgegeben.</p></section>';
-  epQuestions(f).forEach(function(q){ var m=(mine.stakes||{})[q.id]; if(!m) return;
-    var picks=q.opts.filter(function(o){ return m[o.id]; }).map(function(o){ return h(o.label)+" "+m[o.id]; }).join(", ");
-    if(picks) rows+='<div class="res-q"><span><b>'+h(q.title)+'</b><small>'+picks+'</small></span><span class="num">'+tl(sumStakes({x:m}))+'</span></div>'; });
-  if(mine.treu){ var tpp=personById(mine.treu); rows+='<div class="res-q"><span><b>Treue-Tipp</b><small>'+h(tpp?tpp.name:"?")+'</small></span><span></span></div>'; }
-  return '<section class="card"><h3>Dein Wettschein</h3>'+(rows||'<p class="hint">Keine T$ gesetzt.</p>')+'</section>';
-}
-function resChips(act,q,opts,sel){
-  return '<div class="chips">'+opts.map(function(o){ return '<button class="chip'+(sel.indexOf(o.id)>=0?" on":"")+'" data-act="'+act+'" data-c="'+h(q)+'" data-v="'+h(o.id)+'" aria-pressed="'+(sel.indexOf(o.id)>=0)+'">'+h(o.label)+'</button>'; }).join("")+'</div>';
-}
+
+
 function viewBoard(){
   var f=curEp(), e=f&&ep(f);
-  if(!e||e.status==="open"){ ui.screen="home"; return viewHome(); }
+  if(!e||e.status!=="review"||!isAdmin()){ ui.screen="home"; return viewHome(); }
   var label=epName(f)+(e.finale?" · Finale":""), out="";
-  if(!isAdmin()){
-    enter("watch-"+f);
-    return flowHead("home",label)+'<h2 class="q">'+(e.status==="live"?h(label)+" läuft":"Wird aufgelöst")+'</h2><p class="hint">'+(e.status==="live"?"Live-Wetten erscheinen automatisch. Die Seite aktualisiert sich von selbst.":"Gleich siehst du, wer richtig lag.")+'</p>'+liveList(f,false)+mySlipCard(f);
-  }
-  if(e.status==="live"){
-    enter("live-"+f,function(){ ui.liveForm=false; });
-    out+=flowHead("home",label,0,2)+'<h2 class="q">'+h(label)+' läuft</h2><p class="hint">Starte Live-Wetten, wenn sich etwas anbahnt. Nach der Folge tippst du die richtigen Antworten an.</p>';
-    if(ui.msg) out+='<p class="okmsg toast" role="status">'+h(ui.msg)+'</p>';
-    return out+liveList(f,true)+mySlipCard(f)+primary("b-live-done","Folge ist vorbei, auflösen");
-  }
-  enter("review-"+f,function(){ ui.rstep=0; });
+  enter("review-"+f,function(){ ui.rstep=0; ui.rbz=(main.blitz||[]).filter(function(b){ return b.state!=="done"; }).map(function(b){ return b.id; }); });
   var steps=resolveSteps(f), k=Math.max(0,Math.min(steps.length-1,ui.rstep|0)), st=steps[k], r=e.res||{};
-  var betSteps=steps.filter(function(x){ return ["q","treu","live","season"].indexOf(x.k)>=0; }), wl="Wette "+(betSteps.indexOf(st)+1)+" von "+betSteps.length;
+  var betSteps=steps.filter(function(x){ return ["q","treu","live","blitz","season"].indexOf(x.k)>=0; }), wl="Frage "+(betSteps.indexOf(st)+1)+" von "+betSteps.length;
   ui.rstep=k;
-  out+=flowHead(k===0?"b-relive":"r-prev",label+" · Auflösung",k,steps.length);
-  if(isDemo() && st.k!=="sum") out+='<div class="actions"><button class="btn" data-act="demo-resolve">Demo: alles zufällig beantworten</button></div>';
-  var big=function(act,c,opts,sel,multi){ return '<div class="tiles'+(opts.length>4?" many":"")+' ask">'+opts.map(function(o){ var on=sel.indexOf(o.id)>=0; return '<button class="tile'+(on?" on":"")+'" data-act="'+act+'" data-c="'+h(c)+'" data-v="'+h(o.id)+'" aria-pressed="'+on+'"><span class="tl-l">'+h(o.label)+'</span></button>'; }).join("")+'</div>'+(multi?'<p class="hint">Mehrere Antworten möglich.</p>':''); };
+  out+=flowHead(k===0?"b-relive":"r-prev",label,k,steps.length);
+  var big=function(act,c,opts,sel,multi){ return '<div class="tiles'+(opts.length>4?" many":"")+' ask">'+opts.map(function(o){ var on=sel.indexOf(o.id)>=0; return '<button class="tile'+(on?" on":"")+'" data-act="'+act+'" data-c="'+h(c)+'" data-v="'+h(o.id)+'" aria-pressed="'+on+'"><span class="tl-l">'+h(o.label)+'</span></button>'; }).join("")+'</div>'+(multi&&!(st.q&&/Mehrere/.test(st.q.hint||""))?'<p class="hint">Mehrere Antworten möglich.</p>':''); };
   var potOf=function(kind,key,bank){ var p=net.pots&&net.pots[kind]; return ((p&&p[key])|0)+(bank||0); };
-  var nextBtn=function(ok){ return '<div class="actions dock"><button class="btn big primary" data-act="r-next"'+(ok?"":" disabled")+'>'+(ok?"Weiter":"Erst eine Antwort wählen")+'</button></div>'; };
+  var nextBtn=function(ok){ return '<div class="actions dock"><button class="btn big primary" data-act="r-next"'+(ok?"":" disabled")+'>'+(ok?"Weiter":"Erst eine Antwort wählen")+'</button></div>'+(isDemo()?'<div class="actions"><button class="btn" data-act="demo-resolve">Demo: alles zufällig beantworten</button></div>':''); };
   if(st.k==="q"){
     var q=st.q, sel=q.custom?(q.custom.win||[]):(r[q.id]||[]);
     out+='<span class="label">'+wl+'</span><h2 class="q">'+h(q.title)+'</h2><p class="hint">'+(q.hint?h(q.hint)+'. ':'')+coinTxt(potOf("bet",f+":"+q.id,q.jackpot?jackpotFor(f):0))+' im Pott.</p>'+big("res-set",q.id,q.opts,sel,q.multi)+nextBtn(sel.length>0);
   } else if(st.k==="treu"){
     var picks=treuPicks(f).map(function(id){ return personById(id); }).filter(function(p){ return p; });
     var tr=e.tr;
-    out+='<span class="label">'+wl+' · Treue-Tipp</span><h2 class="q">Wer ist heute weiter als Flirten gegangen?</h2><p class="hint">Gefragt wird nur nach den Vergebenen, auf die jemand getippt hat. Kuscheln, Kuss oder mehr zählt als „weiter“.</p>'+
+    out+='<span class="label">'+wl+' · Treue-Tipp</span><h2 class="q">Wer ist heute weiter als Flirten gegangen?</h2><p class="hint">Kuscheln, Kuss oder mehr zählt. Hier stehen nur die, auf die jemand getippt hat.</p>'+
       '<div class="tiles many ask">'+picks.map(function(p){ var on=tr.untreu.indexOf(p.id)>=0; return '<button class="tile'+(on?" on":"")+'" data-act="untreu-tog" data-v="'+h(p.id)+'" aria-pressed="'+on+'"><span class="tl-l">'+h(p.name)+'</span></button>'; }).join("")+'</div>'+
       '<div class="tiles ask"><button class="tile'+(tr.done&&!tr.untreu.length?" on":"")+'" data-act="untreu-none" aria-pressed="'+(tr.done&&!tr.untreu.length)+'"><span class="tl-l">Alle blieben treu</span></button></div>'+nextBtn(tr.done);
   } else if(st.k==="live"){
     var l=st.l;
     out+='<span class="label">'+wl+' · Live-Wette</span><h2 class="q">'+h(l.q)+'</h2><p class="hint">'+coinTxt(potOf("live",f+":"+l.id))+' im Pott.</p>'+big("live-ans",l.id,l.opts,l.win||[],false)+nextBtn(l.state==="done");
+  } else if(st.k==="blitz"){
+    var bb=st.b;
+    out+='<span class="label">'+wl+' · Blitzwette</span><h2 class="q">'+h(bb.q)+'</h2><p class="hint">'+coinTxt(potOf("blitz",bb.id))+' im Pott.</p>'+big("bz-ans",bb.id,bb.opts,bb.win||[],false)+nextBtn(bb.state==="done");
   } else if(st.k==="finale"){
-    out+='<span class="label">'+(betSteps.length?"Alle Wetten beantwortet":"Auf diese Folge hat niemand gesetzt")+'</span><h2 class="q">War das das Finale?</h2><p class="hint">Im Finale werden danach die Langzeitwetten aufgelöst und die Saison endet.</p>'+
+    out+='<span class="label">'+(betSteps.length?"Fast fertig":"Auf diese Folge hat niemand gesetzt")+'</span><h2 class="q">War das das Finale?</h2><p class="hint">Im Finale werden danach die Langzeitwetten aufgelöst und die Saison endet.</p>'+
       '<div class="tiles ask"><button class="tile'+(!e.finale?" on":"")+'" data-act="fin-set" data-v="0" aria-pressed="'+(!e.finale)+'"><span class="tl-l">Nein</span></button><button class="tile'+(e.finale?" on":"")+'" data-act="fin-set" data-v="1" aria-pressed="'+e.finale+'"><span class="tl-l">Ja, das Finale</span></button></div>'+nextBtn(true);
   } else if(st.k==="season"){
     var sq=st.q, sw=seasonWinner(sq)||[];
     out+='<span class="label">'+wl+' · Langzeitwette</span><h2 class="q">'+h(sq.title)+'</h2><p class="hint">'+(sq.hint?h(sq.hint)+'. ':'')+coinTxt(potOf("season",sq.id))+' im Pott.</p>'+big("sres-set",sq.id,sq.opts,sw,sq.multi)+nextBtn(sw.length>0);
   } else {
     var left=openAnswers(f);
-    out+='<h2 class="q">Pötte verteilen</h2><p class="hint">'+(left?"Es sind noch "+left+" Wetten offen. Geh zurück und beantworte sie.":"Alles beantwortet. Mit „Folge abschließen“ werden die Pötte verteilt und alle sehen die Ergebnisse.")+'</p>';
-    out+=resolutionCard(f);
-    out+='<section class="card"><h3>Bilanz dieser Folge</h3><div class="rank">'+players().map(function(pid){
-      return '<div class="rk '+pcls(pid)+'"><span class="pos"></span><span class="nm"><span class="pdot"></span><span>'+pname(pid)+'</span></span><span class="pts num">'+sgn(epNet(pid,f))+'<small class="cur"> T$</small></span></div><div class="rkx">Einsatz '+epStake(pid,f)+' · Gewinn '+betPts(pid,f)+' · Bonus '+treuPts(pid,f)+'</div>';
-    }).join("")+'</div></section>';
-    out+='<div class="actions dock"><button class="btn big primary" data-act="b-done"'+(left?" disabled":"")+'>'+(left?"Noch "+left+" offen":(e.finale?"Finale abschließen":"Folge abschließen"))+'</button></div>';
+    out+='<h2 class="q">Bereit für die Show?</h2><p class="hint">'+(left?"Es "+(left>1?"sind noch "+left+" Fragen":"ist noch eine Frage")+" offen. Geh zurück und beantworte sie.":"Bisher weiß niemand, wer gewonnen hat. Mit dem Start läuft die Auflösung auf allen Handys.")+'</p>';
+    var rowsA=betSteps.map(function(x){ var t,a2;
+      if(x.k==="q"){ t=x.q.title; var w=qWinners(f,x.q)||[]; a2=x.q.opts.filter(function(o){ return w.indexOf(o.id)>=0; }).map(function(o){ return o.label; }).join(", "); }
+      else if(x.k==="treu"){ t="Weiter als Flirten"; a2=e.tr.done?(e.tr.untreu.map(function(id){ var p=personById(id); return p?p.name:"?"; }).join(", ")||"Niemand"):""; }
+      else if(x.k==="season"){ t=x.q.title; var w2=seasonWinner(x.q)||[]; a2=x.q.opts.filter(function(o){ return w2.indexOf(o.id)>=0; }).map(function(o){ return o.label; }).join(", "); }
+      else { var y=x.l||x.b; t=y.q; a2=y.state==="done"?y.opts.filter(function(o){ return (y.win||[]).indexOf(o.id)>=0; }).map(function(o){ return o.label; }).join(", "):""; }
+      return '<button class="ansrow" data-act="r-jump" data-v="'+steps.indexOf(x)+'"><span><small>'+h(t)+'</small><b>'+h(a2||"Noch offen")+'</b></span><span class="ar-e">Ändern</span></button>'; }).join("");
+    if(rowsA) out+='<section class="card"><h3>Deine Antworten</h3><div>'+rowsA+'</div></section>';
+    out+='<div class="actions dock"><button class="btn big primary" data-act="b-done"'+(left?" disabled":"")+'>'+(left?"Noch "+left+" offen":"Show starten")+'</button></div>';
   }
   return out;
 }
@@ -1976,30 +2217,38 @@ function viewBoard(){
 function viewTable(){
   enter("table");
   var ns=epNums().filter(function(n){ return n>=(main.start||1); }), pl=players(), SV=treuLedger(), SL=seasonLedger(), st=main.rules.bets.start;
-  var out=flowHead("home","Konto")+'<h2 class="q">Konto &amp; Bilanz</h2><p class="hint">Alle starten mit '+tl(st)+'. Pro Folge siehst du, was nach Einsatz, Gewinn und Bonus übrig blieb.</p>';
+  var out=flowHead("home","Details")+'<h2 class="q">Alle Folgen im Detail</h2>';
   out+='<section class="card"><div class="scroll"><table class="tbl"><thead><tr><th></th>'+pl.map(function(pid){ return '<th class="r pcol '+pcls(pid)+'">'+pname(pid)+'</th>'; }).join("")+'</tr></thead><tbody>'+
     '<tr><td>Start</td>'+pl.map(function(){ return '<td class="r">'+st+'</td>'; }).join("")+'</tr>'+
     ns.map(function(n){ var c=closed(n); return '<tr><td>'+epName(n)+(c?"":' <span class="d">läuft</span>')+'</td>'+pl.map(function(pid){ return '<td class="r">'+(c?sgn(epNet(pid,n)):"–")+'</td>'; }).join("")+'</tr>'; }).join("")+
     '<tr><td>Langzeit'+(SL.done?"":' <span class="d">offen</span>')+'</td>'+pl.map(function(pid){ return '<td class="r">'+(SL.done?sgn(seasonPts(pid)-mon(pid).season):"–")+'</td>'; }).join("")+'</tr>'+
     ((main.blitz||[]).some(function(b){ return b.state==="done"; })?'<tr><td>Blitzwetten</td>'+pl.map(function(pid){ var paid=blitzLedger().pay[pid]||0, st=0; (main.blitz||[]).forEach(function(b){ var x=E[pid]&&E[pid].blitz[b.id]; if(b.state==="done"&&x&&x.stake) st+=sumStakes(x.stake); }); return '<td class="r">'+sgn(paid-st)+'</td>'; }).join("")+'</tr>':"")+
-    '<tr class="total"><td>Konto</td>'+pl.map(function(pid){ return '<td class="r">'+total(pid)+'</td>'; }).join("")+'</tr></tbody></table></div><p class="hint">Offene Einsätze zählen schon zum Konto, bis die Folge aufgelöst ist.</p></section>';
+    '<tr class="total"><td>Konto</td>'+pl.map(function(pid){ return '<td class="r">'+total(pid)+'</td>'; }).join("")+'</tr></tbody></table></div><p class="hint">Was gerade gesetzt ist, zählt bis zur Auflösung noch zum Konto.</p></section>';
   out+='<section class="card"><h3>Treue-Tipps</h3><div class="sum">'+pl.map(function(pid){ var sv=SV[pid]||{hits:0,tries:0}; return '<div><span>'+pname(pid)+'</span><span>'+(sv.tries?sv.hits+" von "+sv.tries+" richtig":"noch keiner")+'</span></div>'; }).join("")+'</div></section>';
-  if(lastDone()) out+=resolutionCard(lastDone());
-  return out;
+  var cl=ns.filter(closed), cf=cl.indexOf(ui.tabEp)>=0?ui.tabEp:cl[cl.length-1];
+  if(cl.length>1) out+='<div class="chips eppick" role="group" aria-label="Folge wählen">'+cl.map(function(n){ return '<button class="chip'+(n===cf?" on":"")+'" data-act="tab-ep" data-v="'+n+'" aria-pressed="'+(n===cf)+'">'+epName(n)+'</button>'; }).join("")+'</div>';
+  if(cf) out+=resolutionCard(cf);
+  return out+titlesCard();
 }
 function viewRules(){
   enter("rules");
-  var BT=main.rules.bets;
-  var out=flowHead("home","Regeln")+'<h2 class="q">So funktioniert’s</h2><p class="hint">Alle starten mit '+tl(BT.start)+'. Einsätze gehen vom Konto ab, gewonnene Pötte kommen drauf. Wer nach dem Finale am meisten hat, gewinnt.</p>';
-  var epm=main.markets.filter(function(m){ return m.on&&m.scope==="ep"; }), jm=epm.filter(function(m){ return m.jackpot; })[0];
-  out+='<section class="card"><h3>Wettschein</h3><p class="hint">Vor jeder Folge setzt du auf diese Fragen, pro Folge höchstens '+tl(BT.ep)+' (Live-Wetten zählen mit):</p><div class="sum">'+epm.map(function(m){ return '<div><span>'+h(m.perCouple?"Pro Paar: "+m.q:m.q)+'</span><span>'+h(mkSummary(m))+'</span></div>'; }).join("")+'</div><p class="hint">Dazu kommen Fragen, die der Admin für einzelne Folgen stellt.'+(jm?' Den Jackpot gibt es bei „'+h(jm.q)+'“.':'')+'</p></section>';
-  out+='<section class="card"><h3>Der Pott</h3><p class="hint">Alle Einsätze einer Frage landen in einem Pott. Wer richtig liegt, teilt ihn sich im Verhältnis der Einsätze. Beispiel: Lena setzt 10 T$ auf „Kuss“, Tom 5 T$ auf „Kuss“, Mia 15 T$ auf „Nur Flirten“. Es gibt einen Kuss, im Pott liegen 30 T$: Lena bekommt 20 T$, Tom 10 T$.</p><p class="hint">Ausgezahlt wird in ganzen T$. Reste gehen an die, die am nächsten am nächsten Dollar dran sind, so wird immer genau der ganze Pott ausgezahlt. Liegt niemand richtig, wandert der Pott als Jackpot zu „Wie weit geht es heute?“ in der nächsten Folge. Aufgelöst wird nach der Folge nur, worauf auch jemand gesetzt hat.</p></section>';
-  if(main.rules.treuOn) out+='<section class="card"><h3>Treue-Tipp</h3><p class="hint">Kostet nichts. Jede Folge tippst du auf eine*n Vergebene*n, die oder der nicht weiter als Flirten geht. Richtig: '+sgn(BT.treu)+' T$. Nicht zweimal hintereinander dieselbe Person. Wer pleite ist, kann damit wieder Geld holen.</p></section>';
-  out+='<section class="card"><h3>⚡ Blitzwetten</h3><p class="hint">Schickt der Admin jederzeit raus, mit Countdown. Du kannst bis zu '+tl(BT.blitz)+' setzen, bis die Zeit abläuft. Liegt niemand richtig, bekommen alle ihren Einsatz zurück.</p></section>';
-  out+='<section class="card"><h3>Live-Wetten</h3><p class="hint">Startet der Admin während der Folge. Sie erscheinen sofort auf allen Handys und zählen zum Höchsteinsatz der Folge.</p></section>';
-  out+='<section class="card"><h3>Langzeitwetten</h3><p class="hint">Vor dem Saisonstart setzt du bis zu '+tl(BT.season)+'. Hier geht es um alles, was nur selten passiert. Ausgezahlt wird nach dem Finale.</p><div class="sum">'+main.markets.filter(function(m){ return m.on&&m.scope==="season"; }).map(function(m){ return '<div><span>'+h(m.perCouple?"Pro Paar: "+m.q:m.q)+'</span><span>'+h(mkSummary(m))+'</span></div>'; }).join("")+'</div></section>';
-  return out;
+  var BT=main.rules.bets, row=function(t,x){ return '<div class="ex"><b>'+t+'</b><span>'+x+'</span></div>'; }, on=function(sc){ return main.markets.filter(function(m){ return m.on&&m.scope===sc; }); };
+  var ql=function(list){ return list.map(function(m){ return '<div class="ex"><b>'+h(m.perCouple?"Pro Paar: "+m.q:m.q)+'</b><span>'+h(mkSummary(m))+'</span></div>'; }).join(""); };
+  return flowHead("home","Regeln")+'<h2 class="q">So funktioniert’s</h2><p class="hint">Alle starten mit '+tl(BT.start)+'. Wer nach dem Finale am meisten hat, gewinnt.</p><div class="actions">'+abtn("how","Anleitung in 3 Bildern","")+'</div>'+
+    '<section class="card"><h3>So läuft eine Folge</h3><ol class="todo plain"><li><span class="td-n">1</span><div class="td-b"><b>Tippen</b><small>Vor der Folge setzt du bis zu '+tl(BT.epn)+' auf das, was passiert.</small></div></li><li><span class="td-n">2</span><div class="td-b"><b>Schauen</b><small>Auf der Wett-Tafel siehst du, wer worauf gesetzt hat. Dazu kommen Blitzwetten.</small></div></li><li><span class="td-n">3</span><div class="td-b"><b>Auflösung</b><small>Der Admin trägt die Antworten ein. Dann startet auf allen Handys die Show.</small></div></li></ol></section>'+
+    '<section class="card"><h3>Der Pott</h3><p class="hint">Alle Einsätze einer Frage landen in einem Pott. Wer richtig liegt, teilt ihn sich. Wer mehr gesetzt hat, bekommt mehr.</p>'+potPic()+'</section>'+
+    '<section class="card"><h3>Außerdem</h3>'+
+      row("Jackpot","Liegt niemand richtig, wandert der Pott in die nächste Folge.")+
+      (main.rules.treuOn?row("Treue-Tipp","Gratis. Richtig getippt bringt "+tl(BT.treu)+". Nicht zweimal hintereinander dieselbe Person."):"")+
+      row("⚡ Blitzwette",(BT.bzn?"Während der Folge kann jede*r "+(BT.bzn>1?"bis zu "+BT.bzn:"eine")+" rausschicken.":"Schickt der Admin raus.")+" Ihr habt nur kurz Zeit und setzt bis zu "+tl(BT.blitz)+". Liegt niemand richtig, gibt es den Einsatz zurück.")+
+      row("Langzeitwetten","Vor dem Saisonstart, bis zu "+tl(BT.season)+". Ausgezahlt wird nach dem Finale.")+
+      row("Finale","Hier kannst du bis zu "+tl(Math.max(BT.fin,BT.epn))+" setzen.")+
+      row("Pleite?","Nur wer Geld hat, kann setzen. "+(main.rules.treuOn?"Mit dem Treue-Tipp kommst du zurück.":""))+'</section>'+
+    '<section class="card"><h3>Diese Fragen gibt es jede Folge</h3>'+ql(on("ep"))+'</section>'+
+    (on("season").length?'<section class="card"><h3>Diese Langzeitwetten gibt es</h3>'+ql(on("season"))+'</section>':'');
 }
+function potPic(){ var r=function(n,a,b,c,ok){ return '<div class="pp-r'+(ok?" ok":"")+'"><b>'+n+'</b><span>'+a+' T$ auf „'+b+'“</span><strong>'+(ok?"bekommt "+c+" T$":"geht leer aus")+'</strong></div>'; };
+  return '<div class="pp"><div class="pp-t"><span>Es gibt einen Kuss. Im Pott:</span><span class="mk-pot">'+coinTxt(30)+'</span></div>'+r("Lena",10,"Kuss",20,true)+r("Tom",5,"Kuss",10,true)+r("Mia",15,"Nur Flirten",0,false)+'</div>'; }
 function viewShare(){
   enter("share");
   if(isDemo()) return flowHead("home","Teilen")+'<h2 class="q">Mitspieler*innen</h2><section class="card"><h3>Dabei</h3><div class="donelist">'+joined().map(function(pid){ return chip(pid,pid===ME?"(du)":""); }).join("")+'</div></section>'+
@@ -2084,8 +2333,8 @@ function viewAdmin(){
   }).join("")+'</div></section>';
   out+=builderCard()+textsCard();
   out+='<section class="card"><h3>Wettbüro</h3><div>'+
-    [["start","Startguthaben"],["ep","Höchsteinsatz pro Folge"],["season","Höchsteinsatz Langzeitwetten"],["treu","Bonus Treue-Tipp"],["blitz","Höchsteinsatz Blitzwette"]].map(function(r){
-      return '<div class="admrow st2"><span class="nm">'+r[1]+'</span>'+plainStepper("bet-step",main.rules.bets[r[0]],tl(main.rules.bets[r[0]])).replace(/data-act="bet-step"/g,'data-act="bet-step" data-v="'+r[0]+'"')+'</div>'; }).join("")+
+    [["start","Startguthaben"],["epn","Höchsteinsatz pro Folge"],["fin","Höchsteinsatz im Finale"],["season","Höchsteinsatz Langzeitwetten"],["treu","Bonus Treue-Tipp"],["blitz","Höchsteinsatz Blitzwette"],["bzn","Blitzwetten pro Person und Folge"]].map(function(r){
+      return '<div class="admrow st2"><span class="nm">'+r[1]+'</span>'+plainStepper("bet-step",main.rules.bets[r[0]],r[0]==="bzn"?String(main.rules.bets.bzn):tl(main.rules.bets[r[0]])).replace(/data-act="bet-step"/g,'data-act="bet-step" data-v="'+r[0]+'"')+'</div>'; }).join("")+
     '<p class="hint">Das Startguthaben gilt für alle, auch rückwirkend. Höchsteinsätze gelten ab dem nächsten Wettschein.</p></div></section>';
   out+='<section class="card"><h3>Anmeldecodes</h3><p class="hint">Hat jemand seinen Code verloren? Erstelle einen neuen und gib ihn persönlich weiter. Der alte Code gilt dann nicht mehr.</p><div>'+joined().map(function(pid){
     var shown=ui.resetShown&&ui.resetShown.pid===pid;
@@ -2098,8 +2347,8 @@ function viewAdmin(){
     }).join("")+'</div></section>';
   }
   var ld=lastDone(), canFix=ld && curEp()==null;
-  out+='<section class="card"><h3>Weitere Einstellungen</h3>'+
-    (canFix?(ui.confirm==="fix"?'<p><b>'+epName(ld)+' noch einmal öffnen?</b> Du kannst die Auflösung ändern, alle Eingaben bleiben.</p><div class="actions"><button class="btn big primary" data-act="fix-yes">Ja, öffnen</button><button class="btn" data-act="cancel">Abbrechen</button></div>':'<div><button class="btn" data-act="fix-ask">'+epName(ld)+' korrigieren …</button></div>'):"")+
+  if(canFix) out+='<section class="card"><h3>Vertippt?</h3>'+
+    (ui.confirm==="fix"?'<p><b>'+epName(ld)+' noch einmal öffnen?</b> Du kannst die Auflösung ändern, alle Eingaben bleiben.</p><div class="actions"><button class="btn big primary" data-act="fix-yes">Ja, öffnen</button><button class="btn" data-act="cancel">Abbrechen</button></div>':'<div><button class="btn" data-act="fix-ask">'+epName(ld)+' korrigieren …</button></div>')+
     '</section>';
   return out;
 }
@@ -2140,16 +2389,172 @@ function textsCard(){
     (ks.length?'<span class="sublabel">Geändert ('+ks.length+')</span><div data-notx>'+ks.map(function(k){ return '<div class="admrow"><span class="nm">'+h(k)+' → '+h(T[k])+'</span><span></span><button class="btn sm" data-act="tx-del" data-v="'+h(k)+'">Zurücksetzen</button></div>'; }).join("")+'</div>':'')+'</section>';
 }
 
+
+/* ================= the show: results one by one, on every phone ================= */
+var SHOW=null, showT=[];
+function reduced(){ try{ return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } }
+function introSeen(){ return !!(ui.introDone||lsGet(LS+":intro")); }
+function showSeen(){ if(ui.shownFor!==CODE){ ui.shownFor=CODE; ui.shownMem={}; try{ ui.shownMem=JSON.parse(lsGet(LS+":shown:"+CODE)||"{}")||{}; }catch(e){} } return ui.shownMem; }
+function markShown(f,sig){ var m=showSeen(); m[f]=sig; lsSet(LS+":shown:"+CODE,JSON.stringify(m)); }
+function showSig(f){
+  var e=ep(f), so=function(o){ return Object.keys(o||{}).sort().map(function(k){ return [k,[].concat(o[k]||[]).slice().sort()]; }); }, w=function(x){ return [x.id,(x.win||[]).slice().sort()]; };
+  var s=JSON.stringify([so(e.res),e.tr.untreu.slice().sort(),e.custom.map(w),e.live.map(w),!!e.finale,e.finale?so(main.sres):0]), n=5381;
+  for(var i=0;i<s.length;i++) n=((n*33)^s.charCodeAt(i))>>>0;
+  return n.toString(36);
+}
+function pendingShow(){
+  if(!main||!ME||!CODE||(main.phase!=="season"&&main.phase!=="done")||players().indexOf(ME)<0||typeof document.createElement!=="function") return null;
+  var f=lastDone(); if(!f||f<(main.start||1)) return null;
+  if(entries.some(function(r){ return r.data&&r.data.hidden&&(r.key==="bet:"+f||(ep(f).finale&&r.key==="season")); })) return null;
+  var m=showSeen(), mx=Math.max.apply(null,[0].concat(Object.keys(m).map(Number)));
+  return (f<mx||m[f]==="*"||m[f]===showSig(f))?null:f;
+}
+function later(fn2,ms){ var S=SHOW; showT.push(setTimeout(function(){ if(SHOW===S&&S) fn2(); },ms)); }
+function closeShow(){
+  SHOW=null; showT.forEach(clearTimeout); showT=[];
+  var s=typeof document.getElementById==="function"&&document.getElementById("show"); if(s&&s.parentNode) s.parentNode.removeChild(s);
+  try{ document.body.classList.remove("showing"); }catch(e){}
+}
+function buildShow(f){
+  var L=betLedger().ep[f], e=ep(f), S=[{k:"intro"}], n=0, pot=0, ns=0, SL=e.finale?seasonLedger():null;
+  epQuestions(f).forEach(function(q){ var r=L.q[q.id]; if(!r||!r.S) return; pot+=r.T; n++; S.push({k:"q",title:q.title,opts:q.opts,multi:q.multi,r:r,st:betStakes(f,q.id),jack:q.jackpot?L.bankIn:0,lost:e.finale}); });
+  e.live.forEach(function(l){ var r=L.live[l.id], st={}; if(!r||!r.S) return; players().forEach(function(pid){ var x=E[pid]&&E[pid].live[f+":"+l.id]; if(x&&x.stake) st[pid]=x.stake; }); pot+=r.T; n++; S.push({k:"q",title:l.q,opts:l.opts,r:r,st:st,jack:0,lost:e.finale}); });
+  var tr=players().map(function(pid){ var r=treuLedger()[pid], x=r&&r.res[f]; return x&&x.pick&&!x.open?{pid:pid,p:x.pick,ok:x.ok,n:treuPts(pid,f)}:null; }).filter(function(x){ return x; });
+  if(tr.length) S.push({k:"treu",rows:tr});
+  if(SL) seasonQuestions().forEach(function(q){ var r=SL.q[q.id]; if(!r||!r.T) return; ns++; pot+=r.T; S.push({k:"q",season:true,title:q.title,opts:q.opts,multi:q.multi,r:r,st:seasonStakes(q.id),jack:0,lost:true}); });
+  var i=0, j=0; S.forEach(function(x){ if(x.k==="q") x.lab=x.season?"Langzeitwette "+(++j)+" von "+ns:"Wette "+(++i)+" von "+n; });
+  S[0].pot=pot;
+  if(Object.keys(epTitles(f)).length) S.push({k:"titles",T:epTitles(f)});
+  var now={}, old={}; players().forEach(function(pid){ now[pid]=total(pid); old[pid]=now[pid]-epNet(pid,f)-(SL?seasonPts(pid)-mon(pid).season:0); });
+  var ord=function(m){ return players().slice().sort(function(a,b){ return m[b]-m[a]||players().indexOf(a)-players().indexOf(b); }); };
+  S.push({k:"rank",now:now,old:old,o1:ord(old),o2:ord(now),fin:!!e.finale});
+  return S;
+}
+function startShow(f){ clearTimeout(fxTimer); var host=document.getElementById("fx"); if(host){ host.innerHTML=""; host.style.pointerEvents=""; } closeShow(); SHOW={kind:"ep",f:f,sig:showSig(f),fin:!!ep(f).finale,i:0,rev:false,slides:buildShow(f)}; drawShow(); }
+function startHow(){ closeShow(); SHOW={kind:"how",i:0,rev:false,slides:[{k:"h1"},{k:"h2"},{k:"h3"}]}; drawShow(); }
+function finishShow(){
+  var S=SHOW; if(!S) return; closeShow();
+  if(S.kind==="how"){ ui.introDone=true; lsSet(LS+":intro","1"); render(); return; }
+  markShown(S.f,S.sig); ui.lastLead=leader(); ui.sheet=null; ui.screen="home"; ui.key=""; render(); goTop();
+}
+function coins(n){ var o=""; for(var i=0;i<n;i++) o+='<i class="gcoin"></i>'; return o; }
+function slideHtml(x){
+  if(x.k==="h1") return '<div class="shw-pic"><div class="card market mini"><div class="mk-h"><h3>Wie weit geht es heute?</h3><span class="mk-pot">'+coinTxt(20)+'</span></div><div class="tiles"><span class="tile"><span class="tl-l">Nur Flirten</span><small class="tl-w">5 → 6 T$</small></span><span class="tile on"><span class="tl-l">Kuss</span><small class="tl-w">5 → 12 T$</small></span></div></div></div><h2 class="shw-t">1. Tippen</h2><p>Vor jeder Folge setzt du Temptationdollar auf das, was passiert. Hinter dem Pfeil steht, was du bekommst, wenn es stimmt.</p>';
+  if(x.k==="h2") return '<div class="shw-pic"><div class="card mini blitzmini"><span class="livehead"><span class="blitzbadge">'+BOLT+'Blitz</span><b class="bz-clock num">0:42</b></span><h3>Fließen gleich Tränen?</h3><div class="tiles"><span class="tile on"><span class="tl-l">Ja</span></span><span class="tile"><span class="tl-l">Nein</span></span></div></div></div><h2 class="shw-t">2. Schauen</h2><p>Jetzt sehen alle, wer worauf gesetzt hat. Zwischendurch springen Blitzwetten auf, dann musst du schnell sein.</p>';
+  if(x.k==="h3") return '<div class="shw-pic">'+potPic()+'</div><h2 class="shw-t">3. Abräumen</h2><p>Nach der Folge startet die Auflösung. Wer richtig liegt, teilt sich den Pott. Alle starten mit '+tl(main?main.rules.bets.start:100)+', am Ende gewinnt das vollste Konto.</p>';
+  if(x.k==="intro") return '<div class="shw-c"><span class="label">Die Auflösung</span><h2 class="shw-big">'+epName(SHOW.f)+(SHOW.fin?"<br>Finale":"")+'</h2><div class="shw-pile" aria-hidden="true">'+coins(7)+'</div><p>'+(x.pot?'<b class="gold">'+tl(x.pot)+'</b> liegen im Pott. Wer räumt ab?':'Diesmal hat niemand gesetzt.')+'</p></div>';
+  if(x.k==="q"){
+    var by=byAnswer(x.st,x.r.T);
+    return '<span class="label">'+x.lab+'</span><h2 class="shw-t">'+h(x.title)+'</h2><p class="shw-pot">'+coinTxt(x.r.T)+' im Pott'+(x.jack?', davon '+tl(x.jack)+' Jackpot':'')+'</p><div class="shw-opts">'+x.opts.map(function(o){ return '<div class="so" data-o="'+h(o.id)+'"><span class="so-l">'+h(o.label)+'</span><span class="so-c">'+(by[o.id]?by[o.id].l.map(function(b){ return '<span class="chip-pc bet '+pcls(b.pid)+(b.pid===ME?" me":"")+'">'+pname(b.pid)+' <b>'+b.n+'</b></span>'; }).join(""):'')+'</span></div>'; }).join("")+'</div><div class="shw-res" aria-live="polite"></div>';
+  }
+  if(x.k==="treu") return '<span class="label">Treue-Tipp</span><h2 class="shw-t">Wer ist brav geblieben?</h2><div class="shw-opts">'+x.rows.map(function(r){ var p=personById(r.p); return '<div class="so tr"><span class="so-l">'+h(p?p.name:"?")+'<small>'+(r.pid===ME?'Dein Tipp':'Tipp von '+pname(r.pid))+'</small></span><b class="so-r" data-ok="'+(r.ok?1:0)+'">?</b></div>'; }).join("")+'</div>';
+  if(x.k==="titles") return '<span class="label">'+epName(SHOW.f)+'</span><h2 class="shw-t">Und die Titel gehen an …</h2><div class="shw-titles">'+players().filter(function(p){ return x.T[p]; }).map(function(p,i){ var t=x.T[p]; return '<div class="tt '+pcls(p)+'" style="animation-delay:'+(0.25+i*0.45)+'s"><span class="tt-e" aria-hidden="true">'+t.e+'</span><span class="tt-b"><small>'+pname(p)+'</small><b>'+h(t.n)+'</b><span>'+h(t.why)+'</span></span></div>'; }).join("")+'</div>';
+  if(x.k==="rank") return '<span class="label">Neuer Kontostand</span><h2 class="shw-t" id="shw-rt">Wer liegt jetzt vorn?</h2><div class="shw-rank" style="height:'+(x.o1.length*62)+'px">'+x.o1.map(function(p,i){ var d=x.now[p]-x.old[p]; return '<div class="sr '+pcls(p)+'" data-p="'+h(p)+'" style="transform:translateY('+(i*62)+'px)"><span class="sr-p num">'+(x.o1.filter(function(y){ return x.old[y]>x.old[p]; }).length+1)+'</span><span class="sr-n">'+pname(p)+'</span><span class="sr-d '+(d>0?"up":(d<0?"dn":""))+'">'+sgn(d)+'</span><b class="sr-b"><span class="num">'+x.old[p]+'</span> T$</b></div>'; }).join("")+'</div>';
+  return "";
+}
+function drawShow(){
+  var S=SHOW, x=S.slides[S.i], host=document.getElementById("show"), last=S.i===S.slides.length-1;
+  S.rev=!(x.k==="q"||x.k==="treu"); S.busy=false;
+  if(!host){ host=document.createElement("div"); host.id="show"; document.body.appendChild(host); }
+  var lab=S.kind==="how"?(last?"Los geht’s":"Weiter"):(x.k==="intro"?"Los geht’s":(x.k==="q"?"Auflösen":(x.k==="treu"?"Auflösen":(last?"Fertig":"Weiter"))));
+  host.innerHTML='<div class="shw s-'+S.kind+'" role="dialog" aria-modal="true" aria-label="'+(S.kind==="how"?"Kurze Anleitung":"Auflösung "+epName(S.f))+'"><canvas class="shw-cv" aria-hidden="true"></canvas><div class="shw-top"><div class="shw-bars" aria-hidden="true">'+S.slides.map(function(y,i){ return '<i class="'+(i<=S.i?"on":"")+'"></i>'; }).join("")+'</div><div class="shw-hd"><span>'+(S.kind==="how"?"So geht Tempto":epName(S.f)+(S.fin?" · Finale":""))+'</span>'+(last?'':'<button data-act="show-skip">Überspringen</button>')+'</div></div><div class="shw-body k-'+x.k+'"><div class="shw-in">'+slideHtml(x)+'</div></div><div class="shw-foot"><button class="btn big primary" data-act="show-next">'+lab+'</button></div></div>';
+  applyTexts(host); try{ document.body.classList.add("showing"); }catch(e){}
+  if(x.k==="rank") later(animateRank,700);
+}
+function showBtn(txt,off){ var b=document.querySelector("#show .shw-foot .btn"); if(b){ b.disabled=!!off; if(txt){ b.textContent=txt; applyTexts(b.parentNode); } } }
+function showNext(){
+  var S=SHOW; if(!S||S.busy) return;
+  if(!S.rev){ S.busy=true; showBtn(null,true); if(S.slides[S.i].k==="treu") revealTreu(); else revealQ(); return; }
+  if(S.i>=S.slides.length-1){ finishShow(); return; }
+  S.i++; drawShow();
+}
+function revealed(){ SHOW.busy=false; SHOW.rev=true; showBtn("Weiter",false); }
+function resLine(x){
+  var r=x.r, my=sumStakes({a:x.st[ME]||{}}), got=r.pay[ME]||0, w=Object.keys(r.pay).sort(function(a,b){ return r.pay[b]-r.pay[a]; });
+  var win='<div class="shw-win">'+w.map(function(p){ return '<span class="chip-pc bet '+pcls(p)+'">'+pname(p)+' <b>+'+r.pay[p]+'</b></span>'; }).join("")+'</div>';
+  if(!r.SW) return '<b class="shw-m">Niemand lag richtig</b><span>'+(x.lost?tl(r.T)+' verfallen.':tl(r.T)+' wandern in den Jackpot der nächsten Folge.')+'</span>';
+  if(got) return '<b class="shw-m good">Du bekommst '+tl(got)+'</b><span>'+(w.length>1?'Gesetzt hattest du '+tl(my)+'.':'Du räumst den ganzen Pott ab. Gesetzt hattest du '+tl(my)+'.')+'</span>'+(w.length>1?win:'');
+  if(my) return '<b class="shw-m bad">Leider daneben</b><span>Deine '+tl(my)+' gehen an '+names(w)+'.</span>'+win;
+  return '<b class="shw-m">'+(w.length>1?names(w)+' räumen ab':pname(w[0])+' räumt ab')+'</b><span>Du hast hier nicht gesetzt.</span>'+win;
+}
+function revealQ(){
+  var S=SHOW, x=S.slides[S.i], rows=[].slice.call(document.querySelectorAll("#show .so")), N=rows.length, goal=0;
+  rows.forEach(function(r,i){ if(r.getAttribute("data-o")===x.r.w[0]) goal=i; });
+  var end=function(){
+    rows.forEach(function(r){ r.classList.remove("hl"); r.classList.add(x.r.w.indexOf(r.getAttribute("data-o"))>=0?"win":"lose"); });
+    var res=document.querySelector("#show .shw-res"); if(res){ res.innerHTML=resLine(x); applyTexts(res); try{ res.scrollIntoView({block:"nearest",behavior:reduced()?"auto":"smooth"}); }catch(e){} }
+    if(x.r.pay[ME]) coinRain(60);
+    try{ if(navigator.vibrate) navigator.vibrate(x.r.pay[ME]?[30,50,30,50,80]:40); }catch(e){}
+    revealed();
+  };
+  if(reduced()||N<2) return end();
+  var tot=N*Math.max(1,Math.round(9/N))+goal, i=0;
+  (function tick(){ rows.forEach(function(r,j){ r.classList.toggle("hl",j===i%N); }); if(i>=tot){ later(end,420); return; } later(tick,60+Math.pow(i/tot,3)*230); i++; })();
+}
+function revealTreu(){
+  var S=SHOW, x=S.slides[S.i], els=[].slice.call(document.querySelectorAll("#show .so-r")), fast=reduced();
+  els.forEach(function(el,i){ later(function(){ var r=x.rows[i]; el.textContent=r.ok?"+"+r.n+" T$":"nicht treu"; el.className+=r.ok?" ok":" no"; el.parentNode.className+=r.ok?" win":" lose"; applyTexts(el.parentNode);
+    if(i===els.length-1){ if(x.rows.some(function(y){ return y.pid===ME&&y.ok; })) coinRain(25); revealed(); } },fast?0:250+i*420); });
+}
+function animateNum(el,a,b,ms){ if(!el||a===b||reduced()||!window.requestAnimationFrame){ if(el) el.textContent=b; return; } var t0=null; requestAnimationFrame(function st(t){ if(t0===null) t0=t; var k=Math.min(1,(t-t0)/ms), z=1-Math.pow(1-k,3); el.textContent=Math.round(a+(b-a)*z); if(k<1&&el.isConnected) requestAnimationFrame(st); }); }
+function animateRank(){
+  var S=SHOW, x=S.slides[S.i], rows=[].slice.call(document.querySelectorAll("#show .sr")), lead=function(o,m){ return o.length>1&&m[o[0]]>m[o[1]]?o[0]:null; }, l1=lead(x.o1,x.old), l2=lead(x.o2,x.now);
+  rows.forEach(function(r){ var p=r.getAttribute("data-p"), i=x.o2.indexOf(p); r.classList.add("go"); r.style.transform="translateY("+(i*62)+"px)"; animateNum(r.querySelector(".sr-b .num"),x.old[p],x.now[p],1100); r.querySelector(".sr-p").textContent=x.o2.filter(function(y){ return x.now[y]>x.now[p]; }).length+1; if(p===l2) r.classList.add("lead"); });
+  later(function(){
+    var t=document.getElementById("shw-rt"); if(!t) return;
+    var du=l2===ME, nm2=l2?pnameRaw(l2):"";
+    t.textContent=x.fin?(l2?(du?"Du gewinnst Tempto!":nm2+" gewinnt Tempto!"):"Unentschieden an der Spitze!"):(l2===null?"Gleichstand an der Spitze":(l2===l1?(du?"Du bleibst vorn":nm2+" bleibt vorn"):(l1===null?(du?"Du gehst in Führung":nm2+" geht in Führung"):(du?"Du übernimmst die Spitze":nm2+" übernimmt die Spitze"))));
+    t.className+=" pop"; if((x.fin||l2!==l1)&&l2&&!reduced()) confetti(document.querySelector("#show .shw-cv"),l2);
+  },reduced()?0:1000);
+}
+function pnameRaw(p){ var x=prof(p); return x?x.name:"?"; }
+function coinRain(n){
+  var cv=document.querySelector("#show .shw-cv"); if(!cv||!cv.getContext||reduced()||!window.requestAnimationFrame) return;
+  var dpr=Math.min(2,window.devicePixelRatio||1), W=window.innerWidth, H=window.innerHeight, c=cv.getContext("2d"), P=[], t0=null; cv.width=W*dpr; cv.height=H*dpr; c.scale(dpr,dpr);
+  for(var i=0;i<n;i++) P.push({x:rnd()*W,y:-20-rnd()*H*0.7,v:2+rnd()*3,r:6+rnd()*7,a:rnd()*6.28,s:0.08+rnd()*0.12});
+  requestAnimationFrame(function st(t){ if(t0===null) t0=t; var k=(t-t0)/2600; c.clearRect(0,0,W,H); if(k>=1||!cv.isConnected) return; c.globalAlpha=k>0.75?(1-k)*4:1;
+    P.forEach(function(p){ p.v+=0.11; p.y+=p.v; p.a+=p.s; var sx=Math.max(0.12,Math.abs(Math.cos(p.a))); c.save(); c.translate(p.x,p.y); c.scale(sx,1); c.fillStyle="#A86A12"; c.beginPath(); c.arc(0,0,p.r,0,6.3); c.fill(); c.fillStyle="#F8C95C"; c.beginPath(); c.arc(0,0,p.r*0.84,0,6.3); c.fill(); c.fillStyle="#FFF3CC"; c.beginPath(); c.arc(-p.r*0.25,-p.r*0.3,p.r*0.25,0,6.3); c.fill(); c.restore(); });
+    requestAnimationFrame(st); });
+}
+
 /* ================= render ================= */
 var bootAt=Date.now(), fxTimer=null;
+var fxFree=0;
+function queueFx(fn2){ var now=Date.now(), at=Math.max(now,fxFree); fxFree=at+3300; setTimeout(function(){ if(!SHOW&&main&&!ui.bform&&!ui.mk&&!ui.txEdit) fn2(); },at-now); }
+function leader(){ var rk=ranking(); return rk.length>1&&total(rk[0])>total(rk[1])?rk[0]:null; }
 function leadCheck(){
   if(!main||main.phase==="join") return;
-  var rk=ranking(); if(rk.length<2) return;
-  var ld=total(rk[0])>total(rk[1])?rk[0]:null, prev=ui.lastLead;
+  if(ranking().length<2||(main.blitz||[]).some(function(b){ return b.state==="done"&&!blitzReady(b); })) return;
+  var ld=leader(), prev=ui.lastLead;
+  if(SHOW){ ui.lastLead=ld; return; }
   if(ld!==null){
-    if(prev!==undefined && ld!==prev && Date.now()-bootAt>3500) showLeadFx(ld,prev);
+    if(prev!==undefined && ld!==prev && Date.now()-bootAt>3500) queueFx(function(){ showLeadFx(ld,prev); });
     ui.lastLead=ld;
   } else if(prev===undefined) ui.lastLead=null;
+}
+/* tells you how your blitz bet went, once */
+function blitzReady(b){ return !entries.some(function(r){ return r.key==="blitz:"+b.id&&r.data&&r.data.hidden; }); } /* others' stakes arrive a few seconds after closing */
+function blitzFx(){
+  if(!main||!ME||!CODE) return;
+  var k=LS+":bzseen:"+CODE, raw=lsGet(k), done=(main.blitz||[]).filter(function(b){ return b.state==="done"&&blitzReady(b); });
+  if(ui.bzMemFor!==CODE){ ui.bzMemFor=CODE; ui.bzMem=null; try{ ui.bzMem=raw?JSON.parse(raw):null; }catch(x){} }
+  var ids=done.map(function(b){ return b.id; });
+  if(!ui.bzMem){ ui.bzMem=ids; lsSet(k,JSON.stringify(ids)); return; }
+  var neu=done.filter(function(b){ return ui.bzMem.indexOf(b.id)<0; }); if(!neu.length) return;
+  ui.bzMem=ui.bzMem.concat(neu.map(function(b){ return b.id; })); lsSet(k,JSON.stringify(ui.bzMem));
+  neu.forEach(function(b){ var x=E[ME]&&E[ME].blitz[b.id], put=x&&x.stake?sumStakes({x:x.stake}):0; if(put&&b.win) queueFx(function(){ showBlitzFx(b.id,put); }); });
+}
+function showBlitzFx(id,put){
+  var b=blitzById(id), host=document.getElementById("fx"); if(!b||!host||b.state!=="done") return;
+  var r=blitzLedger().q[id]||{}, got=(r.pay||{})[ME]||0, d=got-put, ok=b.opts.filter(function(o){ return (b.win||[]).indexOf(o.id)>=0; }).map(function(o){ return o.label; }).join(", ");
+  fxCard(pcls(ME),'<span class="fx-kicker">⚡ '+h(b.q)+'</span><b>'+(r.refund?"Einsatz zurück":sgn(d)+" T$")+'</b><span class="fx-line">'+(r.refund?"Niemand lag richtig":"Richtig: "+h(ok))+'</span>',d>0);
+}
+function fxCard(cls,inner,party){
+  var host=document.getElementById("fx"); if(!host) return; clearTimeout(fxTimer); var red=reduced();
+  host.innerHTML='<div class="fx-wrap'+(red?" calm":"")+'" role="status"><canvas class="fx-confetti" aria-hidden="true"></canvas><button class="fx-card pc '+cls+'" data-act="fx-close">'+inner+'</button></div>';
+  applyTexts(host); if(party&&!red) confetti(host.querySelector("canvas"));
+  try{ if(navigator.vibrate) navigator.vibrate(party?[30,60,30]:30); }catch(e){}
+  fxTimer=setTimeout(function(){ var w=host.querySelector(".fx-wrap"); if(w) w.className+=" out"; fxTimer=setTimeout(function(){ host.innerHTML=""; },450); },2700);
 }
 function showLeadFx(ld,prev){
   if(typeof document.createElement!=="function") return;
@@ -2178,17 +2583,18 @@ function confetti(cv,ld){
   requestAnimationFrame(step);
 }
 function renderHead(){
-  var n=tvNext(), sub="Im TV als Nächstes: <strong>"+epName(n)+"</strong>, "+epDate(n)+" auf RTL+";
-  document.getElementById("sub").innerHTML=sub;
+  var n=tvNext(), inL=!!(main&&ME&&joined().indexOf(ME)>=0);
+  document.getElementById("sub").innerHTML="Im TV als Nächstes: <strong>"+epName(n)+"</strong>, "+epDate(n)+" auf RTL+";
+  try{ if(document.body&&document.body.classList) document.body.classList.toggle("inleague",inL&&ui.screen!=="demo"); }catch(x){}
   var me=document.getElementById("me");
   if(typeof document.createElement==="function" && me && me.parentNode){
     var tb=document.getElementById("txbtn"), show=!!(main&&ME&&isAdmin());
     var wrap=document.getElementById("tbr");
     if(!wrap){ wrap=document.createElement("div"); wrap.id="tbr"; wrap.className="tb-r"; me.parentNode.insertBefore(wrap,me); wrap.appendChild(me); }
-    if(show && !tb){ tb=document.createElement("button"); tb.id="txbtn"; tb.className="txbtn"; tb.setAttribute("data-act","tx-toggle"); tb.setAttribute("data-notx",""); tb.setAttribute("aria-label","Texte bearbeiten"); tb.textContent="Aa"; wrap.appendChild(tb); }
+    if(show && !tb){ tb=document.createElement("button"); tb.id="txbtn"; tb.className="txbtn"; tb.setAttribute("data-act","tx-toggle"); tb.setAttribute("data-notx",""); tb.setAttribute("aria-label","Texte bearbeiten"); tb.textContent="Aa"; wrap.insertBefore(tb,me); }
     if(tb){ tb.hidden=!show; tb.setAttribute("aria-pressed",String(!!ui.textMode)); }
   }
-  if(main && ME && joined().indexOf(ME)>=0){ me.hidden=false; me.className="mechip "+pcls(ME); me.innerHTML='<span class="pdot"></span><span class="me-n">'+pname(ME)+'</span><b class="me-bal num">'+tl(cash(ME))+'</b>'; }
+  if(inL){ me.hidden=false; me.className="mechip "+pcls(ME); me.innerHTML='<span class="pdot"></span><span class="me-n">'+pname(ME)+'</span><b class="me-bal num">'+tl(total(ME))+'</b>'; }
   else { me.hidden=true; me.innerHTML=""; }
 }
 function render(){
@@ -2203,8 +2609,10 @@ function render(){
   else if(!main) html=viewLoading();
   else if(joined().indexOf(ME)<0) html=viewRemoved();
   else {
-    leadCheck();
+    if(!SHOW && !ui.textMode){ var ps=pendingShow(); if(ps) startShow(ps); else if(ui.screen==="home" && !introSeen()) startHow(); }
+    blitzFx(); leadCheck();
     if(ui.screen==="table") html=viewTable();
+    else if(ui.screen==="season") html=viewSeason();
     else if(ui.screen==="rules") html=viewRules();
     else if(ui.screen==="share") html=viewShare();
     else if(ui.screen==="admin") html=viewAdmin();
@@ -2212,13 +2620,16 @@ function render(){
     else if(ui.screen==="board") html=viewBoard();
     else html=viewHome();
   }
-  if(main && ME && SECRET && ["home","board","table","rules","share","slip"].indexOf(ui.screen)>=0 && !ui.sheet && !ui.txEdit){ var bzs=blitzSheet(); html+=bzs||(main.phase==="season"&&ui.screen!=="slip"?liveSheet():""); }
-  if(main && ui.bform && isAdmin()) html+=blitzForm();
+  if(main && ME && SECRET && ["home","board","table","rules","share","slip"].indexOf(ui.screen)>=0 && !ui.sheet && !ui.txEdit) html+=blitzSheet();
+  if(main && ui.bform && (isAdmin()||openBox())) html+=blitzForm();
   if(isDemo() && ui.screen!=="demo") html=demoBar()+html;
   if(!isAdmin()){ ui.textMode=false; ui.txEdit=null; }
   if(ui.textMode) html='<div class="txbar" data-notx><span>Textmodus: Tippe auf einen Text, um ihn zu ändern.</span><button class="btn sm" data-act="tx-done">Fertig</button></div>'+html;
   if(ui.txEdit && main) html+=txEditor();
-  var view=document.getElementById("view"); view.innerHTML=html;
+  var view=document.getElementById("view"), kept={};
+  if(view.querySelectorAll && ui.keepKey===ui.screen) [].slice.call(view.querySelectorAll("input[data-keep]")).forEach(function(x){ kept[x.id]=x.value; });
+  view.innerHTML=html; ui.keepKey=ui.screen;
+  Object.keys(kept).forEach(function(id){ var x=document.getElementById(id); if(x&&kept[id]&&!ui.dropKeep) x.value=kept[id]; }); ui.dropKeep=false;
   try{ if(document.body&&document.body.classList) document.body.classList.toggle("txmode",!!ui.textMode); }catch(x){}
   applyTexts(view); applyTexts(typeof document.querySelector==="function"?document.querySelector(".top"):null,true);
   renderSync();
@@ -2231,7 +2642,7 @@ function syncBz(){ if(!ui.bform) return; var a=document.getElementById("bz-q"), 
 function syncMk(){ if(!ui.mk) return; var a=document.getElementById("mk-q"), b=document.getElementById("mk-h"), c=document.getElementById("mk-o"); if(a) ui.mk.q=a.value; if(b) ui.mk.hint=b.value; if(c) ui.mk.optsText=c.value; }
 function go(screen){ ui.screen=screen; ui.key=""; render(); goTop(); }
 function epStatus(f,s){ ep(f).status=s; ui.key=""; commitMain(); goTop(); }
-document.addEventListener("keydown",function(evt){ if(evt.key==="Escape" && (ui.sheet||ui.txEdit)){ ui.sheet=null; ui.txEdit=null; render(); } });
+document.addEventListener("keydown",function(evt){ if(evt.key==="Escape" && SHOW){ finishShow(); return; } if(evt.key==="Escape" && (ui.sheet||ui.txEdit)){ ui.sheet=null; ui.txEdit=null; render(); } });
 document.addEventListener("click",function(evt){
   if(!ui.textMode||!isAdmin()) return;
   var t=evt.target; if(!t||!t.closest) return;
@@ -2245,7 +2656,8 @@ document.addEventListener("click",function(evt){
   var orig=((TXO&&TXO.get(node))||node.nodeValue).trim(); if(!orig) return;
   ui.txEdit={key:txKey(orig).key,orig:orig}; render();
 },true);
-document.addEventListener("focusout",function(){ setTimeout(function(){ if(ui.deferred && !inputFocused()) render(); },0); });
+document.addEventListener("focusout",function(){ setTimeout(function(){ if(ui.deferred && !inputFocused()) render(); },350); });
+document.addEventListener("input",function(){ if(ui.bform) syncBz(); if(ui.mk) syncMk(); });
 document.addEventListener("click",function(evt){
   var b=evt.target.closest("[data-act]"); if(!b||b.disabled) return;
   var act=b.getAttribute("data-act"), v=b.getAttribute("data-v"), cid=b.getAttribute("data-c");
@@ -2257,6 +2669,17 @@ document.addEventListener("click",function(evt){
     case "go-board": go("board"); return;
     case "cancel": ui.confirm=null; render(); return;
     case "go-create": ui.screen="create"; ui.key=""; render(); return;
+    case "show-next": showNext(); return;
+    case "show-skip": finishShow(); return;
+    case "show-replay": if(lastDone()) startShow(lastDone()); return;
+    case "how": startHow(); return;
+    case "tab-ep": ui.tabEp=+v; render(); return;
+    case "late-drop": if(!isAdmin()) return; var lt=lateMarkets().map(function(m){ return m.id; }); main.markets.forEach(function(m){ if(lt.indexOf(m.id)>=0) m.on=false; }); ui.msg="Weggelassen. Im Adminmodus kannst du sie wieder einschalten."; commitMain(); return;
+    case "late-keep": lsSet(LS+":latehint:"+CODE,"1"); render(); return;
+    case "fin-next": if(!isAdmin()) return; ui.finNext=(v==="1"); render(); return;
+    case "cq-form": ui.cqForm=!ui.cqForm; ui.err=""; ui.dropKeep=true; render(); return;
+    case "r-jump": ui.rstep=+v||0; render(); goTop(); return;
+    case "bz-ans": if(!isAdmin()||!e||e.status!=="review") return; (main.blitz||[]).forEach(function(x){ if(x.id===cid&&!blitzOpen(x)){ x.state="done"; x.win=[v]; } }); commitMain(); return;
     case "go-welcome": ui.screen="home"; ui.key=""; render(); return;
     case "demo-go": demoStart(v); return;
     case "demo-end": demoEnd(); return;
@@ -2264,11 +2687,10 @@ document.addEventListener("click",function(evt){
       if(!isDemo()||!isAdmin()||!e||e.status!=="review") return;
       var drr=dRandRes(main,f,treuPicks(f)); e.res=drr.res; e.tr=drr.tr;
       e.custom.forEach(function(c){ c.win=[dPick(c.opts).id]; });
-      e.live.forEach(function(l){ l.state="done"; l.win=[dPick(l.opts).id]; });
+      e.live.forEach(function(l){ if(l.opts.length){ l.state="done"; l.win=[dPick(l.opts).id]; } });
+      (main.blitz||[]).forEach(function(x){ if(x.state!=="done"){ x.state="done"; x.win=[dPick(x.opts).id]; } });
       if(e.finale) seasonQuestions().forEach(function(q){ main.sres[q.id]=[dPick(q.opts).id]; });
-      ui.rstep=99;
-      ui.msg="Zufällig aufgelöst."; commitMain(); return;
-
+      ui.rstep=99; commitMain(); return;
     /* league entry */
     case "join-link":
       var jc=parseCode(val("joinlink"));
@@ -2280,7 +2702,7 @@ document.addEventListener("click",function(evt){
       ui.busy=true; render();
       var code=makeCode(22), me="p"+makeCode(14), m=defaultMain(); m.updated=Date.now();
       rpc("tl_create",{p_code:code,p_data:m,p_player:me,p_name:nm}).then(function(sec){
-        ui.busy=false; setCode(code); setMe(me,sec,true); main=m; version=1;
+        ui.busy=false; closeShow(); setCode(code); setMe(me,sec,true); main=m; version=1;
         entries=[{player:me,key:"profile",data:{name:nm,joined:Date.now()},at:new Date().toISOString()}];
         saveCache(); ui.newCode=sec; ui.screen="code"; ui.key=""; render(); goTop(); pull();
       },function(){ ui.busy=false; ui.err="Gerade keine Verbindung. Versuch es gleich noch einmal."; render(); });
@@ -2338,16 +2760,20 @@ document.addEventListener("click",function(evt){
     case "season-start-yes":
       if(!isAdmin()||main.phase!=="join"||joined().length<2) return;
       main.order=joined().slice(); main.start=(ui.dset&&ui.dset.start)||main.start||tvNext(); main.phase="season"; main.sqs=buildQs(main,"season");
-      ui.confirm=null; ui.key=""; ui.flash="Die Saison läuft. Öffne die nächste Folge, wenn ihr schaut."; commitMain(); return;
+      ui.confirm=null; ui.key=""; commitMain(); goTop(); return;
 
     /* episodes (admin) */
     case "ep-open":
       if(!isAdmin()||curEp()!=null) return;
-      var n=nextToOpen(); main.episodes[n]={status:"open",finale:false,qs:buildQs(main,"ep",n),res:{},tr:{untreu:[],done:false},custom:[],live:[]}; ui.key=""; commitMain(); return;
+      var n=nextToOpen(); main.episodes[n]={status:"open",finale:finNext(n),qs:buildQs(main,"ep",n),res:{},tr:{untreu:[],done:false},custom:[],live:[]}; ui.finNext=null; ui.cqForm=false; applyCap(); ui.key=""; commitMain(); goTop(); return;
     case "ep-live": ui.confirm="ep-live"; render(); return;
-    case "ep-live-yes": if(!isAdmin()||!e||e.status!=="open") return; ui.confirm=null; e.status="live"; ui.screen="board"; ui.key=""; commitMain(); goTop(); return;
-    case "fin-set": if(!isAdmin()||!e) return; e.finale=(v==="1"); if(!e.finale){ main.couples.forEach(function(c){ c.final=null; }); main.sres={}; } commitMain(); return;
-    case "b-live-done": if(!isAdmin()||!e) return; e.live.forEach(function(l){ if(l.state==="open") l.state="closed"; }); epStatus(f,"review"); return;
+    case "ep-live-yes": if(!isAdmin()||!e||e.status!=="open") return; ui.confirm=null; e.status="live"; ui.screen="home"; ui.key=""; commitMain(); goTop(); return;
+    case "fin-set": if(!isAdmin()||!e) return; e.finale=(v==="1"); if(!e.finale){ main.couples.forEach(function(c){ c.final=null; }); main.sres={}; } applyCap(); commitMain(); return;
+    case "b-live-done":
+      if(!isAdmin()||!e||e.status!=="live") return;
+      e.live.forEach(function(l){ if(l.state==="open") l.state="closed"; });
+      (main.blitz||[]).forEach(function(x){ if(x.state==="done") return; x.state="closed"; x.until=Math.min(x.until||srvNow(),srvNow()); });
+      ui.screen="board"; epStatus(f,"review"); return;
     case "res-set":
       if(!isAdmin()||!e||e.status!=="review") return;
       var rq=epQuestions(f).filter(function(x){ return x.id===cid; })[0]; if(!rq) return;
@@ -2413,30 +2839,31 @@ document.addEventListener("click",function(evt){
     case "tx-del": if(!isAdmin()) return; delete main.texts[v]; commitMain(); return;
     case "cp-out": if(!isAdmin()) return; main.couples.forEach(function(c){ if(c.id===v) c.outIn=curEp()||lastDone()||nextToOpen(); }); ui.msg="Als abgereist markiert."; commitMain(); return;
     case "cp-back": if(!isAdmin()) return; main.couples.forEach(function(c){ if(c.id===v) c.outIn=null; }); commitMain(); return;
-    case "b-relive": if(!isAdmin()||!e||e.status!=="review") return; epStatus(f,"live"); return;
+    case "b-relive": if(!isAdmin()||!e||e.status!=="review") return; ui.screen="home"; epStatus(f,"live"); return;
     case "b-done":
       if(!isAdmin()||!e) return;
       if(e.status!=="review"||openAnswers(f)) return;
       e.live.forEach(function(l){ if(l.state!=="done"){ l.state="done"; l.win=l.win||null; } });
-      e.status="done"; if(e.finale) main.phase="done";
-      ui.screen="home"; ui.key=""; ui.flash=e.finale?"":epName(f)+" ist abgeschlossen. Alle sehen jetzt die Ergebnisse."; commitMain(); goTop(); return;
+      (main.blitz||[]).forEach(function(x){ if(x.state!=="done"&&!blitzOpen(x)){ x.state="done"; x.win=null; } });
+      e.status="done"; if(e.finale) main.phase="done"; applyCap(); ui.rbz=null;
+      ui.screen="home"; ui.key=""; commitMain(); goTop(); return;
 
     /* betting office */
     case "go-slip": go("slip"); return;
-    case "q-open": ui.openQ=ui.openQ===v?null:v; render(); return;
-    case "bz-form": if(!isAdmin()) return; ui.bform={q:"",type:"yesno",lines:"",dur:60}; ui.err=""; render(); return;
+    case "bz-form": if(!canBlitz()) return; ui.bform={q:"",type:"yesno",lines:"",dur:60}; ui.err=""; render(); return;
     case "bz-form-close": ui.bform=null; ui.err=""; render(); return;
     case "bz-preset": if(!ui.bform) return; syncBz(); ui.bform.q=BLITZ_PRESETS[+v]||""; render(); return;
     case "bz-type": if(!ui.bform) return; syncBz(); ui.bform.type=v; render(); return;
     case "bz-dur": if(!ui.bform) return; syncBz(); ui.bform.dur=+v||60; render(); return;
     case "bz-send":
-      if(!isAdmin()||!ui.bform) return; syncBz(); ui.err="";
+      if(!ui.bform) return; syncBz(); ui.err="";
       var bf=ui.bform, bq=String(bf.q||"").trim(), bo=blitzOpts(bf.type,bf.lines);
       if(bq.length<3){ ui.err="Bitte eine Frage eintragen."; render(); return; }
       if(bo.length<2){ ui.err="Bitte mindestens zwei verschiedene Antworten eintragen."; render(); return; }
-      var bid=String((main.blitz||[]).reduce(function(mx,x){ return Math.max(mx,+x.id||0); },0)+1);
-      main.blitz=main.blitz||[]; main.blitz.push({id:bid,q:bq.slice(0,100),opts:bo,until:srvNow()+bf.dur*1000,at:srvNow(),state:"open",win:null});
-      ui.blitzSeen=(ui.blitzSeen||[]).concat([bid]); ui.bform=null; ui.msg="Blitzwette läuft. Sie erscheint jetzt auf allen Handys."; commitMain(); return;
+      if(!canBlitz()){ ui.bform=null; ui.flashErr="Gerade geht keine Blitzwette raus. Versuch es gleich noch einmal."; render(); return; }
+      ui.bform=null;
+      if(isAdmin()){ addBlitz(bq,bo,bf.dur,ME); commitMain(); goTop(); return; }
+      goTop(); saveEntry(ME,"live:"+f+":"+openBox().id,{stake:{},ask:{q:bq.slice(0,100),opts:bo,dur:bf.dur}},"Deine Blitzwette ging nicht raus. Versuch es gleich noch einmal."); return;
     case "bz-skip": ui.blitzSeen=(ui.blitzSeen||[]).concat([v]); ui.blitzFor=null; render(); return;
     case "bz-reopen": ui.blitzSeen=(ui.blitzSeen||[]).filter(function(x){ return x!==v; }); ui.blitzFor=null; render(); return;
     case "bz-bet":
@@ -2445,19 +2872,22 @@ document.addEventListener("click",function(evt){
       showStampFx("Blitzwette",bb.q,bb.opts.filter(function(o){ return bst[o.id]; }).map(function(o){ return [o.label,tl(bst[o.id])]; }),sumStakes(bst));
       saveEntry(ME,"blitz:"+v,{stake:bst},"Zu spät: Die Blitzwette ist schon vorbei."); return;
     case "bz-close": if(!isAdmin()) return; (main.blitz||[]).forEach(function(b){ if(b.id===v&&b.state==="open"){ b.state="closed"; b.until=Math.min(b.until||srvNow(),srvNow()); } }); commitMain(); return;
-    case "bz-win": if(!isAdmin()) return; (main.blitz||[]).forEach(function(b){ if(b.id===cid&&!blitzOpen(b)){ b.state="done"; b.win=[v]; } }); ui.msg="Blitzwette aufgelöst."; commitMain(); return;
+    case "bz-win": if(!isAdmin()) return; (main.blitz||[]).forEach(function(b){ if(b.id===cid&&!blitzOpen(b)){ b.state="done"; b.win=[v]; } }); ui.msg=""; commitMain(); return;
     case "bz-drop": if(!isAdmin()) return; (main.blitz||[]).forEach(function(b){ if(b.id===v&&!blitzOpen(b)){ b.state="done"; b.win=null; } }); commitMain(); return;
     case "step-set": ui.step=[1,5,10].indexOf(+v)>=0?+v:5; render(); return;
     case "tile":
-      var ts=b.getAttribute("data-s"), tq=b.getAttribute("data-q"), tmap=ts==="slip"?ui.slip:(ts==="season"?ui.stips:null); if(!tmap) return;
+      var ts=b.getAttribute("data-s"), tq=b.getAttribute("data-q"), tmap=ts==="slip"?ui.slip:(ts==="season"?ui.stips:null);
+      if(ts==="blitz"){ var was=(ui.blitzStake||{})[v], bl0=blitzLeft(tq); ui.blitzStake={}; if(!was&&bl0>0) ui.blitzStake[v]=Math.min(stepSize(),bl0); render(); return; }
+      if(!tmap) return;
       var tB=ts==="slip"?slipBudget(f):seasonBudget(), tleft=tB-sumStakes(tmap); ui.err="";
       tmap[tq]=tmap[tq]||{};
       if(tmap[tq][v]) delete tmap[tq][v];
-      else if(tleft<=0) ui.err="Kein Guthaben mehr frei. Nimm einen anderen Tipp zurück oder verringere ihn im Wettschein.";
+      else if(tleft<=0) ui.err="Mehr kannst du hier nicht setzen. Verringere erst einen anderen Tipp.";
       else tmap[tq][v]=Math.min(stepSize(),tleft);
       if(!Object.keys(tmap[tq]).length) delete tmap[tq];
       render(); return;
     case "rm-sel":
+      if(b.getAttribute("data-s")==="blitz"){ ui.blitzStake={}; render(); return; }
       var rs=b.getAttribute("data-s"), rq=b.getAttribute("data-q"), rmap=rs==="slip"?ui.slip:(rs==="season"?ui.stips:null); if(!rmap||!rmap[rq]) return;
       delete rmap[rq][v]; if(!Object.keys(rmap[rq]).length) delete rmap[rq]; ui.err=""; render(); return;
     case "slip-open": ui.sheet=v; ui.slipAnim=true; ui.err=""; render(); return;
@@ -2469,11 +2899,6 @@ document.addEventListener("click",function(evt){
         var bleft=blitzLeft(q)-sumStakes(ui.blitzStake), bcur=ui.blitzStake[v]|0, bnv=dd>0?bcur+Math.min(stp,Math.max(0,bleft)):Math.max(0,bcur-stp);
         if(bnv<=0) delete ui.blitzStake[v]; else ui.blitzStake[v]=bnv; render(); return;
       }
-      if(sc==="live"){
-        if(!ui.liveStake) ui.liveStake={};
-        var lleft=liveLeft(ME,f)-sumStakes(ui.liveStake), lcur=ui.liveStake[v]|0, lnv=dd>0?lcur+Math.min(stp,Math.max(0,lleft)):Math.max(0,lcur-stp);
-        if(lnv<=0) delete ui.liveStake[v]; else ui.liveStake[v]=lnv; render(); return;
-      }
       var map=sc==="slip"?ui.slip:ui.stips, B=sc==="slip"?slipBudget(f):seasonBudget();
       if(!map) return;
       var lft=B-sumStakes(map); map[q]=map[q]||{}; var cur=map[q][v]|0, nv=dd>0?cur+Math.min(stp,Math.max(0,lft)):Math.max(0,cur-stp);
@@ -2482,38 +2907,15 @@ document.addEventListener("click",function(evt){
     case "treu-sel": ui.treu=ui.treu===v?null:v; render(); return;
     case "slip-save":
       if(!e||e.status!=="open") return;
-      ui.msg="Wettschein abgegeben."; ui.stampAnim=true; ui.sheet=null;
+      ui.sheet=null; ui.screen="home"; ui.key=""; goTop();
       var fl=selections(epQuestions(f),ui.slip||{}).map(function(x){ return [x.o.label,tl(x.n)]; }), tpx=ui.treu&&personById(ui.treu);
       if(tpx) fl.push(["Treue-Tipp: "+tpx.name,"gratis"]);
       showStampFx("Wettschein",epName(f),fl,sumStakes(ui.slip||{}));
       saveEntry(ME,"bet:"+f,{stakes:JSON.parse(JSON.stringify(ui.slip||{})),treu:ui.treu||null},"Zu spät: Die Wetten für diese Folge sind schon geschlossen."); return;
     case "season-save":
-      if(!ui.stips||!sumStakes(ui.stips)) return; ui.stampAnim=true; ui.sheet=null;
-      showStampFx("Langzeitschein","Temptation Island VIP, Staffel 7",selections(seasonQuestions(),ui.stips).map(function(x){ return [x.q.title.replace(/: gemeinsam oder getrennt\?$/,"")+": "+x.o.label,tl(x.n)]; }),sumStakes(ui.stips));
-      saveEntry(ME,"season",{stakes:JSON.parse(JSON.stringify(ui.stips))},"Die Langzeitwetten sind schon geschlossen."); return;
-    case "live-skip": ui.liveSeen=ui.liveSeen||[]; ui.liveSeen.push(f+":"+v); ui.liveFor=null; render(); return;
-    case "live-reopen": ui.liveSeen=(ui.liveSeen||[]).filter(function(x){ return x!==f+":"+v; }); ui.liveFor=null; render(); return;
-    case "live-bet":
-      if(!e||e.status!=="live"||!ui.liveStake||!sumStakes(ui.liveStake)) return;
-      var stake=JSON.parse(JSON.stringify(ui.liveStake)); ui.liveFor=null; ui.liveStake={};
-      saveEntry(ME,"live:"+f+":"+v,{stake:stake},"Zu spät: Diese Live-Wette ist schon geschlossen."); return;
-    case "live-form": if(!isAdmin()) return; ui.liveForm=true; ui.liveQ=""; ui.liveO="Ja, Nein"; ui.err=""; render(); return;
-    case "live-form-close": ui.liveForm=false; ui.err=""; render(); return;
-    case "live-preset": ui.liveO=val("lo")||"Ja, Nein"; ui.liveQ=LIVE_PRESETS[+v]||""; render(); return;
-    case "live-start":
-      if(!isAdmin()||!e||e.status!=="live") return;
-      var lq=val("lq"), lo=val("lo").split(/[,\n]/).map(function(x){ return x.trim(); }).filter(function(x){ return x; });
-      ui.liveQ=lq; ui.liveO=val("lo"); ui.err="";
-      if(lq.length<3){ ui.err="Bitte eine Frage eintragen."; render(); return; }
-      lo=lo.filter(function(x,i){ return lo.map(function(y){ return y.toLowerCase(); }).indexOf(x.toLowerCase())===i; });
-      if(lo.length<2||lo.length>6){ ui.err="Bitte 2 bis 6 verschiedene Antworten, mit Komma getrennt."; render(); return; }
-      var lid=String(e.live.reduce(function(m,x){ return Math.max(m,+x.id||0); },0)+1);
-      e.live.push({id:lid,q:lq,opts:lo.map(function(x,i){ return {id:"o"+i,label:x.slice(0,40)}; }),win:null,state:"open"});
-      ui.liveSeen=ui.liveSeen||[]; ui.liveSeen.push(f+":"+lid);
-      ui.liveForm=false; ui.msg="Live-Wette gestartet. Sie erscheint jetzt auf allen Handys."; commitMain(); return;
-    case "live-close": if(!isAdmin()||!e) return; e.live.forEach(function(l){ if(l.id===v) l.state="closed"; }); commitMain(); return;
-    case "live-win": if(!isAdmin()||!e) return; e.live.forEach(function(l){ if(l.id===cid){ l.win=[v]; l.state="done"; } }); commitMain(); return;
-    case "live-undo": if(!isAdmin()||!e) return; e.live.forEach(function(l){ if(l.id===v){ l.win=null; l.state="closed"; } }); commitMain(); return;
+      if(!ui.stips||!sumStakes(ui.stips)) return; var stp0=JSON.parse(JSON.stringify(ui.stips)); ui.sheet=null; ui.screen="home"; ui.key=""; goTop();
+      showStampFx("Langzeitschein","Temptation Island VIP, Staffel 7",selections(seasonQuestions(),stp0).map(function(x){ return [x.q.title.replace(/: gemeinsam oder getrennt\?$/,"")+": "+x.o.label,tl(x.n)]; }),sumStakes(stp0));
+      saveEntry(ME,"season",{stakes:stp0},"Die Langzeitwetten sind schon geschlossen."); return;
     case "cq-add":
       if(!isAdmin()||!e||e.status!=="open") return;
       var cq=val("cq"), co=val("co").split(/[,\n]/).map(function(x){ return x.trim(); }).filter(function(x){ return x; }); ui.err="";
@@ -2521,21 +2923,21 @@ document.addEventListener("click",function(evt){
       co=co.filter(function(x,i){ return co.map(function(y){ return y.toLowerCase(); }).indexOf(x.toLowerCase())===i; });
       if(co.length<2||co.length>6){ ui.err="Bitte 2 bis 6 verschiedene Antworten, mit Komma getrennt."; render(); return; }
       e.custom.push({id:rid(),q:cq,opts:co.map(function(x,i){ return {id:"o"+i,label:x.slice(0,40)}; }),win:null});
-      ui.flash=""; ui.msg="Wette hinzugefügt."; commitMain(); return;
+      ui.cqForm=false; ui.dropKeep=true; ui.msg="Frage hinzugefügt."; commitMain(); return;
     case "cq-del":
       if(!isAdmin()||!e||e.status!=="open") return;
       if(((net.pots&&net.pots.bet)||{})[f+":c-"+v]){ ui.err="Auf diese Wette wurde schon gesetzt, sie kann nicht mehr entfernt werden."; render(); return; }
       e.custom=e.custom.filter(function(c){ return c.id!==v; }); commitMain(); return;
     case "bet-step":
       if(!isAdmin()) return; var lim=BET_LIM[v]; if(!lim) return;
-      main.rules.bets[v]=Math.max(lim[0],Math.min(lim[1],main.rules.bets[v]+lim[2]*(+b.getAttribute("data-d")))); commitMain(); return;
+      main.rules.bets[v]=Math.max(lim[0],Math.min(lim[1],main.rules.bets[v]+lim[2]*(+b.getAttribute("data-d")))); applyCap(); commitMain(); return;
 
     /* admin */
     case "rm-ask": ui.confirm="rm-"+v; render(); return;
     case "rm-yes": if(!isAdmin()||main.phase!=="join") return; if(main.removed.indexOf(v)<0) main.removed.push(v); ui.confirm=null; ui.msg="Entfernt."; commitMain(); return;
     case "fix-ask": ui.confirm="fix"; render(); return;
     case "fix-yes":
-      if(!isAdmin()) return; var ld=lastDone(); if(!ld) return; ep(ld).status="review"; if(main.phase==="done") main.phase="season";
+      if(!isAdmin()) return; var ld=lastDone(); if(!ld) return; ep(ld).status="review"; if(main.phase==="done") main.phase="season"; applyCap();
       ui.confirm=null; ui.screen="board"; ui.key=""; commitMain(); goTop(); return;
   }
 });
@@ -2556,7 +2958,9 @@ if(CODE) pull();
 setInterval(function(){
   if(!CODE) return;
   if(document.visibilityState && document.visibilityState!=="visible") return;
-  if(Date.now()-(net.lastPull||0)<(isDemo()?1400:((main&&(main.blitz||[]).some(blitzOpen))?1500:4000))) return;
+  var ce2=main&&main.phase==="season"?curEp():null, wait=isDemo()?1400:4000;
+  if(!isDemo()&&main){ if((main.blitz||[]).some(blitzOpen)||(ce2&&ME&&boxAsks(ME).length)) wait=1500; else if(ce2&&ep(ce2).status!=="open") wait=2200; } /* quicker while you are watching together */
+  if(Date.now()-(net.lastPull||0)<wait) return;
   pull();
 },500);
 document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") pull(); });
