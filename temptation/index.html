@@ -63,8 +63,11 @@
 .gm .btn.huge:disabled{opacity:1;background:rgba(35,12,52,.78);color:rgba(255,255,255,.7);box-shadow:inset 0 0 0 2px rgba(255,220,240,.22)}
 .btn.huge{min-height:84px;font:850 26px/1.1 var(--round);border-radius:28px;touch-action:none}
 .pads{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pad{height:min(168px,21vh);border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font:850 23px/1 var(--round);color:#2B1305;background:var(--goldgrad);box-shadow:0 8px 24px rgba(244,164,60,.35)}
+.pad{height:min(146px,17.5vh);border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font:850 23px/1 var(--round);color:#2B1305;background:var(--goldgrad);box-shadow:0 8px 24px rgba(244,164,60,.35)}
 .pad b{font-weight:850}
+.pad.jump{grid-column:1/-1;height:min(78px,10vh);flex-direction:row;border-radius:26px;gap:11px;font-size:24px}
+.pad.jump.o{color:rgba(255,255,255,.55)}
+.pad.jump.j{animation:hPulse .5s ease-in-out infinite}
 .pad.o{color:rgba(255,255,255,.75);background:rgba(35,12,52,.78);box-shadow:inset 0 0 0 2px rgba(255,220,240,.22)}
 .pad.j{color:#04302C;background:linear-gradient(180deg,#8BF3E4,#22B3A6);box-shadow:0 0 0 4px rgba(139,243,228,.35),0 8px 30px rgba(60,220,200,.55)}
 .pad.dn{transform:scale(.95);filter:brightness(1.14)}
@@ -88,7 +91,7 @@
 .gmc{gap:10px}
 @media (max-width:359px){.gtest{grid-template-columns:1fr}}
 @media (max-height:700px){.g-lob{padding:11px 14px 12px;gap:8px}.g-lob .shw-t{font-size:24px}.gm-rules{font-size:14.5px;gap:5px}.g-hud b{font-size:42px}.btn.huge{min-height:66px;font-size:22px}.g-big{font-size:104px}}
-@media (prefers-reduced-motion:reduce){.g-big.on,.g-hud b.bump,#g-rh,.hold.i,.hold.f{animation:none}.g-big.on{opacity:1}}
+@media (prefers-reduced-motion:reduce){.g-big.on,.g-hud b.bump,#g-rh,.pad.jump.j,.hold.i,.hold.f{animation:none}.g-big.on{opacity:1}}
 </style>
 </head>
 <body>
@@ -2778,7 +2781,7 @@ function coinRain(n,cv0){
    open the server hides what is in it, but everybody sees that somebody has moved. The admin's phone opens and closes. */
 var GT={
   koko:{e:"🥥",n:"Kokosnuss",r:["Leg einen Finger auf den Bildschirm: Du hängst an der Palme. Loslassen heißt abspringen.","Je länger du hängst, desto mehr Punkte. Trifft dich die Nuss, gibt es in der Runde nichts.","Der Affe blufft gern. Drei Runden: Die zweite zählt doppelt, die dritte dreifach."]},
-  lauf:{e:"🏃",n:"Strandlauf",r:["Tippe abwechselnd links und rechts, so schnell du kannst.","Leuchten die Felder türkis, drück beide zusammen: Du springst.","Springst du erst, wenn „Jetzt!“ aufleuchtet, zündet der Turbo."]},
+  lauf:{e:"🏃",n:"Strandlauf",r:["Tippe unten abwechselnd links und rechts, so schnell du kannst.","Leuchtet darüber „Springen“ auf, tipp drauf oder zieh den Daumen hoch.","Drückst du erst, wenn dort „Jetzt!“ steht, zündet der Turbo."]},
   ring:{e:"🍾",n:"Ringwurf",r:["Du hast 40 Sekunden. Wisch Ringe auf die Flaschen, schneller heißt weiter.","Jeder Treffer in Folge zählt mehr, bis zum Vierfachen. Ein Fehlwurf, und die Serie reißt.","Gold und Möwe bringen am meisten. In den letzten zehn Sekunden zählt alles doppelt."]}
 };
 var GORD=["koko","lauf","ring"], SPIN=5200, SPINHOLD=1500, GLEAD=5000, LN=120, LMAX=50000, RDUR=40000, RDBL=30000, RN=5, KW=[1,2,3], KGAP=5700, GEND=null, GM=null;
@@ -2907,7 +2910,7 @@ function closeGame(){
   if(!SHOW&&!CROP) try{ document.body.classList.remove("showing"); }catch(x){}
 }
 ["keydown","keyup"].forEach(function(n){ document.addEventListener(n,function(v){ var sc=GM&&GM.sc; if(sc&&sc.key&&v.key===" "&&!v.repeat){ v.preventDefault(); sc.key(n==="keydown"); } }); });
-document.addEventListener("keydown",function(v){ var sc=GM&&GM.sc; if(!sc||!sc.tap||v.repeat) return; var k=v.key; if(k==="ArrowLeft"||k==="ArrowRight"){ v.preventDefault(); var kt=performance.now(), kl=sc.kl; sc.kl=[k,kt]; if(kl&&kl[0]!==k&&kt-kl[1]<65&&sc.jump()) return; sc.tap(k==="ArrowLeft"?0:1); } else if(k===" "||k==="ArrowUp"){ v.preventDefault(); sc.jump(); } });
+document.addEventListener("keydown",function(v){ var sc=GM&&GM.sc; if(!sc||!sc.tap||v.repeat) return; var k=v.key; if(k==="ArrowLeft"||k==="ArrowRight"){ v.preventDefault(); sc.tap(k==="ArrowLeft"?0:1); } else if(k===" "||k==="ArrowUp"){ v.preventDefault(); sc.jump(); } });
 function leaveGame(){ if(!GM) return; var d=GM.demo, id=GM.id; closeGame(); if(!d) ui.gSkip=id; ui.lastLead=main&&main.phase!=="join"?leader():undefined; render(); }
 function gScr(g,now){
   if(g.state==="off") return "off";
@@ -3333,8 +3336,9 @@ function gxMini(c,st,L,y){ c.fillStyle="rgba(20,8,32,.6)"; rr(c,26,y-9,338,18,9)
 function jumpArc(x,ob){ for(var i=0;i<ob.length;i++){ var a=ob[i].s-1.4, b=ob[i].s+2.7; if(x>a&&x<b) return Math.sin((x-a)/(b-a)*Math.PI)*44; } return 0; }
 function scLauf(g){
   var P=gPlan(g), sc={fx:gxFx(),sh:0,cam:-40,v:0,ev:{},s:{st:0,sp:[],oi:0,side:null,tr:0,tu:0},emo:false}, S=sc.s; sndMusic(152);
-  /* left and right half of the whole screen are the two feet; both at once is a jump. The same side twice simply does not count. */
-  var NEAR=7, held=[0,0], down={}, POP=["Hopp!","Sauber!","Stark!","Jawoll!","Und drüber!"];
+  /* the two fields at the bottom are the feet, the bar above them is the jump. Running can never set off a jump: real thumbs overlap
+     when they tap fast, so "both at once" must not mean anything. The same side twice simply does not count. */
+  var NEAR=8, HOT=3, held=[0,0], down={}, POP=["Hopp!","Sauber!","Stark!","Jawoll!","Und drüber!"];
   var py=function(d){ return (sc.fst?sc.fst.H-sc.fm:600)-d; };
   sc.can=function(){ var t=gNow()-g.start, g2=gm(); return !!g2&&g2.state==="play"&&!S.fin&&!gRow(gMe(),2)&&t>=0&&t<=LMAX&&gPids().indexOf(gMe())>=0; };
   sc.near=function(){ var b=P.ob[S.oi]; return b&&S.st>=b.s-NEAR&&!S.air&&!S.trip&&!S.fin?b:null; };
@@ -3345,13 +3349,14 @@ function scLauf(g){
     S.bad=0; S.side=side; S.st++; if(sc.slip&&++S.sl>=4){ S.sl=0; if(!b||S.st<b.s) S.st++; } sfx(S.st>ZW0&&S.st<ZW1?"wade":"step",side); sc.pass(gNow()-g.start);
   };
   sc.jump=function(){
-    var b=sc.can()&&sc.near(); if(!b) return false; var n=b.s+2-S.st, hot=S.st>=b.s-2, nb=P.ob[S.oi+1], to=b.s+2; if(hot){ to=Math.min(b.s+5,nb?nb.s:LN); S.tu++; S.tb=1.05; } S.wait=0; S.air={t:0,d:0.12+n*0.11,a:sc.v,b:b.s+2,h:46+n*5}; S.st=to; S.oi++; S.side=null; S.bad=0; sfx("jump"); if(hot) sfx("turbo"); buzz(hot?[20,30,50]:25);
+    var b=sc.can()&&sc.near(); if(!b) return false; var n=b.s+2-S.st, hot=S.st>=b.s-HOT, nb=P.ob[S.oi+1], to=b.s+2; if(hot){ to=Math.min(b.s+5,nb?nb.s:LN); S.tu++; S.tb=1.05; } S.wait=0; S.air={t:0,d:0.12+n*0.11,a:sc.v,b:b.s+2,h:46+n*5}; S.st=to; S.oi++; S.side=null; S.bad=0; sfx("jump"); if(hot) sfx("turbo"); buzz(hot?[20,30,50]:25);
     sc.fx.pop(140,py(205),hot?"TURBO!":POP[S.oi%POP.length],hot?"#FFD03E":"#8BF3E4",hot?36:24); sc.pass(gNow()-g.start); return true;
   };
   sc.fall=function(){ S.trip={t:0,d:0.8,hit:true}; S.wait=0; S.side=null; S.tr++; S.tb=0; var wet=S.st>ZW0&&S.st<ZW1; sfx("trip"); if(wet){ sfx("splash"); for(var w=0;w<26;w++) sc.fx.add({k:"w",x:134,y:py(24),vx:(Math.random()-0.5)*220,vy:-70-Math.random()*190,g:460,r:2.5+Math.random()*4,t:0,d:0.8}); } sc.fx.pop(150,py(120),wet?"Platsch!":"Autsch!","#FFB3BE",28); sc.sh=12; buzz([60,30,60]); };
-  sc.input=function(v){ var id=v.pointerId, T=performance.now();
-    if(v.type==="pointerdown"){ if(v.target.closest&&v.target.closest("button")) return; v.preventDefault(); var side=v.clientX<window.innerWidth/2?0:1, o=held[1-side]; down[id]={s:side,y:v.clientY}; held[side]=T; if(o&&T-o<65&&sc.jump()) return; sc.tap(side); }
-    else { var d=down[id]; if(!d) return; if(v.type==="pointermove"){ if(!d.up&&d.y-v.clientY>30){ d.up=1; sc.jump(); } return; } delete down[id]; held[d.s]=0; for(var k in down) if(down[k].s===d.s) held[d.s]=T; } };
+  sc.line=function(){ /* everything above this line belongs to the jump */ var j=$g("pad-j"); return j?j.getBoundingClientRect().bottom+5:0; };
+  sc.input=function(v){ var id=v.pointerId;
+    if(v.type==="pointerdown"){ if(v.target.closest&&v.target.closest("button")) return; v.preventDefault(); if(v.clientY<sc.line()){ sc.jT=performance.now(); sc.jump(); return; } var side=v.clientX<window.innerWidth/2?0:1; down[id]={s:side,y:v.clientY}; held[side]++; sc.tap(side); }
+    else { var d=down[id]; if(!d) return; if(v.type==="pointermove"){ if(!d.up&&d.y-v.clientY>44&&v.clientY<sc.line()-14){ d.up=1; sc.jT=performance.now(); sc.jump(); } return; } delete down[id]; held[d.s]=Math.max(0,held[d.s]-1); } };
   sc.pass=function(t){ while((S.sp.length+1)*10<=S.st&&S.sp.length<LN/10){ S.sp.push(Math.round(t)); var k=S.sp.length; if(k<LN/10) gPing(2+k); } if(S.st>=LN&&!S.fin){ S.st=LN; S.fin=true; S.tm=Math.round(t); GM.sig=""; gSend(2,{stake:{},tm:S.tm,st:LN,sp:S.sp,tr:S.tr,tu:S.tu}); lvSend({e:"r",x:LN+3.4,v:0,s:0}); sfx("crowd"); buzz([40,40,120]); if(!reduced()) sc.fx.conf(390,80); } };
   sc.other=function(p,t){ /* where somebody else is right now */
     var e=sc.ev[p]=sc.ev[p]||{k:0,ts:0,x:0,v:7.6}, V=gPv(p), pn=performance.now(), k=0, fin=gRow(p,2), i, goal; for(i=1;i<LN/10;i++) if(gRow(p,2+i)) k=i; if(fin) k=LN/10;
@@ -3361,7 +3366,7 @@ function scLauf(g){
   sc.draw=function(c,st,now,dt,g2,ch){
     sc.dt=dt; var T=performance.now()/1000, live=gCount(sc,g,now), t=Math.max(0,(now-g.start)/1000), me=gMe(), pids=gPids(), inn=pids.indexOf(me)>=0, mine=gRow(me,2), n=pids.length, foot=gFoot(st), pn=performance.now();
     if(inn&&live&&!mine&&!S.fin&&t*1000>LMAX){ S.fin=true; GM.sig=""; gSend(2,{stake:{},tm:0,st:Math.min(LN-1,S.st),sp:S.sp}); }
-    if(held[0]&&held[1]&&pn-Math.max(held[0],held[1])>95) sc.jump(); /* pressed together, but not quite at the same moment */ if(S.wait&&pn-S.wait>150) sc.fall();
+    if(S.wait&&pn-S.wait>270) sc.fall(); /* a moment to get the thumb up */
     if(S.trip){ S.trip.t+=dt; if(S.trip.t>=S.trip.d){ if(S.trip.hit){ var b=P.ob[S.oi]; S.st=b.s+2; S.oi++; sc.v=b.s+1.6; sc.pass(now-g.start); } S.trip=null; } }
     var air=0; if(S.air){ S.air.t+=dt; var k=clamp(S.air.t/S.air.d,0,1); air=Math.sin(Math.pow(k,1.45)*Math.PI)*S.air.h; sc.v=lerp(S.air.a,S.air.b,k); if(k>=1){ S.air=null; sc.dust=1; if(S.q&&pn-S.q[1]<180) sc.tap(S.q[0]); S.q=null; } } else if(!S.trip) sc.v+=((S.fin&&S.tm?LN+3.6:S.st)-sc.v)*Math.min(1,dt*(S.fin?3.2:(S.tb>0?9:15)));
     if(S.tb>0) S.tb-=dt;
@@ -3373,13 +3378,15 @@ function scLauf(g){
     var fy=st.H-sc.fm-20; if(inn&&live&&!S.fin){ var ps=Math.floor(sc.v); if(ps!==sc.ps||sc.dust){ var wet=sc.v>ZW0&&sc.v<ZW1; sc.ps=ps; if(wet){ for(var w=0;w<(sc.dust?16:4);w++) sc.fx.add({k:"w",x:94+Math.random()*16,y:fy,vx:-30-Math.random()*90,vy:-40-Math.random()*110,g:420,r:1.6+Math.random()*2.6,t:0,d:0.55}); if(sc.dust) sfx("splash"); } else sc.fx.puff(94,fy,sc.dust?9:3,sc.v>=ZW1?"#D9B48A":"#F6DDB0",46); sc.dust=0; } } if(S.trip&&S.trip.hit&&!S.trip.p){ S.trip.p=1; sc.fx.puff(136,fy-8,22,"#F2C27E",150); sc.fx.stars(130,fy-66,8); }
     if(live&&top>LN-26&&!sc.sprint){ sc.sprint=1; sndMusic(178); sc.fx.pop(195,st.H*0.36,"Endspurt!","#FFE36B",38); sfx("crowd"); }
     if(sc.sprint&&!reduced()){ sc.fw=(sc.fw||0)-dt; if(sc.fw<=0){ sc.fw=0.5+Math.random()*0.5; var wx=40+Math.random()*310, wy=st.th+50+Math.random()*st.H*0.12, wc=["#FFD36B","#FF7DB8","#5FE3C8","#6FB6FF"][Math.floor(Math.random()*4)]; for(w=0;w<26;w++){ var wa=w/26*6.283; sc.fx.add({k:"p",x:wx,y:wy,vx:Math.cos(wa)*95,vy:Math.sin(wa)*95,g:46,r:2.2,t:0,d:0.9,c:wc}); } } }
-    sc.sp=lerp(sc.sp||0,live&&!S.fin?Math.max(0,(sc.v-(sc.pv||0))/Math.max(0.004,dt)):0,Math.min(1,dt*4)); sc.pv=sc.v; var nr=live&&sc.near(), hot=nr&&S.st>=nr.s-2; raceView(c,st,sc,sc.cam,L,P.ob,T,dt,{v:sc.sp+(S.tb>0?4:0),mark:inn?nr:null,now:hot,party:!!sc.sprint}); if(live) gxMini(c,st,L,st.th+23);
+    sc.sp=lerp(sc.sp||0,live&&!S.fin?Math.max(0,(sc.v-(sc.pv||0))/Math.max(0.004,dt)):0,Math.min(1,dt*4)); sc.pv=sc.v; var nr=live&&sc.near(), hot=nr&&S.st>=nr.s-HOT; raceView(c,st,sc,sc.cam,L,P.ob,T,dt,{v:sc.sp+(S.tb>0?4:0),mark:inn?nr:null,now:hot,party:!!sc.sprint}); if(live) gxMini(c,st,L,st.th+23);
     /* words and buttons */
     var e=$g("g-t"), tx=S.tm?secs(S.tm):(mine&&mine.tm?secs(+mine.tm):(live?Math.min(t,LMAX/1000):0).toFixed(1).replace(".",",")); if(e&&tx!==GM.last){ GM.last=tx; e.textContent=tx; } if(!sc.u){ sc.u=1; gHtml("g-u","Sekunden"); }
     if(inn&&live&&gLive()&&!S.fin&&t>1.2){ var rk=1+L.filter(function(r){ return r.p!==me&&r.x>sc.v+0.4; }).length; if(rk!==sc.rk){ if(sc.rk&&rk<sc.rk) sfx("coin"); sc.rk=rk; sc.rkT=pn; } var z=1+0.5*Math.max(0,1-(pn-sc.rkT)/260); c.save(); c.translate(44,st.th+66); c.scale(z,z); gxText(c,rk+".",0,0,44,["#FFE36B","#E6EEF8","#F7B27D"][rk-1]||"#fff",{i:1,o:"rgba(50,12,60,.9)",ow:8}); c.restore(); }
-    var done=pids.filter(function(p){ return p!==me&&!!gRow(p,2); }), hint=!live?(inn?"Links, rechts, links, rechts. Beim Hindernis beide zusammen!":"Du schaust diesmal zu."):(S.fin||mine?(S.tm||(mine&&mine.tm)?"Du bist im Ziel!":"Die Zeit ist um."):(S.trip?"Beim Hindernis beide Seiten zusammen drücken!":(S.bad>1&&pn-S.badT<900?"Immer abwechselnd: jetzt "+(S.side?"links":"rechts")+"!":(done.length?gList(done)+(done.length>1?" sind":" ist")+" schon im Ziel!":"")))); gHtml("g-h",hint);
-    sc.emo=!inn||S.fin||!!mine; var fk=inn&&!mine&&!S.fin?"p":"w"; if(fk!==GM.fk){ GM.fk=fk; gHtml("g-foot",fk==="p"?'<div class="pads" aria-hidden="true">'+[0,1].map(function(i){ return '<div class="pad" id="pad-'+i+'"><svg viewBox="0 0 30 46" width="27" height="41"><g'+(i?'':' transform="matrix(-1 0 0 1 30 0)"')+' fill="currentColor"><path d="M13 1C6 1 3 8 4 16c.6 5 2.500 8 3 12h14c1-5 4-9 4-16C25 5 20 1 13 1z"/><path d="M7.500 32h13c.5 8-1.500 13-6.500 13s-7-5-6.500-13z"/></g></svg><b></b></div>'; }).join("")+'</div>':'<p class="hint">'+(inn?"Gleich kommt das Zielfoto.":"")+'</p>'); sc.nx=null; }
-    if(fk==="p"){ var md=!live||S.trip?"o":(nr?(hot?"j n":"j"):"r"); if(md!==sc.nx){ sc.nx=md; [0,1].forEach(function(i){ var q=$g("pad-"+i); if(q){ q.querySelector("b").textContent=md==="j n"?"Jetzt!":(md==="j"?["Beide","zusammen!"][i]:["Links","Rechts"][i]); applyTexts(q); } }); } [0,1].forEach(function(i){ var q=$g("pad-"+i), cl="pad "+md+(S.hit&&S.hit[0]===i&&pn-S.hit[1]<85||held[i]?" dn":"")+(md==="r"&&S.bad>1&&pn-S.badT<900&&S.side!==i?" ask":""); if(q&&q.className!==cl) q.className=cl; }); }
+    var done=pids.filter(function(p){ return p!==me&&!!gRow(p,2); }), hint=!live?(inn?"Links, rechts, links, rechts. Springen geht mit dem Feld darüber.":"Du schaust diesmal zu."):(S.fin||mine?(S.tm||(mine&&mine.tm)?"Du bist im Ziel!":"Die Zeit ist um."):(S.trip?"Vor dem Hindernis auf „Springen“ drücken!":(S.bad>1&&pn-S.badT<900?"Immer abwechselnd: jetzt "+(S.side?"links":"rechts")+"!":(done.length?gList(done)+(done.length>1?" sind":" ist")+" schon im Ziel!":"")))); gHtml("g-h",hint);
+    sc.emo=!inn||S.fin||!!mine; var fk=inn&&!mine&&!S.fin?"p":"w"; if(fk!==GM.fk){ GM.fk=fk; gHtml("g-foot",fk==="p"?'<div class="pads" aria-hidden="true"><div class="pad jump" id="pad-j"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8 8 8M4 21l8-8 8 8"/></svg><b></b></div>'+[0,1].map(function(i){ return '<div class="pad" id="pad-'+i+'"><svg viewBox="0 0 30 46" width="27" height="41"><g'+(i?'':' transform="matrix(-1 0 0 1 30 0)"')+' fill="currentColor"><path d="M13 1C6 1 3 8 4 16c.6 5 2.500 8 3 12h14c1-5 4-9 4-16C25 5 20 1 13 1z"/><path d="M7.500 32h13c.5 8-1.500 13-6.500 13s-7-5-6.500-13z"/></g></svg><b></b></div>'; }).join("")+'</div>':'<p class="hint">'+(inn?"Gleich kommt das Zielfoto.":"")+'</p>'); sc.nx=null; }
+    if(fk==="p"){ var md=!live||S.trip?"o":(nr?(hot?"j n":"j"):"r"); if(md!==sc.nx){ sc.nx=md; [0,1].forEach(function(i){ var q=$g("pad-"+i); if(q){ q.querySelector("b").textContent=["Links","Rechts"][i]; applyTexts(q); } }); var qj=$g("pad-j"); if(qj){ qj.querySelector("b").textContent=md==="j n"?"Jetzt!":"Springen"; applyTexts(qj); } }
+      [0,1].forEach(function(i){ var q=$g("pad-"+i), cl="pad "+(md==="o"?"o":"r")+(S.hit&&S.hit[0]===i&&pn-S.hit[1]<85||held[i]?" dn":"")+(md==="r"&&S.bad>1&&pn-S.badT<900&&S.side!==i?" ask":""); if(q&&q.className!==cl) q.className=cl; });
+      var q2=$g("pad-j"), c2="pad jump "+(nr?md:"o")+(sc.jT&&pn-sc.jT<120?" dn":""); if(q2&&q2.className!==c2) q2.className=c2; }
   };
   return sc;
 }
