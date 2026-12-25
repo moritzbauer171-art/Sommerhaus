@@ -1225,7 +1225,7 @@ function defaultMain(){
 function normalizeMain(raw){
   if(!raw || raw.app!==APP || !Array.isArray(raw.persons)) return null;
   var d=defaultMain();
-  if(["season","done"].indexOf(raw.phase)>=0) d.phase=raw.phase;
+  var ph=raw.ph||raw.phase; if(["season","done"].indexOf(ph)>=0) d.phase=ph; if(typeof raw.late==="number"&&raw.late>0) d.late=raw.late;
   if(raw.start>=1 && raw.start<=40) d.start=raw.start|0;
   if(Array.isArray(raw.order)) d.order=raw.order.filter(function(x){ return typeof x==="string"; }).slice(0,MAX_PLAYERS);
   var seen={};
@@ -1272,6 +1272,7 @@ function wire(m){
   var w=JSON.parse(JSON.stringify(m)), b=w.pbox||[]; delete w.pbox; w.episodes=w.episodes||{};
   if(b.length) w.episodes["99"]={status:"live",finale:false,qs:[],res:{},tr:{untreu:[],done:false},custom:[],live:b.map(function(x){ return {id:x.id,q:"",opts:[],win:null,state:x.state,box:true}; })};
   (w.games||[]).forEach(function(g){ if(g.state==="wheel"||g.state==="play") w.episodes[g.id]={status:"live",finale:false,qs:[],res:{},tr:{untreu:[],done:false},custom:[],live:(g.state==="wheel"?[1]:gSlots(g)).map(function(n){ return {id:String(n),q:"",opts:[],win:null,state:"open",box:true}; })}; });
+  if(w.late&&w.phase==="season"){ w.ph="season"; w.phase="join"; } /* the server lets new people in only while the phase says "join"; ph carries the real one */
   return w;
 }
 function validEntry(r){ return r && typeof r.player==="string" && typeof r.key==="string" && r.data && typeof r.data==="object"; }
@@ -1319,7 +1320,7 @@ function rebuild(){
   JOINED=Object.keys(E).filter(function(id){ return E[id].profile && E[id].profile.name && removed.indexOf(id)<0; });
   JOINED.sort(function(a,b){ return (E[a].profile.joined||0)-(E[b].profile.joined||0) || (a<b?-1:1); });
   JOINED=JOINED.slice(0,MAX_PLAYERS);
-  PL=(main&&main.order.length)?main.order.filter(function(id){ return JOINED.indexOf(id)>=0; }):JOINED.slice();
+  PL=(main&&main.order.length)?main.order.filter(function(id){ return JOINED.indexOf(id)>=0; }).concat(JOINED.filter(function(id){ return main.order.indexOf(id)<0; })):JOINED.slice(); /* latecomers go to the end */
 }
 function players(){ cache(); return PL; }
 function joined(){ cache(); return JOINED; }
@@ -1501,7 +1502,8 @@ function addBlitz(q,opts,dur,by,src){
 }
 function serveBox(){ /* admin's phone: collect requests, keep one box open */
   if(!main||!isAdmin()||mainBusy()||net.mainFailed) return;
-  var ch=servePhotos(), f=main.phase==="season"?curEp():null, e=f&&ep(f); if(!e||e.status!=="live"){ if(ch) commitQuiet(); return; }
+  var ch=servePhotos(); if(main.late&&(srvNow()-main.late>864e5||joined().length>=MAX_PLAYERS)){ delete main.late; ch=true; } /* closes by itself after a day */
+  var f=main.phase==="season"?curEp():null, e=f&&ep(f); if(!e||e.status!=="live"){ if(ch) commitQuiet(); return; }
   players().forEach(function(pid){ if(pid===ME) return; boxAsks(pid).forEach(function(a){
     var ok=cleanAsk(a.ask); if(!ok||blitzUsed(pid,f)>=main.rules.bets.bzn) return;
     addBlitz(ok.q,ok.opts,ok.dur,pid,a.src); ch=true; }); });
@@ -1790,7 +1792,7 @@ function pullInfo(){
     if(code!==CODE) return; net.loaded=true;
     if(!res){ net.notFound=true; net.info=null; } else { net.notFound=false; net.info=res; }
     if(net.mode!=="online") setNet("online"); requestRender();
-  },function(){ setNet("offline"); });
+  },function(){ var was=net.mode; setNet("offline"); if(was!=="offline"&&!inputFocused()) render(); });
 }
 function pull(){
   if(!CODE||net.pulling) return;
@@ -2101,18 +2103,28 @@ function viewNotFound(){
 }
 function viewWho(){
   enter("who");
-  var inf=net.info, out='<h2 class="q">Willkommen in der Liga</h2>';
+  var inf=net.info, open=inf&&inf.phase==="join"&&inf.players<MAX_PLAYERS, card=function(t,b){ return '<section class="card"><h3>'+t+'</h3>'+b+'</section>'; }, out='<h2 class="q">Willkommen bei TippTation</h2>';
   if(ui.whoMsg) out+='<p class="err" role="alert">'+h(ui.whoMsg)+'</p>';
-  out+='<section class="card"><h3>Ich spiele schon mit</h3><p class="hint">Gib deinen Anmeldecode ein, zum Beispiel auf einem neuen Handy.</p><label class="f">Anmeldecode<input type="text" id="lcode" data-keep maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" class="codein"></label>'+
-    (ui.err&&ui.errAt==="login"?'<p class="err" role="alert">'+h(ui.err)+'</p>':"")+'<div class="actions"><button class="btn big primary" data-act="login"'+(ui.busy?" disabled":"")+'>Einloggen</button></div></section>';
-  if(!inf) out+='<p class="hint">Liga wird geladen …</p>';
-  else if(inf.phase==="join" && inf.players<MAX_PLAYERS){
-    out+='<section class="card"><h3>Neu dabei</h3><p class="hint">'+inf.players+' von '+MAX_PLAYERS+' Plätzen sind schon vergeben.</p><label class="f">Dein Name<input type="text" id="jname" data-keep maxlength="16" autocomplete="off" placeholder="Name"></label>'+
-      (ui.err&&ui.errAt==="join"?'<p class="err" role="alert">'+h(ui.err)+'</p>':"")+'<div class="actions"><button class="btn big" data-act="join-new"'+(ui.busy?" disabled":"")+'>Mitspielen</button></div></section>';
-  } else if(inf.phase!=="join") out+='<p class="hint">Neue Anmeldungen sind geschlossen, weil die Saison schon läuft.</p>';
-  else out+='<p class="hint">Die Liga ist mit '+MAX_PLAYERS+' Leuten voll.</p>';
-  out+='<div class="actions"><button class="btn" data-act="leave-league">Andere Liga öffnen</button></div>';
-  return out;
+  if(open) out+=card("Neu dabei?",'<p class="hint">Gib deinen Namen ein, mehr brauchst du nicht. '+inf.players+' von '+MAX_PLAYERS+' Plätzen sind vergeben.</p><label class="f">Dein Name<input type="text" id="jname" data-keep maxlength="16" autocomplete="off" placeholder="Name"></label>'+
+      (ui.err&&ui.errAt==="join"?'<p class="err" role="alert">'+h(ui.err)+'</p>':"")+'<div class="actions"><button class="btn big primary" data-act="join-new"'+(ui.busy?" disabled":"")+'>Mitspielen</button></div>');
+  else if(!inf) out+=net.mode==="offline"?card("Keine Verbindung zur Liga",'<p class="hint">Neu anmelden geht erst, wenn die Verbindung steht. Prüf dein Internet und versuch es noch einmal.</p><div class="actions"><button class="btn big primary" data-act="retry-info">Noch einmal versuchen</button></div>'):'<p class="hint">Liga wird geladen …</p>';
+  else if(inf.phase==="season") out+=card("Neu dabei?",'<p>Die Anmeldung ist gerade geschlossen, weil die Saison schon läuft.</p><p class="hint">Der Admin kann sie noch einmal öffnen: unter „Link &amp; Mitspieler*innen“ mit „Anmeldung öffnen“. Danach erscheint hier das Feld für deinen Namen.</p>');
+  else if(inf.phase==="done") out+=card("Die Saison ist vorbei",'<p class="hint">In dieser Liga kann niemand mehr neu einsteigen.</p>');
+  else out+=card("Die Liga ist voll",'<p class="hint">Alle '+MAX_PLAYERS+' Plätze sind vergeben.</p>');
+  out+=card("Ich spiele schon mit",'<p class="hint">Mit deinem Anmeldecode kommst du auch auf einem neuen Handy wieder rein.</p><label class="f">Anmeldecode<input type="text" id="lcode" data-keep maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" class="codein"></label>'+
+    (ui.err&&ui.errAt==="login"?'<p class="err" role="alert">'+h(ui.err)+'</p>':"")+'<div class="actions"><button class="btn'+(open?"":" big primary")+'" data-act="login"'+(ui.busy?" disabled":"")+'>Einloggen</button></div>');
+  return out+'<div class="actions"><button class="btn" data-act="leave-league">Andere Liga öffnen</button></div>';
+}
+/* admin: let somebody in although the season is running */
+function noBets(pid){ var e=E[pid]; return !!e&&!e.season&&!Object.keys(e.bets).length&&!Object.keys(e.live).length&&!Object.keys(e.blitz).length; }
+function lateCard(){
+  if(!main||!isAdmin()||isDemo()||main.phase!=="season") return ""; var n=joined().length, nw=joined().filter(function(p){ return p!==ME&&main.order.indexOf(p)<0&&noBets(p); });
+  var out='<section class="card"><h3>Nachzügler</h3>';
+  if(n>=MAX_PLAYERS) out+='<p class="hint">Die Liga ist mit '+MAX_PLAYERS+' Leuten voll.</p>';
+  else if(main.late) out+='<p><b>Die Anmeldung ist offen.</b></p><p class="hint">'+n+' von '+MAX_PLAYERS+' sind dabei. Wer den Link öffnet, kann jetzt einen Namen eingeben. Nach einem Tag schließt sie von selbst.</p><div class="actions"><button class="btn big" data-act="late-off">Anmeldung schließen</button></div>';
+  else out+='<p class="hint">Die Saison läuft, deshalb ist die Anmeldung zu. Du kannst sie noch einmal öffnen. Neue starten mit '+tl(main.rules.bets.start)+' und wetten ab der nächsten offenen Folge mit, nur nicht mehr bei den Langzeitwetten.</p><div class="actions"><button class="btn big primary" data-act="late-on">Anmeldung öffnen</button></div>';
+  if(nw.length) out+='<div>'+nw.map(function(p){ return '<div class="admrow"><span class="nm">'+pname(p)+'</span><span class="hint">neu</span>'+(ui.confirm==="rm-"+p?'<button class="btn sm danger" data-act="rm-yes" data-v="'+h(p)+'">Wirklich?</button>':'<button class="btn sm" data-act="rm-ask" data-v="'+h(p)+'">Entfernen</button>')+'</div>'; }).join("")+'</div>';
+  return out+'</section>';
 }
 function viewCode(){
   enter("code");
@@ -2276,7 +2288,8 @@ function epTitles(f){
   var free=function(){ return pl.filter(function(p){ return !out[p]; }).map(function(p){ return D[p]; }); };
   var give=function(d,e,n,why){ if(d) out[d.pid]={e:e,n:n,why:why}; };
   var top=function(list,val,uniq){ var s=list.slice().sort(function(a,b){ return val(b)-val(a); }); return s.length&&(!uniq||s.length<2||val(s[0])>val(s[1]))?s[0]:null; };
-  pl.forEach(function(p){ if(!D[p].has&&!D[p].st) give(D[p],"💤","Schlafmütze","Hat keinen Wettschein abgegeben"); });
+  pl.forEach(function(p){ if(main.order.length&&main.order.indexOf(p)<0&&!D[p].st&&!Object.keys((E[p]||{bets:{}}).bets).some(function(k){ return +k<=f; })) give(D[p],"🆕","Neu dabei","Ist erst nach dieser Folge eingestiegen"); });
+  free().map(function(d){ return d.pid; }).forEach(function(p){ if(!D[p].has&&!D[p].st) give(D[p],"💤","Schlafmütze","Hat keinen Wettschein abgegeben"); });
   var x=top(free().filter(function(d){ return d.pay>0&&d.net>0; }),function(d){ return d.net; }); if(x) give(x,"🔮","Hellseher*in",sgn(x.net)+" T$, das beste Ergebnis der Folge");
   x=top(free().filter(function(d){ return d.net<0&&d.pay===0&&d.st>0; }),function(d){ return -d.net; }); if(x) give(x,"🌧️","Pechvogel",sgn(x.net)+" T$, heute lief nichts");
   x=free().filter(function(d){ return d.solo; })[0]; if(x) give(x,"🐺","Einzelgänger*in","Lag als Einzige*r richtig: „"+x.solo+"“");
@@ -2514,7 +2527,7 @@ function viewShare(){
     '<section class="card"><h3>Demo</h3><p class="hint">In der Demo gibt es keinen Link zum Teilen. Für eine echte Runde beendest du die Demo und erstellst eine Liga.</p><div class="actions"><button class="btn" data-act="go" data-v="demo">Demo neu starten</button><button class="btn" data-act="demo-end">Demo beenden</button></div></section>';
   var out=flowHead("home","Teilen")+'<h2 class="q">Link &amp; Mitspieler*innen</h2>';
   out+='<section class="card"><h3>Link zur Liga</h3><p class="hint">Schick ihn allen, die mitspielen. Wer den Link hat, kommt in die Liga.</p><input type="text" id="share" readonly value="'+h(shareUrl())+'" aria-label="Link zur Liga"><div class="actions"><button class="btn big primary" data-act="copylink">Link kopieren</button></div>'+(ui.msg?'<p class="okmsg" role="status">'+h(ui.msg)+'</p>':"")+'</section>';
-  out+='<section class="card"><h3>Dabei</h3><div class="donelist">'+joined().map(function(pid){ return chip(pid,pid===ME?"(du)":""); }).join("")+'</div></section>';
+  out+='<section class="card"><h3>Dabei</h3><div class="donelist">'+joined().map(function(pid){ return chip(pid,pid===ME?"(du)":""); }).join("")+'</div></section>'+lateCard();
   out+='<section class="card"><h3>Dein Anmeldecode</h3><p class="hint">Damit kommst du auf einem anderen Handy wieder rein.</p>'+(ui.showMyCode?'<div class="bigcode num">'+h(SECRET)+'</div><div class="actions"><button class="btn" data-act="copycode">Code kopieren</button></div>':'<div class="actions"><button class="btn" data-act="show-code">Code anzeigen</button></div>')+'</section>';
   out+='<section class="card"><h3>Dieses Gerät</h3><p class="hint">Du bist hier als '+pname(ME)+' angemeldet.</p>'+
     (ui.confirm==="logout"?'<p><b>Abmelden?</b> Ohne deinen Anmeldecode kommst du nicht wieder rein.</p><div class="actions"><button class="btn big danger" data-act="logout-yes">Ja, abmelden</button><button class="btn" data-act="cancel">Abbrechen</button></div>':'<div class="actions"><button class="btn" data-act="logout">Auf diesem Gerät abmelden</button></div>')+'</section>';
@@ -2595,7 +2608,7 @@ function viewAdmin(){
     [["start","Startguthaben"],["epn","Höchsteinsatz pro Folge"],["fin","Höchsteinsatz im Finale"],["season","Höchsteinsatz Langzeitwetten"],["treu","Bonus Treue-Tipp"],["blitz","Höchsteinsatz Blitzwette"],["bzn","Blitzwetten pro Person und Folge"],["game","Einsatz im Minispiel"]].map(function(r){
       return '<div class="admrow st2"><span class="nm">'+r[1]+'</span>'+plainStepper("bet-step",main.rules.bets[r[0]],r[0]==="bzn"?String(main.rules.bets.bzn):tl(main.rules.bets[r[0]])).replace(/data-act="bet-step"/g,'data-act="bet-step" data-v="'+r[0]+'"')+'</div>'; }).join("")+
     '<p class="hint">Das Startguthaben gilt für alle, auch rückwirkend. Höchsteinsätze gelten ab dem nächsten Wettschein.</p></div></section>';
-  out+='<section class="card"><h3>Anmeldecodes</h3><p class="hint">Hat jemand seinen Code verloren? Erstelle einen neuen und gib ihn persönlich weiter. Der alte Code gilt dann nicht mehr.</p><div>'+joined().map(function(pid){
+  out+=lateCard()+'<section class="card"><h3>Anmeldecodes</h3><p class="hint">Hat jemand seinen Code verloren? Erstelle einen neuen und gib ihn persönlich weiter. Der alte Code gilt dann nicht mehr.</p><div>'+joined().map(function(pid){
     var shown=ui.resetShown&&ui.resetShown.pid===pid;
     return '<div class="admrow"><span class="nm">'+pname(pid)+(pid===ME?" (du)":"")+'</span>'+(shown?'<b class="num codeinline">'+h(ui.resetShown.code)+'</b>':'<span></span>')+
       (ui.confirm==="reset-"+pid?'<button class="btn sm danger" data-act="reset-yes" data-v="'+h(pid)+'">Wirklich?</button>':'<button class="btn sm" data-act="reset-ask" data-v="'+h(pid)+'">Neuer Code</button>')+'</div>';
@@ -3996,7 +4009,10 @@ document.addEventListener("click",function(evt){
 
     /* admin */
     case "rm-ask": ui.confirm="rm-"+v; render(); return;
-    case "rm-yes": if(!isAdmin()||main.phase!=="join") return; if(main.removed.indexOf(v)<0) main.removed.push(v); ui.confirm=null; ui.msg="Entfernt."; commitMain(); return;
+    case "late-on": if(!isAdmin()||main.phase!=="season"||joined().length>=MAX_PLAYERS) return; main.late=srvNow(); ui.msg=""; commitMain(); return;
+    case "late-off": if(!isAdmin()) return; delete main.late; ui.msg=""; commitMain(); return;
+    case "retry-info": setNet("connecting"); render(); pullInfo(); return;
+    case "rm-yes": if(!isAdmin()||(main.phase!=="join"&&!(main.order.indexOf(v)<0&&noBets(v)))) return; if(main.removed.indexOf(v)<0) main.removed.push(v); ui.confirm=null; ui.msg="Entfernt."; commitMain(); return;
     case "fix-ask": ui.confirm="fix"; render(); return;
     case "fix-yes":
       if(!isAdmin()) return; var ld=lastDone(); if(!ld) return; ep(ld).status="review"; if(main.phase==="done") main.phase="season"; applyCap();
