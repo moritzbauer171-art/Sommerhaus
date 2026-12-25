@@ -1125,8 +1125,8 @@ body.inleague .mechip{gap:7px}
 (function(){
 "use strict";
 /* ================= config ================= */
-var SB_URL="https://svsnjcgbqbrlduoztqqy.supabase.co";
-var SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN2c25qY2dicWJybGR1b3p0cXF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1ODk2MjgsImV4cCI6MjEwODE2NTYyOH0.KSnTHJ5Oo3eUVlHNR21c8-UhayADsT83IQH86nnWbBM";
+var SB_URL="https://jbejskqqmrdohwrmjocp.supabase.co";
+var SB_KEY="sb_publishable_eCZuCcZ2Nmagch1N8g8ing_mV8owIM8";
 var APP="temptation-vip7";
 var PUBLIC_URL="https://moritzbauer171-art.github.io/Sommerhaus/temptation/";
 var FIRST_EP="2026-10-12";
@@ -1774,7 +1774,7 @@ function viewDemo(){
 
 function rpc(fn,body){
   if(body&&isDemo(body.p_code)) return demoRpc(fn,body);
-  return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"Content-Type":"application/json","apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY},body:JSON.stringify(body)})
+  return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"Content-Type":"application/json","apikey":SB_KEY},body:JSON.stringify(body)})
     .then(function(r){ return r.text().then(function(t){
       if(!r.ok){ var msg="HTTP "+r.status; try{ msg=JSON.parse(t).message||msg; }catch(e){} var err=new Error(msg); err.server=r.status<500; throw err; }
       return t?JSON.parse(t):null; }); });
@@ -1805,7 +1805,7 @@ function pull(){
     if(res && res.auth===false){ clearMe(); ui.whoMsg="Dein Anmeldecode gilt nicht mehr. Frag den Admin nach einem neuen Code."; ui.key=""; render(); pullInfo(); return; }
     if(res && res.me){ var adm=!!res.me.admin; if(adm!==ui.adminOk){ ui.adminOk=adm; lsSet(LS+":isadmin:"+CODE,adm?"1":null); } }
     var d=res&&normalizeMain(res.data);
-    if(!d){ net.notFound=true; main=null; requestRender(); return; }
+    if(!d){ net.notFound=true; main=null; if(net.mode!=="online") setNet("online"); requestRender(); return; }
     net.notFound=false;
     var changed=false;
     if(!mainBusy() && !net.mainFailed && (!main || +res.version>version || (+res.version===version && JSON.stringify(d)!==JSON.stringify(main)))){
@@ -2099,7 +2099,7 @@ function viewRemoved(){ return '<section class="card"><h3>Du bist nicht mehr in 
 function viewLoading(){ return '<section class="card"><p class="hint">Liga wird geladen …</p></section>'; }
 function viewNotFound(){
   if(isDemo()) return '<section class="card"><h3>Diese Demo gibt es hier nicht mehr</h3><p class="hint">Demos bleiben nur auf dem Handy, auf dem sie gestartet wurden.</p><div class="actions"><button class="btn big primary" data-act="go" data-v="demo">Neue Demo starten</button><button class="btn" data-act="demo-end">Zurück</button></div></section>';
-  return '<section class="card"><h3>Diese Liga gibt es nicht</h3><p class="hint">Prüfe, ob der Link vollständig ist, oder starte neu.</p><div class="actions"><button class="btn" data-act="leave-league">Zur Startseite</button></div></section>';
+  return '<section class="card"><h3>Diese Liga gibt es nicht</h3><p class="hint">TippTation ist am 25. Dezember 2026 auf eine neue Datenbank umgezogen. Ligen von vorher gibt es hier nicht mehr: Einer von euch erstellt eine neue und schickt den anderen den neuen Link.</p><p class="hint">Hast du schon einen neuen Link, prüfe, ob er vollständig ist.</p><div class="actions"><button class="btn big primary" data-act="leave-league" data-v="create">Neue Liga erstellen</button><button class="btn" data-act="leave-league">Neuen Link einfügen</button></div></section>';
 }
 function viewWho(){
   enter("who");
@@ -3782,7 +3782,7 @@ document.addEventListener("click",function(evt){
         saveCache(); ui.newCode=sec; ui.screen="code"; ui.key=""; render(); goTop(); pull();
       },function(){ ui.busy=false; ui.err="Gerade keine Verbindung. Versuch es gleich noch einmal."; render(); });
       return;
-    case "leave-league": lsSet(LS+":code",null); CODE=null; main=null; ME=null; SECRET=null; entries=[]; try{ history.replaceState(null,"",location.pathname); }catch(x){} ui.screen="home"; ui.key=""; render(); return;
+    case "leave-league": lsSet(LS+":code",null); CODE=null; main=null; ME=null; SECRET=null; entries=[]; try{ history.replaceState(null,"",location.pathname); }catch(x){} ui.screen=v==="create"?"create":"home"; ui.key=""; render(); goTop(); return;
     case "login":
       var lc=val("lcode"); ui.err=""; ui.errAt="login";
       if(lc.replace(/[^A-Za-z0-9]/g,"").length!==8){ ui.err="Der Code hat 8 Zeichen, zum Beispiel ABCD-EFGH."; render(); return; }
