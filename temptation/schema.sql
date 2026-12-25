@@ -152,6 +152,20 @@ begin
   return s;
 end $$;
 
+-- everybody may change their own name, at any time; two people never share one
+create or replace function public.tl_rename(p_code text, p_player text, p_secret text, p_name text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare d jsonb; n text := tt.clean_name(p_name);
+begin
+  if not tt.auth(p_code, p_player, p_secret) then raise exception 'auth'; end if;
+  select l.data into d from tt.leagues l where l.code = p_code for update;
+  if d is null or tt.is_removed(d, p_player) then raise exception 'auth'; end if;
+  if exists (select 1 from tt.league_entries e where e.code = p_code and e.key = 'profile' and e.player <> p_player and lower(e.data ->> 'name') = lower(n) and not tt.is_removed(d, e.player)) then raise exception 'name taken'; end if;
+  update tt.league_entries e set data = jsonb_set(e.data, '{name}', to_jsonb(n)) where e.code = p_code and e.player = p_player and e.key = 'profile';
+  if not found then raise exception 'auth'; end if;
+  return n;
+end $$;
+
 create or replace function public.tl_save_league(p_code text, p_player text, p_secret text, p_data jsonb) returns integer
 language plpgsql security definer set search_path = '' as $$
 declare v int;
@@ -261,10 +275,10 @@ end $$;
 create or replace function public.tl_watch(p_code text) returns jsonb
 language sql stable security definer set search_path = '' as $$ select tt.view(p_code, '') $$;
 
--- nobody but the owner touches tables and helpers; phones may call exactly these nine functions
+-- nobody but the owner touches tables and helpers; phones may call exactly these ten functions
 revoke all on all tables in schema tt from public;
 revoke execute on all functions in schema tt from public;
 revoke execute on function public.tl_create(text, jsonb, text, text), public.tl_info(text), public.tl_join(text, text, text), public.tl_login(text, text),
-  public.tl_reset_code(text, text, text, text), public.tl_save_league(text, text, text, jsonb), public.tl_save_entry(text, text, text, text, jsonb, text), public.tl_get(text, text, text), public.tl_watch(text) from public;
+  public.tl_reset_code(text, text, text, text), public.tl_save_league(text, text, text, jsonb), public.tl_save_entry(text, text, text, text, jsonb, text), public.tl_get(text, text, text), public.tl_watch(text), public.tl_rename(text, text, text, text) from public;
 grant execute on function public.tl_create(text, jsonb, text, text), public.tl_info(text), public.tl_join(text, text, text), public.tl_login(text, text),
-  public.tl_reset_code(text, text, text, text), public.tl_save_league(text, text, text, jsonb), public.tl_save_entry(text, text, text, text, jsonb, text), public.tl_get(text, text, text), public.tl_watch(text) to anon, authenticated;
+  public.tl_reset_code(text, text, text, text), public.tl_save_league(text, text, text, jsonb), public.tl_save_entry(text, text, text, text, jsonb, text), public.tl_get(text, text, text), public.tl_watch(text), public.tl_rename(text, text, text, text) to anon, authenticated;

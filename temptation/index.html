@@ -92,6 +92,11 @@
 @media (max-width:359px){.gtest{grid-template-columns:1fr}}
 @media (max-height:700px){.g-lob{padding:11px 14px 12px;gap:8px}.g-lob .shw-t{font-size:24px}.gm-rules{font-size:14.5px;gap:5px}.g-hud b{font-size:42px}.btn.huge{min-height:66px;font-size:22px}.g-big{font-size:104px}}
 @media (prefers-reduced-motion:reduce){.g-big.on,.g-hud b.bump,#g-rh,.pad.jump.j,.hold.i,.hold.f{animation:none}.g-big.on{opacity:1}}
+
+/* profile: change the name */
+.nm-ed{align-self:stretch;display:flex;flex-direction:column;gap:14px;text-align:left}
+.profile .btn.sm{margin-top:-4px;min-height:44px;padding:0 18px}
+.nm-ed .err{margin:-6px 0 0}
 </style>
 </head>
 <body>
@@ -1960,6 +1965,11 @@ function demoRpc(fn,b){
           if(live().length>=MAX_PLAYERS) throw dErr("full");
           var sec=dSecret(); db.players[b.p_player]={s:dNorm(sec),admin:false}; dPut(db,b.p_player,"profile",{name:String(b.p_name).trim(),joined:Date.now()}); dSave(); r=sec;
         }
+        else if(fn==="tl_rename"){
+          if(!dAuth(db,b.p_player,b.p_secret)) throw dErr("auth"); var rn=String(b.p_name).trim().replace(/\s+/g," "); if(!rn||Array.from(rn).length>16) throw dErr("invalid name");
+          if(live().some(function(x){ var pe=dEnt(db,x,"profile"); return x!==b.p_player&&pe&&pe.name.toLowerCase()===rn.toLowerCase(); })) throw dErr("name taken");
+          var po2=JSON.parse(JSON.stringify(dEnt(db,b.p_player,"profile"))); po2.name=rn; dPut(db,b.p_player,"profile",po2); dSave(); r=rn;
+        }
         else if(fn==="tl_reset_code"){
           if(!dAuth(db,b.p_player,b.p_secret)||!db.players[b.p_player].admin||!db.players[b.p_target]) throw dErr("auth");
           var s2=dSecret(); db.players[b.p_target].s=dNorm(s2); dSave(); r=s2;
@@ -2047,9 +2057,9 @@ function pull(){
   if(!CODE||net.pulling) return;
   if(!HUD&&(!ME||!SECRET)){ pullInfo(); return; }
   net.pulling=true; net.lastPull=Date.now();
-  var code=CODE;
+  var code=CODE, gen=net.gen|0;
   rpc(HUD?"tl_watch":"tl_get",HUD?{p_code:code}:{p_code:code,p_player:ME,p_secret:SECRET}).then(function(res){
-    net.pulling=false; if(code!==CODE) return;
+    net.pulling=false; if(code!==CODE) return; if(gen!==(net.gen|0)){ pull(); return; }
     net.loaded=true;
     if(res && res.auth===false){ clearMe(); ui.whoMsg="Dein Anmeldecode gilt nicht mehr. Frag den Admin nach einem neuen Code."; ui.key=""; render(); pullInfo(); return; }
     if(res && res.me){ var adm=!!res.me.admin; if(adm!==ui.adminOk){ ui.adminOk=adm; lsSet(LS+":isadmin:"+CODE,adm?"1":null); } }
@@ -2161,12 +2171,13 @@ function pushPhoto(){
   },function(err){ ui.phBusy=false; if(code!==CODE||photoQ()!==q||!(err&&err.server)) return; q.i++; if(q.i>=q.v.length) fail(); else { setPhotoQ(q); pushPhoto(); } });
 }
 function viewProfile(){
-  enter("profile");
+  enter("profile",function(){ ui.nameEdit=false; });
   var has=!!photoOf(ME), w=photoWaits(), T=[];
   epNums().forEach(function(f){ if(f>=(main.start||1)&&closed(f)&&epTitles(f)[ME]) T.push(epTitles(f)[ME]); });
-  return flowHead("home","Profil")+(ui.err?'<p class="err" role="alert">'+h(ui.err)+'</p>':'')+'<section class="card profile"><button class="pf-av" data-act="ph-pick" aria-label="'+(has?"Anderes Foto auswählen":"Foto auswählen")+'">'+ava(ME,"xl")+'<span class="pf-cam">'+CAM_SVG+'</span></button><h2 class="bigtitle">'+pname(ME)+'</h2>'+
-    '<div class="actions">'+abtn("ph-pick",has?"Anderes Foto auswählen":"Foto auswählen",has?"":"big primary")+(has?abtn("ph-del","Foto entfernen",""):"")+'</div>'+
-    '<p class="hint">'+(w&&!isAdmin()?"Die anderen sehen die Änderung, sobald der Admin die App offen hat.":"Dein Foto sehen nur die Leute in eurer Liga.")+'</p></section>'+
+  return flowHead("home","Profil")+(ui.err&&!ui.nameEdit?'<p class="err" role="alert">'+h(ui.err)+'</p>':'')+'<section class="card profile"><button class="pf-av" data-act="ph-pick" aria-label="'+(has?"Anderes Foto auswählen":"Foto auswählen")+'">'+ava(ME,"xl")+'<span class="pf-cam">'+CAM_SVG+'</span></button>'+(ui.nameEdit?'<div class="nm-ed"><label class="f">Dein Name<input type="text" id="pfname" data-keep maxlength="16" autocomplete="off" enterkeyhint="done" value="'+h(pnameRaw(ME))+'"></label>'+(ui.err?'<p class="err" role="alert">'+h(ui.err)+'</p>':"")+'<div class="actions"><button class="btn big primary" data-act="nm-save"'+(ui.busy?" disabled":"")+'>Name speichern</button><button class="btn" data-act="nm-cancel">Abbrechen</button></div></div>':
+    '<h2 class="bigtitle" data-notx>'+pname(ME)+'</h2><button class="btn sm" data-act="nm-edit">Name ändern</button>'+(ui.msg?'<p class="okmsg" role="status">'+h(ui.msg)+'</p>':""))+
+    (ui.nameEdit?"":'<div class="actions">'+abtn("ph-pick",has?"Anderes Foto auswählen":"Foto auswählen",has?"":"big primary")+(has?abtn("ph-del","Foto entfernen",""):"")+'</div>'+
+    '<p class="hint">'+(w&&!isAdmin()?"Dein neues Foto sehen die anderen, sobald der Admin die App offen hat.":"Name und Foto sehen nur die Leute in eurer Liga.")+'</p>')+'</section>'+
     (T.length?'<section class="card"><h3>Deine Titel</h3><div class="tsm one"><span>'+T.map(function(t){ return '<span class="tsm-t">'+t.e+' '+h(t.n)+'</span>'; }).join("")+'</span></div></section>':'');
 }
 var CAM_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4 7.4 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.4L15 4zm3 4.5a4.75 4.75 0 1 1 0 9.500 4.750 4.750 0 0 1 0-9.500zm0 2a2.750 2.750 0 1 0 0 5.500 2.750 2.750 0 0 0 0-5.500z"/></svg>';
@@ -2416,7 +2427,7 @@ function viewHome(){
     '<button class="link" data-act="go" data-v="rules"><span>So funktioniert’s</span><span>›</span></button>'+
     (main.phase!=="join"?'<button class="link" data-act="go" data-v="table"><span>Alle Folgen im Detail</span><span>›</span></button>':"")+
     (main.phase==="season"?'<button class="link" data-act="go" data-v="season"><span>Meine Langzeitwetten</span><span>›</span></button>':"")+
-    '<button class="link" data-act="go" data-v="profile"><span>Mein Profilfoto</span><span>›</span></button>'+
+    '<button class="link" data-act="go" data-v="profile"><span>Mein Profil</span><span>›</span></button>'+
     '<button class="link" data-act="go" data-v="share"><span>Link &amp; Mitspieler*innen</span><span>›</span></button>'+
     '<button class="link" data-act="go" data-v="hud"><span>HUD fürs iPad</span><span>›</span></button>'+
     (isAdmin()?'<button class="link" data-act="go" data-v="admin"><span>Adminmodus</span><span>›</span></button>':"")+
@@ -4196,7 +4207,7 @@ function syncBz(){ if(!ui.bform) return; var a=document.getElementById("bz-q"), 
 function syncMk(){ if(!ui.mk) return; var a=document.getElementById("mk-q"), b=document.getElementById("mk-h"), c=document.getElementById("mk-o"); if(a) ui.mk.q=a.value; if(b) ui.mk.hint=b.value; if(c) ui.mk.optsText=c.value; }
 function go(screen){ ui.screen=screen; ui.key=""; render(); goTop(); }
 function epStatus(f,s){ ep(f).status=s; ui.key=""; commitMain(); goTop(); }
-document.addEventListener("keydown",function(evt){ if(evt.key==="Escape" && GM){ if(GM.demo||GM.scr==="res"||GM.scr==="off"||gPids().indexOf(gMe())<0) leaveGame(); return; } if(evt.key==="Escape" && CROP){ closeCrop(); return; } if(evt.key==="Escape" && SHOW){ finishShow(); return; } if(evt.key==="Escape" && (ui.sheet||ui.txEdit)){ ui.sheet=null; ui.txEdit=null; render(); } });
+document.addEventListener("keydown",function(evt){ if(evt.key==="Enter" && evt.target && evt.target.id==="pfname" && !evt.isComposing){ evt.preventDefault(); var sb=document.querySelector("[data-act=nm-save]"); evt.target.blur(); if(sb) sb.click(); return; } if(evt.key==="Escape" && GM){ if(GM.demo||GM.scr==="res"||GM.scr==="off"||gPids().indexOf(gMe())<0) leaveGame(); return; } if(evt.key==="Escape" && CROP){ closeCrop(); return; } if(evt.key==="Escape" && SHOW){ finishShow(); return; } if(evt.key==="Escape" && (ui.sheet||ui.txEdit)){ ui.sheet=null; ui.txEdit=null; render(); } });
 document.addEventListener("click",function(evt){
   if(!ui.textMode||!isAdmin()) return;
   var t=evt.target; if(!t||!t.closest) return;
@@ -4298,6 +4309,19 @@ document.addEventListener("click",function(evt){
         ui.err=/name taken/.test(m2)?"Diesen Namen gibt es schon. Nimm einen anderen.":(/full/.test(m2)?"Die Liga ist schon voll.":(/closed/.test(m2)?"Die Anmeldung ist geschlossen, weil die Saison schon läuft.":"Gerade keine Verbindung. Versuch es gleich noch einmal."));
         render(); pullInfo();
       });
+      return;
+    case "nm-edit": ui.nameEdit=true; ui.err=""; ui.msg=""; render(); var ne=document.getElementById("pfname"); if(ne){ ne.focus(); try{ ne.select(); }catch(x){} } return;
+    case "nm-cancel": ui.nameEdit=false; ui.err=""; render(); return;
+    case "nm-save":
+      var nn=val("pfname").replace(/\s+/g," "), nc=CODE, np0=ME; ui.err=""; ui.msg="";
+      if(!nn){ ui.err="Bitte deinen Namen eintragen."; render(); return; }
+      if(nn===pnameRaw(ME)){ ui.nameEdit=false; render(); return; }
+      ui.busy=true; render();
+      rpc("tl_rename",{p_code:CODE,p_player:ME,p_secret:SECRET,p_name:nn}).then(function(name){
+        ui.busy=false; if(nc!==CODE||np0!==ME) return; var pd=JSON.parse(JSON.stringify(prof(ME)||{})); pd.name=name||nn; upsertLocal(ME,"profile",pd); net.gen=(net.gen|0)+1; /* an answer that is still on its way knows the old name only */
+        CACHE=null; saveCache(); ui.nameEdit=false; if(ui.screen==="profile") ui.msg="Du heißt jetzt "+pd.name+"."; render(); pull();
+      },function(err){ ui.busy=false; var m3=(err&&err.message)||"";
+        ui.err=/name taken/.test(m3)?"Diesen Namen gibt es in eurer Liga schon. Nimm einen anderen.":(/invalid name/.test(m3)?"Der Name darf höchstens 16 Zeichen haben.":(err&&err.server?"Das hat nicht geklappt. Versuch es noch einmal.":"Gerade keine Verbindung. Versuch es gleich noch einmal.")); render(); });
       return;
     case "code-done": ui.newCode=null; ui.screen="home"; ui.key=""; ui.flash=ui.adminOk?"Deine Liga ist bereit. Schick den anderen jetzt den Link.":"Willkommen in der Liga!"; render(); goTop(); return;
     case "copycode":
