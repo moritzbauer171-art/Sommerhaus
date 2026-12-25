@@ -197,15 +197,13 @@ begin
   return true;
 end $$;
 
--- everything one phone may see: other people's bets stay hidden until they are closed
-create or replace function public.tl_get(p_code text, p_player text, p_secret text) returns jsonb
-language plpgsql stable security definer set search_path = '' as $$
-declare lg record; reveal boolean; ents jsonb; stk jsonb; pots jsonb; odds jsonb; adm boolean;
+-- what one person may see: other people's bets stay hidden until they are closed
+create or replace function tt.view(p_code text, p_player text) returns jsonb
+language plpgsql stable set search_path = '' as $$
+declare lg record; reveal boolean; ents jsonb; stk jsonb; pots jsonb; odds jsonb;
 begin
   select l.data, l.version into lg from tt.leagues l where l.code = p_code;
   if not found then return null; end if;
-  select x.admin into adm from tt.league_players x where x.code = p_code and x.player = p_player and x.secret_hash = tt.hash(p_code, p_secret);
-  if adm is null then return jsonb_build_object('auth', false); end if;
   reveal := lg.data ->> 'phase' = 'done'
     or exists (select 1 from jsonb_array_elements(tt.arr(lg.data -> 'couples')) c where coalesce(c ->> 'final', '') <> '')
     or exists (select 1 from jsonb_each(case when jsonb_typeof(lg.data -> 'episodes') = 'object' then lg.data -> 'episodes' else '{}'::jsonb end) e where e.value -> 'finale' = 'true'::jsonb and e.value ->> 'status' in ('review', 'done'));
@@ -246,13 +244,27 @@ begin
          '{"bet":{},"live":{},"blitz":{},"season":{}}'::jsonb || coalesce((select jsonb_object_agg(x.kind, x.j) from (select ok.kind, jsonb_object_agg(ok.k, ok.j) as j from ok group by ok.kind) x), '{}'::jsonb)
   into pots, odds;
   return jsonb_build_object('data', lg.data, 'version', lg.version, 'entries', ents, 'pots', pots, 'stk', stk, 'odds', odds,
-    'now', floor(extract(epoch from clock_timestamp()) * 1000)::bigint, 'me', jsonb_build_object('player', p_player, 'admin', adm));
+    'now', floor(extract(epoch from clock_timestamp()) * 1000)::bigint);
 end $$;
 
--- nobody but the owner touches tables and helpers; phones may call exactly these eight functions
+create or replace function public.tl_get(p_code text, p_player text, p_secret text) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare adm boolean;
+begin
+  if not exists (select 1 from tt.leagues l where l.code = p_code) then return null; end if;
+  select x.admin into adm from tt.league_players x where x.code = p_code and x.player = p_player and x.secret_hash = tt.hash(p_code, p_secret);
+  if adm is null then return jsonb_build_object('auth', false); end if;
+  return tt.view(p_code, p_player) || jsonb_build_object('me', jsonb_build_object('player', p_player, 'admin', adm));
+end $$;
+
+-- the iPad next to the TV: looks on with the link alone, so every open bet stays hidden from it
+create or replace function public.tl_watch(p_code text) returns jsonb
+language sql stable security definer set search_path = '' as $$ select tt.view(p_code, '') $$;
+
+-- nobody but the owner touches tables and helpers; phones may call exactly these nine functions
 revoke all on all tables in schema tt from public;
 revoke execute on all functions in schema tt from public;
 revoke execute on function public.tl_create(text, jsonb, text, text), public.tl_info(text), public.tl_join(text, text, text), public.tl_login(text, text),
-  public.tl_reset_code(text, text, text, text), public.tl_save_league(text, text, text, jsonb), public.tl_save_entry(text, text, text, text, jsonb, text), public.tl_get(text, text, text) from public;
+  public.tl_reset_code(text, text, text, text), public.tl_save_league(text, text, text, jsonb), public.tl_save_entry(text, text, text, text, jsonb, text), public.tl_get(text, text, text), public.tl_watch(text) from public;
 grant execute on function public.tl_create(text, jsonb, text, text), public.tl_info(text), public.tl_join(text, text, text), public.tl_login(text, text),
-  public.tl_reset_code(text, text, text, text), public.tl_save_league(text, text, text, jsonb), public.tl_save_entry(text, text, text, text, jsonb, text), public.tl_get(text, text, text) to anon, authenticated;
+  public.tl_reset_code(text, text, text, text), public.tl_save_league(text, text, text, jsonb), public.tl_save_entry(text, text, text, text, jsonb, text), public.tl_get(text, text, text), public.tl_watch(text) to anon, authenticated;
