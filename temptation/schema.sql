@@ -177,6 +177,33 @@ begin
   return v;
 end $$;
 
+-- scratch cards: the admin's phone lists who gets one (data.lots), the server draws the prize; nobody knows it before
+create or replace function tt.draw_lot() returns integer language sql volatile set search_path = '' as $$
+  select case when r < 35 then 0 when r < 60 then 2 when r < 82 then 5 when r < 95 then 10 else 25 end from (select floor(random() * 100) as r) x
+$$;
+create or replace function tt.lot_sum(p_code text, p_player text) returns integer language sql stable set search_path = '' as $$
+  select coalesce(sum(case when e.data -> 'done' = 'true'::jsonb then trunc(tt.num(e.data -> 'win', 0))::int else 0 end), 0)::int
+  from tt.league_entries e where e.code = p_code and e.player = p_player and e.key like 'lot:%'
+$$;
+-- first call: draw; with p_done: scratched open, from now on the money counts
+create or replace function public.tl_scratch(p_code text, p_player text, p_secret text, p_id text, p_done boolean default false) returns integer
+language plpgsql security definer set search_path = '' as $$
+declare d jsonb; x jsonb; w int;
+begin
+  if p_id is null or p_id !~ '^\d{1,4}$' then raise exception 'invalid key'; end if;
+  if not tt.auth(p_code, p_player, p_secret) then raise exception 'auth'; end if;
+  perform 1 from tt.league_players y where y.code = p_code and y.player = p_player for update;
+  select l.data into d from tt.leagues l where l.code = p_code;
+  if tt.is_removed(d, p_player) then raise exception 'auth'; end if;
+  select e.data into x from tt.league_entries e where e.code = p_code and e.player = p_player and e.key = 'lot:' || p_id;
+  if x -> 'done' = 'true'::jsonb then return trunc(tt.num(x -> 'win', 0))::int; end if;
+  if d ->> 'phase' = 'done' or not exists (select 1 from jsonb_array_elements(tt.arr(d -> 'lots')) l where l ->> 'id' = p_id and tt.arr(l -> 'to') ? p_player) then raise exception 'gone'; end if;
+  w := case when x is null then tt.draw_lot() else trunc(tt.num(x -> 'win', 0))::int end;
+  insert into tt.league_entries(code, player, key, data, at) values (p_code, p_player, 'lot:' || p_id, jsonb_build_object('win', w, 'done', coalesce(p_done, false)), clock_timestamp())
+    on conflict (code, player, key) do update set data = excluded.data, at = excluded.at;
+  return w;
+end $$;
+
 -- one entry of one person: true = saved, false = not allowed any more (closed, over the limit, not enough money)
 create or replace function public.tl_save_entry(p_code text, p_player text, p_secret text, p_key text, p_data jsonb, p_as text default null) returns boolean
 language plpgsql security definer set search_path = '' as $$
@@ -203,7 +230,7 @@ begin
       if t + used > tt.bud(d, 'ep', 25) then return false; end if;
     end if;
     select coalesce(sum(tt.stake_of(e.key, e.data)), 0) into used from tt.league_entries e where e.code = p_code and e.player = p_player and e.key <> p_key and tt.is_bet(e.key);
-    cash := tt.bud(d, 'start', 100) + trunc(tt.num(d #> array['payout', p_player], 0))::int - used;
+    cash := tt.bud(d, 'start', 100) + trunc(tt.num(d #> array['payout', p_player], 0))::int + tt.lot_sum(p_code, p_player) - used;
     if t > cash then return false; end if;
   end if;
   insert into tt.league_entries(code, player, key, data, at) values (p_code, p_player, p_key, p_data, clock_timestamp())
@@ -275,10 +302,10 @@ end $$;
 create or replace function public.tl_watch(p_code text) returns jsonb
 language sql stable security definer set search_path = '' as $$ select tt.view(p_code, '') $$;
 
--- nobody but the owner touches tables and helpers; phones may call exactly these ten functions
+-- nobody but the owner touches tables and helpers; phones may call exactly these eleven functions
 revoke all on all tables in schema tt from public;
 revoke execute on all functions in schema tt from public;
 revoke execute on function public.tl_create(text, jsonb, text, text), public.tl_info(text), public.tl_join(text, text, text), public.tl_login(text, text),
-  public.tl_reset_code(text, text, text, text), public.tl_save_league(text, text, text, jsonb), public.tl_save_entry(text, text, text, text, jsonb, text), public.tl_get(text, text, text), public.tl_watch(text), public.tl_rename(text, text, text, text) from public;
+  public.tl_reset_code(text, text, text, text), public.tl_save_league(text, text, text, jsonb), public.tl_save_entry(text, text, text, text, jsonb, text), public.tl_get(text, text, text), public.tl_watch(text), public.tl_rename(text, text, text, text), public.tl_scratch(text, text, text, text, boolean) from public;
 grant execute on function public.tl_create(text, jsonb, text, text), public.tl_info(text), public.tl_join(text, text, text), public.tl_login(text, text),
-  public.tl_reset_code(text, text, text, text), public.tl_save_league(text, text, text, jsonb), public.tl_save_entry(text, text, text, text, jsonb, text), public.tl_get(text, text, text), public.tl_watch(text), public.tl_rename(text, text, text, text) to anon, authenticated;
+  public.tl_reset_code(text, text, text, text), public.tl_save_league(text, text, text, jsonb), public.tl_save_entry(text, text, text, text, jsonb, text), public.tl_get(text, text, text), public.tl_watch(text), public.tl_rename(text, text, text, text), public.tl_scratch(text, text, text, text, boolean) to anon, authenticated;

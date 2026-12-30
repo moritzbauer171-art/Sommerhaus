@@ -1363,6 +1363,57 @@ html.hud .shw.gm{background:radial-gradient(90vmax 60vmax at 50% -12%,#7A2F9B 0%
 .qrbox{display:flex;justify-content:center}
 .qrbox .qr{width:min(260px,74vw)}
 @media (prefers-reduced-motion:reduce){.h-in>*,.h-in .hq-o::before,.h-ov.fresh,.fresh .hb-l>*,.fresh .hb-r,.hb-rays,.h-ov.open .hb-b,.hb-ring b.tk,.ho.win,.hw,.hd,.hf.ok i{animation:none}.hr{transition:none}}
+
+/* ================= scratch cards ================= */
+.rub{z-index:43;background:radial-gradient(90vmax 60vmax at 50% -12%,#A33A4E 0%,rgba(163,58,78,0) 62%),radial-gradient(80vmax 50vmax at 50% 116%,#8A3E1C 0%,rgba(138,62,28,0) 60%),linear-gradient(180deg,#3A0E3C 0%,#170920 70%)}
+.rub .shw-body{max-width:560px;width:100%;margin-inline:auto;padding-inline:0;align-self:center;overflow:visible}
+.rub .shw-cv{z-index:5}
+.rub .shw-foot .btn{width:100%}
+.tk{position:relative;width:100%;max-width:min(400px,54vh);margin:0 auto;padding:18px 18px 16px;border-radius:26px;color:#3A0B2B;background:radial-gradient(120% 70% at 50% 0,#FFF8E8,#FFE3B8);box-shadow:0 26px 60px rgba(10,0,16,.55);display:flex;flex-direction:column;gap:12px;animation:tkIn .7s cubic-bezier(.2,1.25,.3,1) both;
+  -webkit-mask:radial-gradient(circle 11px at 0 88px,transparent 10.500px,#000 11px) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 88px,transparent 10.500px,#000 11px) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 88px,transparent 10.500px,#000 11px) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 88px,transparent 10.500px,#000 11px) 100% 0/51% 100% no-repeat}
+@keyframes tkIn{from{opacity:0;transform:translateY(60vh) rotate(-9deg)}}
+.tk-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;height:58px;border-bottom:2.500px dashed rgba(58,11,43,.25);margin:0 -4px;padding:0 4px}
+.tk-h b{display:block;font:900 27px/1 var(--round);font-style:italic;letter-spacing:-.035em;color:#A81E4A}
+.tk-h small{display:block;margin-top:5px;font-size:14px;font-weight:650;color:#6E3A55;max-width:15.500em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk-no{font:700 13px/1.6 var(--round);color:#8B5B63;white-space:nowrap}
+.tk-g{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;touch-action:none}
+.tk-g canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.tk-f{aspect-ratio:1.12;border-radius:14px;display:flex;align-items:baseline;justify-content:center;align-content:center;flex-wrap:wrap;gap:3px;background:#FFFDF6;box-shadow:inset 0 0 0 2px rgba(168,30,74,.14);color:#4A1238;-webkit-user-select:none;user-select:none}
+.tk-f b{font:900 clamp(30px,10vw,40px)/1 var(--round);letter-spacing:-.05em}
+.tk-f small{font:800 15px/1 var(--round)}
+.tk-f i{font-style:normal;font-size:clamp(28px,9vw,36px);line-height:1;opacity:.75}
+.tk-f.op>*{animation:popIn .35s cubic-bezier(.2,1.5,.3,1)}
+.tk-f.two{box-shadow:inset 0 0 0 3px #F0A02E;background:#FFF3D2}
+.tk-f.hit{background:linear-gradient(150deg,#FFD873,#F0922B);box-shadow:0 0 0 3px #A81E4A,0 6px 18px rgba(240,146,43,.6);color:#3A0B2B;animation:tkHit .5s cubic-bezier(.2,1.6,.3,1) 2}
+@keyframes tkHit{50%{transform:scale(1.1) rotate(2deg)}}
+.tk.won .tk-f:not(.hit),.tk.nix .tk-f{opacity:.45;transition:opacity .4s}
+.shw-in .tk-r{margin:0;text-align:center;font-size:14.500px;line-height:1.3;color:#6E3A55;font-weight:600}
+.tk-x{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;margin-top:-6px}
+.tk-x b{font:900 30px/1.05 var(--round);letter-spacing:-.035em;color:#A81E4A;animation:popIn .5s cubic-bezier(.2,1.5,.3,1)}
+.tk-x b.bad{font-size:21px}
+.tk-x span{font-size:15px;color:#6E3A55;font-weight:600}
+.lotp .tgl{min-height:52px;font-size:17px;font-weight:650}
+.lotr{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:12px 0;border-top:1px solid var(--hair)}
+.lotr:first-of-type{border-top:0;padding-top:0}
+.lotr-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%}
+.lotr-h small{color:var(--muted);white-space:nowrap}
+.lotr-c{display:flex;flex-wrap:wrap;gap:6px}
+.lotr .btn.sm{min-height:44px;padding:0 16px}
+@media (max-height:700px){.tk{gap:8px;padding:14px 16px 12px}.tk-x{min-height:50px}.tk-x b{font-size:25px}}
+/* on the iPad */
+.h-ov.lot{background:radial-gradient(80vmax 60vmax at 50% 0,#B9345A 0%,rgba(185,52,90,0) 70%),linear-gradient(140deg,#4B0F52 0%,#7E2440 60%,#8E4A1E 100%)}
+.h-ov.lot .hb-rays{left:50%;top:0;opacity:.14}
+.h-ov.lot .hb{grid-template-columns:minmax(0,1fr)}
+.h-ov.lot .hb-l{align-items:center;text-align:center}
+.hls{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*2.2)}
+.hl{width:calc(var(--u)*17);padding:calc(var(--u)*2) calc(var(--u)*1.4);border-radius:calc(var(--u)*2.4);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.1);color:#3A0B2B;background:radial-gradient(120% 70% at 50% 0,#FFF8E8,#FFE3B8);box-shadow:0 calc(var(--u)*1.2) calc(var(--u)*4) rgba(20,0,25,.4)}
+.hl .av{width:calc(var(--u)*7.4);height:calc(var(--u)*7.4);font-size:calc(var(--u)*3.1)}
+.hl>span:not(.av){font-weight:750;font-size:calc(var(--u)*2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hl em{display:flex;align-items:center;justify-content:center;width:100%;height:calc(var(--u)*6);border-radius:calc(var(--u)*1.3);font:900 calc(var(--u)*3)/1 var(--round);font-style:normal;letter-spacing:-.03em;white-space:nowrap;background:linear-gradient(100deg,#EDB750 0%,#EDB750 30%,#FFF1C4 50%,#EDB750 70%,#EDB750 100%);background-size:200% 100%;color:#5A2A06;animation:hlFoil 2.200s linear infinite}
+.hl em.w{background:#A81E4A;color:#FFE9A8;animation:popIn .5s cubic-bezier(.2,1.5,.3,1)}
+.hl em.n{background:rgba(58,11,43,.12);color:#6E3A55;font-size:calc(var(--u)*2.3);animation:popIn .5s cubic-bezier(.2,1.5,.3,1)}
+@keyframes hlFoil{from{background-position:200% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.tk,.tk-f.op>*,.tk-f.hit,.tk-x b,.hl em{animation:none!important}}
 </style>
 <div class="night-bg" aria-hidden="true"></div>
 <canvas class="night" id="palms" aria-hidden="true"></canvas>
@@ -1472,7 +1523,7 @@ function defaultMain(){
     [c[2],c[3]].forEach(function(p){ persons.push({id:p[0],name:p[1],full:p[2],kind:"v",sub:"Vergeben · "+c[1],couple:c[0],inFrom:1,outIn:null,outType:null,custom:false}); });
   });
   TEMPTERS.forEach(function(t){ persons.push({id:"t-"+slug(t[0]),name:t[0],full:t[0],kind:"t",sub:(t[2]==="m"?"Verführer · ":"Verführerin · ")+t[1],couple:null,inFrom:1,outIn:null,outType:null,custom:false}); });
-  return {v:5,app:APP,phase:"join",start:null,order:[],persons:persons,couples:couples,episodes:{},rules:defaultRules(),markets:defaultMarkets(),sqs:null,texts:{},blitz:[],payout:{},sres:{},removed:[],pbox:[{id:"1",state:"open"}],games:[],updated:0};
+  return {v:5,app:APP,phase:"join",start:null,order:[],persons:persons,couples:couples,episodes:{},rules:defaultRules(),markets:defaultMarkets(),sqs:null,texts:{},blitz:[],lots:[],payout:{},sres:{},removed:[],pbox:[{id:"1",state:"open"}],games:[],updated:0};
 }
 function normalizeMain(raw){
   if(!raw || raw.app!==APP || !Array.isArray(raw.persons)) return null;
@@ -1516,6 +1567,7 @@ function normalizeMain(raw){
   d.pbox=(Array.isArray(pl)?pl:[]).filter(function(x){ return x&&x.state==="open"&&/^\d{1,2}$/.test(String(x.id)); }).slice(0,1).map(function(x){ return {id:String(x.id),state:"open"}; });
   if(Array.isArray(raw.games)) d.games=raw.games.filter(function(g){ return g&&g.id>=41&&g.id<=98&&GT[g.type]&&typeof g.at==="number"; }).slice(-60).map(function(g){
     return {id:g.id|0,f:g.f|0,type:g.type,seed:Math.max(0,Math.floor(+g.seed||0)),at:g.at,start:typeof g.start==="number"?g.start:null,state:["wheel","play","done","off"].indexOf(g.state)>=0?(g.state==="play"&&typeof g.start!=="number"?"wheel":g.state):"off",stake:Math.max(1,Math.min(20,g.stake|0||5))}; });
+  d.lots=(Array.isArray(raw.lots)?raw.lots:[]).filter(function(l){ return l&&/^\d{1,4}$/.test(String(l.id))&&Array.isArray(l.to); }).slice(-150).map(function(l){ return {id:String(l.id),at:typeof l.at==="number"?l.at:0,to:l.to.filter(function(x){ return typeof x==="string"; }).slice(0,MAX_PLAYERS),msg:String(l.msg||"").slice(0,36),by:typeof l.by==="string"?l.by.slice(0,40):null}; });
   d.updated=raw.updated||0;
   return d;
 }
@@ -1560,7 +1612,7 @@ function cache(){ if(!CACHE){ CACHE={}; rebuild(); } return CACHE; }
 function rebuild(){
   E={};
   entries.forEach(function(r){
-    var e=E[r.player]||(E[r.player]={id:r.player,profile:null,season:null,bets:{},live:{},blitz:{}});
+    var e=E[r.player]||(E[r.player]={id:r.player,profile:null,season:null,bets:{},live:{},blitz:{},lots:{}});
     var k=r.key;
     if(k==="profile") e.profile=r.data;
     else if(k==="season") e.season=r.data;
@@ -1568,6 +1620,7 @@ function rebuild(){
     else if(/^live:99:\d+$/.test(k)){ var pn=+k.slice(8); if("photo" in r.data && !(e.pn>=pn)){ e.pn=pn; e.photo=okPhoto(r.data.photo)?r.data.photo:null; } }
     else if(/^live:\d+:\d+$/.test(k)) e.live[k.slice(5)]=r.data;
     else if(/^blitz:\d+$/.test(k)) e.blitz[k.slice(6)]=r.data;
+    else if(/^lot:\d+$/.test(k)) e.lots[k.slice(4)]={win:Math.max(0,Math.min(1000,Math.round(+r.data.win)||0)),done:r.data.done===true||(r.player===ME&&lotQ().indexOf(k.slice(4))>=0),at:Date.parse(r.at)||0};
   });
   var removed=main?main.removed:[];
   JOINED=Object.keys(E).filter(function(id){ return E[id].profile && E[id].profile.name && removed.indexOf(id)<0; });
@@ -1778,7 +1831,7 @@ function money(){
     else if(/^blitz:\d+$/.test(k)){ var bz=blitzById(k.slice(6)); st=entryStake(r.player,k,r.data); m.staked+=st; m.blitz+=st; if(!bz||bz.state!=="done") m.inPlay+=st; }
   });
   Object.keys(M).forEach(function(pid){
-    var m=M[pid], p=seasonPts(pid)+(blitzLedger().pay[pid]||0)+(gameLedger().pay[pid]||0);
+    var m=M[pid], p=seasonPts(pid)+(blitzLedger().pay[pid]||0)+(gameLedger().pay[pid]||0)+lotSum(pid); /* the server adds scratch cards itself, so payoutDone leaves them out */
     epNums().forEach(function(f){ if(f>=(main.start||1) && closed(f)) p+=betPts(pid,f)+treuPts(pid,f); });
     m.paid=p; m.cash=start+p-m.staked; m.wealth=m.cash+m.inPlay;
   });
@@ -1821,7 +1874,7 @@ function dBud(d,k,def){ var v=(d.v|0)>=3&&d.rules&&d.rules.bets&&d.rules.bets[k]
 function dStakeOf(r){ return Math.max(0,dTotal(/^(live|blitz):/.test(r.key)?r.data.stake:r.data.stakes)); }
 function dIsBet(k){ return k==="season"||/^(bet:\d+|live:\d+:\d+|blitz:\d+)$/.test(k); }
 function dBlitzOpen(d,id,grace){ return (d.blitz||[]).some(function(b){ return b.id===id && b.state==="open" && (typeof b.until!=="number" || Date.now()<=b.until+(grace||0)); }); }
-function dCash(db,pid,exceptKey){ var d=db.data, u=0; dRows(db).forEach(function(r){ if(r.player===pid && dIsBet(r.key) && r.key!==exceptKey) u+=dStakeOf(r); }); return dBud(d,"start",100)+((d.payout&&d.payout[pid])|0)-u; }
+function dCash(db,pid,exceptKey){ var d=db.data, u=0; dRows(db).forEach(function(r){ if(r.player===pid && dIsBet(r.key) && r.key!==exceptKey) u+=dStakeOf(r); }); return dBud(d,"start",100)+((d.payout&&d.payout[pid])|0)+dRows(db).reduce(function(a,r){ return a+(r.player===pid&&r.key.indexOf("lot:")===0&&r.data.done?r.data.win:0); },0)-u; }
 function dEpUsed(db,pid,f,exceptKey){ var u=0; dRows(db).forEach(function(r){ if(r.player===pid && r.key!==exceptKey && (r.key==="bet:"+f || r.key.indexOf("live:"+f+":")===0)) u+=dStakeOf(r); }); return u; }
 function dTotal(m){
   if(m==null) return 0; if(typeof m!=="object") return -1; var t=0, bad=false;
@@ -1872,8 +1925,9 @@ function dBotAsk(db,now){
   var bx=(e.live||[]).filter(function(l){ return l.box&&l.state==="open"; })[0]; if(!bx) return;
   db.ask[f]=1; dPut(db,dPick(DEMO_BOTS)[0],"live:"+f+":"+bx.id,{stake:{},ask:{q:dPick(BLITZ_PRESETS),opts:[{id:"ja",label:"Ja"},{id:"nein",label:"Nein"}],dur:60}}); dSave();
 }
+function dLot(){ var r=rnd()*100, w=0; LOTP.some(function(p){ r-=p[1]; w=p[0]; return r<0; }); return w; }
 function dBots(db){
-  var now=Date.now(); dBotAsk(db,now); dBotGame(db,now); if(now<(db.nextBot||0)) return;
+  var now=Date.now(); (db.data.lots||[]).forEach(function(l){ DEMO_BOTS.forEach(function(b,i){ if(l.to.indexOf(b[0])>=0&&!dEnt(db,b[0],"lot:"+l.id)&&now>l.at+3500+i*2300){ dPut(db,b[0],"lot:"+l.id,{win:dLot(),done:true}); dSave(); } }); }); dBotAsk(db,now); dBotGame(db,now); if(now<(db.nextBot||0)) return;
   var d=db.data, bots=DEMO_BOTS.map(function(b){ return b[0]; }).filter(function(b){ return db.players[b] && (d.removed||[]).indexOf(b)<0; });
   var acted=false, act=function(){ acted=true; db.nextBot=now+600+Math.floor(rnd()*900); dSave(); };
   var ob=(d.blitz||[]).filter(function(b){ return b.state==="open" && (typeof b.until!=="number"||Date.now()<b.until-1500); });
@@ -1965,6 +2019,10 @@ function demoRpc(fn,b){
           if(live().length>=MAX_PLAYERS) throw dErr("full");
           var sec=dSecret(); db.players[b.p_player]={s:dNorm(sec),admin:false}; dPut(db,b.p_player,"profile",{name:String(b.p_name).trim(),joined:Date.now()}); dSave(); r=sec;
         }
+        else if(fn==="tl_scratch"){
+          if(!dAuth(db,b.p_player,b.p_secret)) throw dErr("auth"); var lk="lot:"+b.p_id, lx=dEnt(db,b.p_player,lk);
+          if(!(lx&&lx.done)){ if(db.data.phase==="done"||!(db.data.lots||[]).some(function(l){ return l.id===b.p_id&&l.to.indexOf(b.p_player)>=0; })) throw dErr("gone"); lx={win:lx?lx.win:dLot(),done:!!b.p_done}; dPut(db,b.p_player,lk,lx); dSave(); } r=lx.win;
+        }
         else if(fn==="tl_rename"){
           if(!dAuth(db,b.p_player,b.p_secret)) throw dErr("auth"); var rn=String(b.p_name).trim().replace(/\s+/g," "); if(!rn||Array.from(rn).length>16) throw dErr("invalid name");
           if(live().some(function(x){ var pe=dEnt(db,x,"profile"); return x!==b.p_player&&pe&&pe.name.toLowerCase()===rn.toLowerCase(); })) throw dErr("name taken");
@@ -1997,7 +2055,7 @@ function dBuildMid(db,me){
   });
   d.updated=Date.now(); db.version=3;
 }
-function dropCodeKeys(c){ if(!c) return; ["me","secret","isadmin","cache","demo","shown","hudshown","bzseen","latehint","photoq"].forEach(function(k){ lsSet(LS+":"+k+":"+c,null); }); }
+function dropCodeKeys(c){ if(!c) return; ["me","secret","isadmin","cache","demo","shown","hudshown","bzseen","latehint","photoq","lotq"].forEach(function(k){ lsSet(LS+":"+k+":"+c,null); }); }
 function demoStart(mode){
   var myName=(main&&ME&&prof(ME)&&!isDemo())?prof(ME).name:"Ich";
   var code=DEMO_PRE+makeCode(16), me="pdemo"+makeCode(8), sec=dSecret(), d=defaultMain(), t0=Date.now()-60000;
@@ -2320,7 +2378,7 @@ function ticker(items){
   return '<div class="ticker" role="marquee" aria-label="'+h(items.join(". "))+'"><div class="ticker-in" aria-hidden="true" style="animation-duration:'+dur+'s;animation-delay:'+delay.toFixed(2)+'s"><span class="tk-run">'+txt+'</span><span class="tk-run">'+txt+'</span></div></div>';
 }
 function tickerItems(f){
-  var out=[], e=f&&ep(f);
+  var out=lotNews(), e=f&&ep(f);
   if(!e){ var n=nextToOpen(), jp=jackpotFor(n); if(jp) out.push("Jackpot "+jp+" T$ wartet in "+epName(n)); return out; }
   var pots=(net.pots&&net.pots.bet)||{}, sum=0;
   Object.keys(pots).forEach(function(k){ if(k.indexOf(f+":")===0) sum+=pots[k]|0; });
@@ -2413,6 +2471,7 @@ function viewHome(){
   var out="", f=curEp(), e=f&&ep(f);
   if(ui.flashErr){ out+='<p class="err" role="alert">'+h(ui.flashErr)+'</p>'; ui.flashErr=""; }
   if(ui.msg) out+='<p class="okmsg" role="status">'+h(ui.msg)+'</p>';
+  out+=lotCard();
   if(main.phase==="join") out+=joinCards();
   else if(main.phase==="done") out+=championCard();
   else {
@@ -2424,6 +2483,7 @@ function viewHome(){
     if(e&&e.status==="open"&&isAdmin()) out+=adminEpCard(f);
   }
   out+='<section class="card linkrow">'+
+    (isAdmin()&&main.phase!=="done"?'<button class="link" data-act="go" data-v="lots"><span>Rubbellose verteilen</span><span>›</span></button>':"")+
     '<button class="link" data-act="go" data-v="rules"><span>So funktioniert’s</span><span>›</span></button>'+
     (main.phase!=="join"?'<button class="link" data-act="go" data-v="table"><span>Alle Folgen im Detail</span><span>›</span></button>':"")+
     (main.phase==="season"?'<button class="link" data-act="go" data-v="season"><span>Meine Langzeitwetten</span><span>›</span></button>':"")+
@@ -2755,6 +2815,7 @@ function viewTable(){
     '<tr><td>Langzeit'+(SL.done?"":' <span class="d">offen</span>')+'</td>'+pl.map(function(pid){ return '<td class="r">'+(SL.done?sgn(seasonPts(pid)-mon(pid).season):"–")+'</td>'; }).join("")+'</tr>'+
     ((main.blitz||[]).some(function(b){ return b.state==="done"; })?'<tr><td>Blitzwetten</td>'+pl.map(function(pid){ var paid=blitzLedger().pay[pid]||0, st=0; (main.blitz||[]).forEach(function(b){ var x=E[pid]&&E[pid].blitz[b.id]; if(b.state==="done"&&x&&x.stake) st+=sumStakes(x.stake); }); return '<td class="r">'+sgn(paid-st)+'</td>'; }).join("")+'</tr>':"")+
     ((main.games||[]).some(function(g){ return gameLedger().q[g.id]; })?'<tr><td>Minispiele</td>'+pl.map(function(pid){ return '<td class="r">'+sgn((main.games||[]).reduce(function(a,g){ return a+gameNet(pid,g); },0))+'</td>'; }).join("")+'</tr>':"")+
+    (pl.some(function(pid){ return Object.keys(E[pid].lots).some(function(k){ return E[pid].lots[k].done; }); })?'<tr><td>Rubbellose</td>'+pl.map(function(pid){ return '<td class="r">'+sgn(lotSum(pid))+'</td>'; }).join("")+'</tr>':"")+
     '<tr class="total"><td>Konto</td>'+pl.map(function(pid){ return '<td class="r">'+total(pid)+'</td>'; }).join("")+'</tr></tbody></table></div><p class="hint">Was gerade gesetzt ist, zählt bis zur Auflösung noch zum Konto.</p></section>';
   out+='<section class="card"><h3>Treue-Tipps</h3><div class="sum">'+pl.map(function(pid){ var sv=SV[pid]||{hits:0,tries:0}; return '<div><span>'+pname(pid)+'</span><span>'+(sv.tries?sv.hits+" von "+sv.tries+" richtig":"noch keiner")+'</span></div>'; }).join("")+'</div></section>';
   var cl=ns.filter(closed), cf=cl.indexOf(ui.tabEp)>=0?ui.tabEp:cl[cl.length-1];
@@ -2774,6 +2835,7 @@ function viewRules(){
       (main.rules.treuOn?row("Treue-Tipp","Gratis. Richtig getippt bringt "+tl(BT.treu)+". Nicht zweimal hintereinander dieselbe Person."):"")+
       row("⚡ Blitzwette",(BT.bzn?"Während der Folge kann jede*r "+(BT.bzn>1?"bis zu "+BT.bzn:"eine")+" rausschicken.":"Schickt der Admin raus.")+" Ihr habt nur kurz Zeit und setzt bis zu "+tl(BT.blitz)+". Liegt niemand richtig, gibt es den Einsatz zurück.")+
       row("🎡 Minispiel","Vor der Folge dreht der Admin das Rad. Es wählt eins von drei Spielen, und alle spielen gleichzeitig. Mitmachen kostet "+tl(BT.game)+" und ist freiwillig. Was niemand gewinnt, geht in den Jackpot der Folge.")+
+      row("🎟️ Rubbellos","Verteilt der Admin, wann er will. Drei gleiche Beträge gewinnen bis zu "+tl(LOTP[0][0])+", etwa jedes dritte Los ist eine Niete. Das Geld kommt von der Bank.")+
       row("Langzeitwetten","Vor dem Saisonstart, bis zu "+tl(BT.season)+". Ausgezahlt wird nach dem Finale.")+
       row("Finale","Hier kannst du bis zu "+tl(Math.max(BT.fin,BT.epn))+" setzen.")+
       row("Pleite?","Nur wer Geld hat, kann setzen. "+(main.rules.treuOn?"Mit dem Treue-Tipp kommst du zurück.":""))+'</section>'+
@@ -2859,7 +2921,7 @@ function viewAdmin(){
   enter("admin",function(){ ui.pedit=null; ui.mk=null; });
   var out=flowHead("home","Adminmodus")+'<h2 class="q">Adminmodus</h2>';
   if(!ui.adminOk) return out+'<section class="card"><p class="hint">Nur der Admin der Liga kann hier etwas ändern.</p></section>';
-  out+='<p class="hint">Änderungen gelten sofort für alle.</p>'+testCard();
+  out+='<p class="hint">Änderungen gelten sofort für alle.</p>'+(main.phase!=="done"?'<section class="card"><h3>Rubbellose</h3><p class="hint">Verteil jederzeit Lose, an alle oder an Einzelne.</p><div class="actions">'+abtn("go","Rubbellose verteilen","big primary","lots")+'</div></section>':"")+testCard();
   if(ui.msg) out+='<p class="okmsg toast" role="status">'+h(ui.msg)+'</p>';
   out+='<section class="card"><h3>Paare</h3><p class="hint">Bricht ein Paar ab, markierst du es hier. Ab der nächsten Folge taucht es in den Wetten nicht mehr auf.</p><div>'+main.couples.map(function(c){
     return '<div class="admrow"><span class="nm">'+h(c.name)+'</span><span class="hint">'+(c.outIn!=null?'abgereist in F'+c.outIn:'auf der Insel')+'</span>'+(c.outIn!=null?'<button class="btn sm" data-act="cp-back" data-v="'+h(c.id)+'">Zurückholen</button>':'<button class="btn sm" data-act="cp-out" data-v="'+h(c.id)+'">Abgereist</button>')+'</div>';
@@ -3140,7 +3202,7 @@ function serveGames(){ /* admin's phone ends a game that is over */
 function gameWatch(){ /* opens by itself on every phone */
   if(HUD){ hudGame(); return; }
   if(!main||!ME||GM||SHOW||CROP||ui.textMode||ui.bform||ui.mk||main.phase!=="season"||players().indexOf(ME)<0) return;
-  var g=activeGame(); if(g&&ui.gSkip!==g.id) openGame(g.id);
+  var g=activeGame(); if(g&&ui.gSkip!==g.id){ if(RUB) rubClose(); openGame(g.id); }
 }
 function newGame(f){
   var last=(main.games||[]).filter(function(g){ return g.state!=="off"; }).slice(-1)[0], id=(main.games||[]).reduce(function(m,g){ return Math.max(m,g.id); },40)+1, t=GORD.filter(function(x){ return !last||x!==last.type; });
@@ -3900,11 +3962,11 @@ function hudAct(a,v){
   if(a==="page"){ if(HD.pages>1){ HD.pg++; HD.pgAt=Date.now(); render(); } return; }
   if(a==="min"){ HD.min[v]=1; render(); return; }
   if(a==="big"){ HD.min[v]=2; render(); return; }
-  if(a==="ovoff"){ if(HD.cur&&HD.cur.m!=="open"){ if(HD.cur.m==="closed") HD.cl=null; HD.cur=null; render(); } return; }
+  if(a==="ovoff"){ if(HD.cur&&HD.cur.m!=="open"){ if(HD.cur.m==="closed") HD.cl=null; if(HD.cur.m==="lot") HD.lt=null; HD.cur=null; render(); } return; }
   if(a==="show"){ var f=pendingShow()||lastDone(); if(f){ HD.cur=null; startShow(f); } return; }
   if(a==="showskip"){ var g=pendingShow(); if(g) markShown(g,showSig(g)); render(); return; }
   if(a==="exit"){ if(isDemo()) dropCodeKeys(CODE); try{ history.replaceState(null,"",location.pathname+location.search); }catch(x){} location.reload(); return; }
-  if(a==="d-blitz") return hudDemoBlitz(); if(a==="d-game") return hudDemoGame(); if(a==="d-show") return hudDemoEnd(); if(a==="d-new"){ closeShow(); closeGame(); return hudDemoStart(); }
+  if(a==="d-blitz") return hudDemoBlitz(); if(a==="d-game") return hudDemoGame(); if(a==="d-lot") return hudDb(function(m){ if(m.blitz.some(function(b){ return b.state==="open"; })) return false; m.lots.push({id:String(m.lots.length+1),at:Date.now(),to:DEMO_BOTS.map(function(b){ return b[0]; }),msg:"",by:null}); HDD.next=Date.now()+40000; }); if(a==="d-show") return hudDemoEnd(); if(a==="d-new"){ closeShow(); closeGame(); return hudDemoStart(); }
 }
 function hudState(){
   if(net.notFound) return "none"; if(!main) return net.mode==="offline"?"off":"load"; if(!HD.on) return "start";
@@ -3927,14 +3989,24 @@ function hudPick(){
   for(i=open.length-1;i>=0;i--) if(hudBig(open[i],now)) return {id:open[i].id,m:"open"};
   if(HD.cur&&HD.cur.m==="res"&&t-HD.cur.at<9500) return HD.cur;
   while(HD.q.length){ i=HD.q.shift(); if(blitzById(i)) return {id:i,m:"res",at:t}; }
+  if(!HD.ls) HD.ls=main.lots.map(function(l){ return l.id; }); main.lots.forEach(function(l){ if(HD.ls.indexOf(l.id)<0&&l.to.length){ HD.ls.push(l.id); HD.lt={id:l.id,at:t}; } });
+  if(HD.lt){ var lo=main.lots.filter(function(l){ return l.id===HD.lt.id; })[0], un=lo?lo.to.filter(function(p){ return joined().indexOf(p)>=0&&!lotDone(p,lo.id); }):[]; if(!un.length&&!HD.lt.end) HD.lt.end=t+7000; if(lo&&lo.to.length&&t-HD.lt.at<75000&&!(HD.lt.end&&t>HD.lt.end)) return {id:lo.id,m:"lot"}; HD.lt=null; }
   if(HD.cl){ b=blitzById(HD.cl.id); if(t-HD.cl.at<10000&&b&&b.state!=="done") return {id:HD.cl.id,m:"closed"}; HD.cl=null; }
   return null;
 }
 function hudAlarm(){ if(!sndOk()) return; hiss(0.5,{f:300,to:5200,v:0.22,a:0.3}); [0,0.16,0.32].forEach(function(t,i){ tone([659,784,1319][i],0.34,{t:"square",v:0.075,at:0.42+t}); tone([330,392,659][i],0.42,{t:"triangle",v:0.22,at:0.42+t}); }); tone(70,0.6,{to:38,v:0.5,at:0.74}); }
 function hudFaces(pids,has){ return pids.map(function(p){ return '<span class="hf '+pcls(p)+(has(p)?" ok":"")+'">'+ava(p)+'<i data-notx>'+(has(p)?"✓":"")+'</i><small>'+pname(p)+'</small></span>'; }).join(""); }
+function hudLot(e,c){
+  var l=main.lots.filter(function(x){ return x.id===c.id; })[0], key="lot"+c.id, pl=l.to.filter(function(p){ return joined().indexOf(p)>=0; }), dn=0;
+  if(e.kk!==key){ var hid=e.hidden; e.kk=key; HD.ln=null; e.hidden=false; e.className="h-ov lot"+(hid?" fresh":"");
+    e.innerHTML='<div class="hb-rays" aria-hidden="true"></div><canvas class="hb-cv" aria-hidden="true"></canvas><div class="hb"><div class="hb-l"><div class="hb-k"><span class="hb-b">'+TICKET+(pl.length>1?"Rubbellose":"Rubbellos")+'</span></div><h1>'+(l.msg?h(l.msg):(pl.length>1?(pl.length===players().length?"Lose für alle":"Lose für "+names(pl)):"Ein Los für "+names(pl)))+'</h1><div class="hls" id="hl-f"></div><p class="hb-t">Rubbeln könnt ihr auf euren Handys.</p></div></div><button class="hb-min" data-hud="ovoff">Schließen</button>'; applyTexts(e); sfx("level",4); sfx("coin"); }
+  hudSet("hl-f",pl.map(function(p){ var x=lotOf(p,l.id), d=x&&x.done; if(d) dn++; return '<div class="hl '+pcls(p)+'">'+ava(p)+'<span data-notx>'+pname(p)+'</span><em class="'+(d?(x.win?"w":"n"):"")+'">'+(d?(x.win?"+"+x.win+"&nbsp;T$":"Niete"):"rubbelt")+'</em></div>'; }).join(""));
+  if(HD.ln!=null&&dn>HD.ln){ var big=pl.reduce(function(a,p){ var x=lotOf(p,l.id); return Math.max(a,x&&x.done?x.win:0); },0); sfx(big?"coin":"rim"); if(big>=10&&!c.rain){ c.rain=1; if(!reduced()) coinRain(60,e.querySelector(".hb-cv")); } } HD.ln=dn;
+}
 function hudOv(){
   var e=$g("h-ov"), c=hudPick(), old=HD.cur; if(!e) return; HD.cur=c;
   if(!c){ if(!e.hidden){ e.hidden=true; e.innerHTML=""; e.kk=null; } return; }
+  if(c.m==="lot"){ hudLot(e,c); return; }
   var b=blitzById(c.id), key=c.m+c.id, bet={}, st={}, tot=((net.pots&&net.pots.blitz)||{})[c.id]|0, opts;
   players().forEach(function(p){ var x=E[p]&&E[p].blitz[c.id]; if(!x) return; bet[p]=1; if(x.stake&&sumStakes({x:x.stake})) st[p]=x.stake; });
   if(e.kk!==key){
@@ -4004,7 +4076,7 @@ function hudRender(){
   if(!$g("hud")) return; var k=hudState(), f=main&&curEp(), r=$g("hud"); r.className="hud-r s-"+k+(HD.on?"":" pre")+(isDemo()?" dm":"");
   var s=k==="live"?'<span class="livebadge"><i></i>'+epName(f)+' läuft</span>':(k==="open"?'<span class="h-pill">'+epName(f)+', Wetten offen</span>':(k==="review"||k==="show"?'<span class="h-pill">Auflösung</span>':"")); if(net.mode==="offline"&&main) s='<span class="h-pill bad">Keine Verbindung, neuer Versuch läuft</span>';
   hudSet("h-st",HD.on?s:""); hudIcons();
-  hudSet("h-demo",isDemo()&&HD.on?'<div class="h-dm"><b>Demo</b><button data-hud="d-blitz"'+(k==="live"?"":" disabled")+'>Neue Blitzwette</button><button data-hud="d-game"'+(k==="live"?"":" disabled")+'>Minispiel</button><button data-hud="d-show"'+(k==="live"?"":" disabled")+'>Folge beenden</button><button data-hud="d-new">Von vorn</button><button data-hud="exit">Schließen</button></div>':"");
+  hudSet("h-demo",isDemo()&&HD.on?'<div class="h-dm"><b>Demo</b><button data-hud="d-blitz"'+(k==="live"?"":" disabled")+'>Neue Blitzwette</button><button data-hud="d-game"'+(k==="live"?"":" disabled")+'>Minispiel</button><button data-hud="d-lot"'+(k==="live"?"":" disabled")+'>Rubbellose</button><button data-hud="d-show"'+(k==="live"?"":" disabled")+'>Folge beenden</button><button data-hud="d-new">Von vorn</button><button data-hud="exit">Schließen</button></div>':"");
   if(!main||k==="start"||k==="none"){ hudStage(k); $g("h-side").hidden=true; hudSet("h-tick",""); hudSet("h-dock",""); $g("h-ov").hidden=true; return; }
   $g("h-side").hidden=k==="done"&&players().length<1; hudOv(); hudStage(k); hudRank(); hudSideBlitz();
   var it=main.phase==="season"&&(k==="open"||k==="live"||k==="between")?tickerItems(f):[], e=$g("h-tick"); if(e.sg!==it.join("|")){ e.sg=it.join("|"); while(it.length&&it.join("").length<130) it=it.concat(it); hudSet("h-tick",it.length?ticker(it):""); }
@@ -4057,7 +4129,7 @@ function hudDemoStart(){
   var code=DEMO_PRE+makeCode(16), me="pbotmia0004", d=defaultMain(), t0=Date.now()-60000, db={code:code,data:wire(d),version:1,players:{},entries:{},seq:0,skip:{},nextBot:0};
   [[me,"Mia"]].concat(DEMO_BOTS).forEach(function(b,i){ db.players[b[0]]={s:dNorm(dSecret()),admin:!i}; dPut(db,b[0],"profile",{name:b[1],joined:t0+1000*i}); }); dBuildMid(db,me);
   d=db.data; d.blitz.forEach(function(b){ b.state="done"; }); d.episodes[3]={status:"open",finale:false,qs:buildQs(d,"ep",3),res:{},tr:{untreu:[],done:false},custom:[],live:[]}; DEMO_BOTS=DEMO_BOTS.concat([[me,"Mia"]]); db.ask={3:1};
-  lsSet(LS+":huddemo",code); lsSet(LS+":hudshown:"+code,'{"2":"*"}'); DDB=db; dSave(); HDD={n:0,next:0}; ui.shownFor=null; ui.gSkip=null; ui.lastLead=undefined; net.loaded=false; HD.seen=null; HD.q=[]; HD.cur=null; HD.was={}; HD.cl=null; HD.min={}; HD.pg=0; HD.val={}; net.pulling=false; setCode(code); pull(); render();
+  lsSet(LS+":huddemo",code); lsSet(LS+":hudshown:"+code,'{"2":"*"}'); DDB=db; dSave(); HDD={n:0,next:0}; ui.shownFor=null; ui.gSkip=null; ui.lastLead=undefined; net.loaded=false; HD.seen=null; HD.ls=null; HD.lt=null; HD.q=[]; HD.cur=null; HD.was={}; HD.cl=null; HD.min={}; HD.pg=0; HD.val={}; net.pulling=false; setCode(code); pull(); render();
 }
 function hudDb(fn2){ var db=dLoad(CODE); if(!db) return; var m=normalizeMain(JSON.parse(JSON.stringify(db.data))); if(fn2(m,db)===false) return; db.data=wire(m); db.version++; dSave(); net.pulling=false; pull(); }
 function hudDemoBlitz(){ hudDb(function(m){ if(m.blitz.some(function(b){ return b.state!=="done"; })) return false; var id=String(m.blitz.reduce(function(x,b){ return Math.max(x,+b.id||0); },0)+1), now=Date.now(), pr=HDD.n++%2?{q:"Bei wem knallt es heute als Erstes?",opts:m.couples.map(function(c){ return {id:c.id,label:c.name}; })}:{q:BLITZ_PRESETS[(HDD.n+1)%BLITZ_PRESETS.length],opts:[{id:"ja",label:"Ja"},{id:"nein",label:"Nein"}]};
@@ -4077,13 +4149,117 @@ function hudDemoTick(){
   if(now>HDD.next) hudDemoBlitz();
 }
 
+/* ================= scratch cards: the admin hands them out, the server draws the prize ================= */
+var LOTP=[[25,5],[10,13],[5,22],[2,25],[0,35]], LOTI=["🌴","🍹","🥥","🔥"], RUB=null, TICKET='<svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v3.6a2.500 2.500 0 0 0 0 4.800V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3.600a2.500 2.500 0 0 0 0-4.800V6a1 1 0 0 1 1-1zm9 3.200-1.150 2.450-2.650.35 1.950 1.850-.5 2.650L12 14.200l2.350 1.300-.5-2.650 1.950-1.850-2.650-.35z"/></svg>';
+function lotQ(){ if(ui.lqFor!==CODE){ ui.lqFor=CODE; ui.lq=[]; try{ var q=JSON.parse(lsGet(LS+":lotq:"+CODE)||"[]"); if(Array.isArray(q)) ui.lq=q.map(String); }catch(e){} } return ui.lq; } /* scratched, but the server does not know yet */
+function setLotQ(q){ lotQ(); ui.lq=q; lsSet(LS+":lotq:"+CODE,q.length?JSON.stringify(q):null); }
+function lotOf(pid,id){ cache(); return (E[pid]&&E[pid].lots[id])||null; }
+function lotDone(pid,id){ var x=lotOf(pid,id); return !!(x&&x.done); }
+function lotSum(pid){ var L=E[pid]?E[pid].lots:{}; return Object.keys(L).reduce(function(a,k){ return a+(L[k].done?L[k].win:0); },0); }
+function myLots(){ if(!main||!ME||main.phase==="done") return []; return main.lots.filter(function(l){ return l.to.indexOf(ME)>=0&&!lotDone(ME,l.id); }); }
+function lotNews(){ var out=[], now=srvNow(); if(!main) return out; main.lots.slice(-12).forEach(function(l){ joined().forEach(function(p){ var x=lotOf(p,l.id); if(x&&x.done&&x.win&&now-x.at<12e5) out.push(pnameRaw(p)+" hat "+x.win+" T$ freigerubbelt"); }); }); return out.slice(-3); }
+/* nine fields: the prize three times, everything else at most twice */
+function lotFields(win){
+  var am=dShuffle([2,5,10,25].filter(function(a){ return a!==win; })), F=win?[win,win,win]:[], pr=win?1:2, i;
+  for(i=0;i<pr;i++) F.push(am[i],am[i]); if(rnd()<0.6) F.push(am[pr]);
+  var ic=dShuffle(LOTI.concat(LOTI)); while(F.length<9) F.push(ic.pop()); return dShuffle(F);
+}
+function rubBusy(){ return (main.blitz||[]).some(function(b){ return blitzOpen(b)&&!(E[ME]&&E[ME].blitz[b.id])&&(ui.blitzSeen||[]).indexOf(b.id)<0&&blitzLeft(b.id)>0; }); }
+function rubWatch(){ /* a new card opens by itself, but never in the middle of something else */
+  if(HUD||!main||!ME||!SECRET) return; cache();
+  var q=lotQ(); if(q.length&&!ui.lqBusy&&net.mode==="online") lotSend(q[0]);
+  if(RUB){ if(!RUB.test&&RUB.st!=="done"){ var ag=activeGame(); if(rubBusy()||(ag&&ui.gSkip!==ag.id)||!myLots().some(function(l){ return l.id===RUB.id; })) rubClose(); } return; }
+  if(SHOW||GM||CROP||ui.textMode||ui.bform||ui.mk||ui.sheet||ui.txEdit||ui.newCode||ui.confirm||["demo","code"].indexOf(ui.screen)>=0||inputFocused()||joined().indexOf(ME)<0||!introSeen()||mainBusy()||net.mainFailed||rubBusy()||pendingShow()||Date.now()<(ui.rubWait||0)) return;
+  var l=myLots().filter(function(x){ return (ui.rubLater||[]).indexOf(x.id)<0; })[0]; if(l) rubOpen(l.id);
+}
+function lotSend(id){ ui.lqBusy=true; var code=CODE, off=function(){ ui.lqBusy=false; if(code===CODE) setLotQ(lotQ().filter(function(x){ return x!==id; })); };
+  rpc("tl_scratch",{p_code:code,p_player:ME,p_secret:SECRET,p_id:id,p_done:true}).then(function(w){ if(code===CODE){ upsertLocal(ME,"lot:"+id,{win:+w||0,done:true}); net.gen=(net.gen|0)+1; } off(); CACHE=null; saveCache(); pull(); },function(err){ if(err&&err.server){ off(); CACHE=null; requestRender(); } else ui.lqBusy=false; }); }
+function rubOpen(id,test){
+  rubClose(); var l=test?{id:"0",msg:"",by:null}:main.lots.filter(function(x){ return x.id===id; })[0]; if(!l) return; var more=test?0:myLots().length-1;
+  RUB={id:id,test:!!test,st:"load",op:[],F:null,win:0,n:0,fl:[]}; var e=document.createElement("div"); e.id="rub"; document.body.appendChild(e);
+  e.innerHTML='<div class="shw rub" role="dialog" aria-modal="true" aria-label="Rubbellos"><div class="shw-top"><div class="shw-hd"><span>'+(test?"Probelos, zählt nicht":(more>0?"Noch "+(more+1)+" Lose":""))+'</span><button data-act="rub-later">'+(test?"Schließen":"Später")+'</button></div></div>'+
+    '<div class="shw-body"><div class="shw-in rub-in"><div class="tk"><div class="tk-h"><div><b>Rubbellos</b><small>'+(l.msg?h(l.msg):(l.by&&prof(l.by)?(l.by===ME?"Von dir verteilt":"Von "+pname(l.by)):"TippTation"))+'</small></div><span class="tk-no num" data-notx>Nr. '+("000"+l.id).slice(-4)+'</span></div>'+
+    '<div class="tk-g" id="tk-g">'+[0,1,2,3,4,5,6,7,8].map(function(i){ return '<div class="tk-f" id="tk'+i+'"></div>'; }).join("")+'<canvas id="tk-c" aria-hidden="true"></canvas></div><p class="tk-r">Dreimal der gleiche Betrag gewinnt.</p><div class="tk-x" id="tk-x" role="status"></div></div></div></div>'+
+    '<div class="shw-foot" id="tk-b"><button class="btn" data-act="rub-all" disabled>Alles aufdecken</button></div><canvas class="shw-cv" id="tk-fl" aria-hidden="true"></canvas></div>';
+  applyTexts(e); try{ document.body.classList.add("showing"); }catch(x){} rubFoil(); buzz([40,60,40]); if(!test||SND.ac) sfx("level",4);
+  if(test) setTimeout(function(){ var r=rnd()*100, w=0; LOTP.some(function(p){ r-=p[1]; w=p[0]; return r<0; }); rubReady(w); },150); else rubDraw();
+}
+function rubDraw(){
+  var R=RUB; if(!R) return; R.st="load"; rpc("tl_scratch",{p_code:CODE,p_player:ME,p_secret:SECRET,p_id:R.id,p_done:false}).then(function(w){ if(RUB===R) rubReady(+w||0); },function(err){
+    if(RUB!==R) return; if(err&&err.server){ rubClose(); ui.rubWait=Date.now()+6000; net.pulling=false; pull(); return; } R.st="off"; $g("tk-x").innerHTML='<b class="bad">Keine Verbindung</b>'; $g("tk-b").innerHTML='<button class="btn big primary" data-act="rub-again">Noch einmal versuchen</button>'; });
+}
+function rubReady(w){
+  var R=RUB; R.win=w; R.F=lotFields(w); R.F.forEach(function(v,i){ var n=typeof v==="number"; $g("tk"+i).innerHTML=n?'<b class="num" data-notx>'+v+'</b><small data-notx>T$</small>':'<i data-notx>'+v+'</i>'; }); R.st="go"; $g("tk-x").innerHTML='<span>Rubbel mit dem Finger über die Felder.</span>'; applyTexts($g("tk-x")); $g("tk-b").innerHTML='<button class="btn" data-act="rub-all">Alles aufdecken</button>';
+}
+/* the foil: nine golden tiles on one canvas; a coarse grid remembers what is gone */
+function rubFoil(){
+  var R=RUB, cv=$g("tk-c"), g=$g("tk-g"), b=g.getBoundingClientRect(), z=Math.min(2.5,window.devicePixelRatio||1), c=cv.getContext("2d"), W=g.offsetWidth, H=g.offsetHeight; cv.width=Math.round(W*z); cv.height=Math.round(H*z); c.setTransform(z,0,0,z,0,0);
+  R.c=c; R.W=W; R.H=H; R.box=[]; R.gone=[]; R.k=b.width?W/b.width:1;
+  for(var i=0;i<9;i++){ var f=$g("tk"+i), x=f.offsetLeft, y=f.offsetTop, w=f.offsetWidth, hh=f.offsetHeight, G=c.createLinearGradient(x,y,x+w,y+hh), j; R.box.push([x,y,w,hh]); R.gone.push({n:0,m:{}});
+    c.save(); c.beginPath(); if(c.roundRect) c.roundRect(x-1,y-1,w+2,hh+2,15); else c.rect(x-1,y-1,w+2,hh+2); c.clip(); G.addColorStop(0,"#FFE9A8"); G.addColorStop(0.32,"#E9AF45"); G.addColorStop(0.5,"#FFF1C4"); G.addColorStop(0.68,"#D9922F"); G.addColorStop(1,"#F6C765"); c.fillStyle=G; c.fillRect(x-1,y-1,w+2,hh+2);
+    c.strokeStyle="rgba(120,62,10,.16)"; c.lineWidth=1; for(j=-hh;j<w;j+=7){ c.beginPath(); c.moveTo(x+j,y+hh); c.lineTo(x+j+hh,y); c.stroke(); }
+    for(j=0;j<70;j++){ c.fillStyle=j%2?"rgba(255,255,255,.35)":"rgba(110,55,8,.2)"; c.fillRect(x+rnd()*w,y+rnd()*hh,1.4,1.4); }
+    c.fillStyle="rgba(110,52,8,.42)"; c.font="900 "+Math.round(hh*0.5)+"px ui-rounded,'SF Pro Rounded',system-ui,sans-serif"; c.textAlign="center"; c.textBaseline="middle"; c.fillText("T$",x+w/2,y+hh/2+2); c.restore(); }
+  var last=null, pt=function(v){ var q=cv.getBoundingClientRect(); return [(v.clientX-q.left)*W/q.width,(v.clientY-q.top)*H/q.height]; };
+  cv.addEventListener("pointerdown",function(v){ sndWake(); if(R.st!=="go") return; v.preventDefault(); try{ cv.setPointerCapture(v.pointerId); }catch(x){} last=pt(v); rubLine(last,last); });
+  cv.addEventListener("pointermove",function(v){ if(!last||R.st!=="go") return; (v.getCoalescedEvents&&v.getCoalescedEvents().length?v.getCoalescedEvents():[v]).forEach(function(q){ var p=pt(q); rubLine(last,p); last=p; }); });
+  ["pointerup","pointercancel","lostpointercapture"].forEach(function(n){ cv.addEventListener(n,function(){ last=null; }); });
+  rubFlakes();
+}
+function rubLine(a,b){
+  var R=RUB, c=R&&R.c, r=Math.max(15,R.W*0.062), d=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.ceil(d/5)), i, j, k; if(!c) return;
+  c.save(); c.globalCompositeOperation="destination-out"; c.lineCap="round"; c.lineWidth=r*1.7; c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(b[0]+0.01,b[1]); c.stroke();
+  for(i=0;i<=n;i++){ var x=a[0]+(b[0]-a[0])*i/n, y=a[1]+(b[1]-a[1])*i/n; for(j=0;j<3;j++){ var t=rnd()*6.283; c.beginPath(); c.arc(x+Math.cos(t)*r*0.82,y+Math.sin(t)*r*0.82,2+rnd()*4.5,0,6.283); c.fill(); }
+    for(k=0;k<9;k++){ var q=R.box[k], G=R.gone[k]; if(x<q[0]-r||x>q[0]+q[2]+r||y<q[1]-r||y>q[1]+q[3]+r) continue; for(j=0;j<64;j++){ if(G.m[j]) continue; var gx=q[0]+(j%8+0.5)*q[2]/8, gy=q[1]+(Math.floor(j/8)+0.5)*q[3]/8; if(Math.hypot(gx-x,gy-y)<=r){ G.m[j]=1; G.n++; } } } }
+  c.restore(); var now=Date.now(); if(d>1&&now-(R.sn||0)>55){ R.sn=now; hiss(0.07,{f:2300+rnd()*1900,v:0.3,q:1.1}); }
+  for(i=0;i<Math.min(4,d/7);i++) if(R.fl.length<90) R.fl.push({x:b[0],y:b[1],vx:(rnd()-0.5)*4,vy:-1-rnd()*3,a:rnd()*6,s:2+rnd()*4,t:0,c:rnd()<0.5?"#F3C05A":"#C9852B"});
+  for(k=0;k<9;k++) if(R.gone[k].n>=36&&R.op.indexOf(k)<0) rubField(k);
+}
+function rubFlakes(){
+  var R=RUB, cv=$g("tk-fl"); if(!cv||!cv.getContext||reduced()||!window.requestAnimationFrame) return; var c=cv.getContext("2d"), z=Math.min(2,window.devicePixelRatio||1), on=false;
+  cv.width=window.innerWidth*z; cv.height=window.innerHeight*z; R.fc=cv; requestAnimationFrame(function st(){ if(RUB!==R||R.st==="done") { if(RUB===R&&on) c.clearRect(0,0,cv.width,cv.height); return; }
+    if(R.fl.length||on){ var q=$g("tk-c").getBoundingClientRect(); c.setTransform(z,0,0,z,0,0); c.clearRect(0,0,window.innerWidth,window.innerHeight); on=R.fl.length>0; R.fl=R.fl.filter(function(p){ p.vy+=0.32; p.x+=p.vx; p.y+=p.vy; p.a+=0.2; p.t++; c.save(); c.translate(q.left+p.x*q.width/R.W,q.top+p.y*q.height/R.H); c.rotate(p.a); c.fillStyle=p.c; c.fillRect(-p.s/2,-p.s/3,p.s,p.s*0.66); c.restore(); return p.t<70; }); }
+    requestAnimationFrame(st); });
+}
+function rubField(k){ /* one field is open */
+  var R=RUB, q=R.box[k], v=R.F[k], f=$g("tk"+k), same; if(!R||R.st!=="go"||R.op.indexOf(k)>=0) return; R.op.push(k); R.c.save(); R.c.globalCompositeOperation="destination-out"; R.c.fillRect(q[0]-2,q[1]-2,q[2]+4,q[3]+4); R.c.restore(); f.classList.add("op");
+  same=R.op.filter(function(i){ return R.F[i]===v; }); buzz(9);
+  if(typeof v!=="number"){ sfx("rim"); } else if(same.length===1) sfx("pop",R.n++%4); else if(same.length===2){ sfx("heart"); sfx("pop",5); same.forEach(function(i){ $g("tk"+i).classList.add("two"); }); }
+  if(typeof v==="number"&&same.length===3){ R.st="end"; same.forEach(function(i){ $g("tk"+i).classList.add("hit"); }); setTimeout(function(){ if(RUB===R) rubEnd(); },550); }
+  else if(R.op.length===9){ R.st="end"; setTimeout(function(){ if(RUB===R) rubEnd(); },500); }
+}
+function rubAll(){ var R=RUB; if(!R||R.st!=="go"||R.auto) return; R.auto=true; sndWake(); $g("tk-b").innerHTML='<button class="btn" disabled>Alles aufdecken</button>'; (function nx(){ if(RUB!==R||R.st!=="go") return; for(var k=0;k<9;k++) if(R.op.indexOf(k)<0){ rubField(k); break; } setTimeout(nx,230); })(); }
+function rubEnd(){
+  var R=RUB, id=R.id; R.st="done"; R.F.forEach(function(v,i){ if(R.op.indexOf(i)<0) $g("tk"+i).classList.add("op"); }); R.c.clearRect(0,0,R.W,R.H); R.c.canvas.style.pointerEvents="none"; document.querySelector("#rub .tk").classList.add(R.win?"won":"nix"); if(!R.test) document.querySelector("#rub [data-act=rub-later]").style.visibility="hidden";
+  if(!R.test){ upsertLocal(ME,"lot:"+id,{win:R.win,done:true}); net.gen=(net.gen|0)+1; setLotQ(lotQ().concat([id])); CACHE=null; saveCache(); lotSend(id); }
+  var more=R.test?0:myLots().length, x=$g("tk-x"); x.innerHTML=R.win?'<b class="num">'+R.win+' T$ gewonnen</b>'+(R.test?"":'<span>Dein Kontostand: '+tl(total(ME))+'</span>'):'<b>Niete</b><span>Diesmal nichts. Dein Geld bleibt, wo es ist.</span>';
+  $g("tk-b").innerHTML='<button class="btn big primary" data-act="'+(R.test?"rub-test":"rub-next")+'">'+(R.test?"Noch ein Probelos":(more?"Nächstes Los":"Fertig"))+'</button>'; applyTexts($g("rub"));
+  if(R.win){ sfx("win"); buzz([30,50,30,50,90]); setTimeout(function(){ if(RUB===R) coinRain(R.win>=10?80:45,$g("tk-fl")); },60); } else { sfx("lose"); }
+}
+function rubClose(){ var e=$g("rub"); RUB=null; if(e&&e.parentNode) e.parentNode.removeChild(e); if(e&&!SHOW&&!GM) try{ document.body.classList.remove("showing"); }catch(x){} }
+function lotCard(){ var n=myLots().length; return n?'<section class="card now lotc"><span class="label">Für dich</span><h2 class="bigtitle">'+(n>1?n+" Rubbellose warten":"Ein Rubbellos wartet")+'</h2><div class="actions">'+abtn("rub-open","Jetzt rubbeln","big primary")+'</div></section>':""; }
+/* ---------- the admin hands them out ---------- */
+function ago(ms){ var m=Math.floor(ms/6e4); return m<1?"gerade eben":(m<60?"vor "+m+" Min.":(m<1440?"vor "+Math.floor(m/60)+" Std.":(m<2880?"gestern":"vor "+Math.floor(m/1440)+" Tagen"))); }
+function viewLots(){
+  enter("lots",function(){ ui.lotTo=players().slice(); });
+  var out=flowHead("home","Rubbellose")+'<h2 class="q">Rubbellose verteilen</h2>'; if(!isAdmin()) return out+'<section class="card"><p class="hint">Nur der Admin der Liga kann Lose verteilen.</p></section>';
+  if(main.phase==="done") return out+'<section class="card"><p class="hint">Die Staffel ist vorbei. Lose gibt es erst wieder in der nächsten Liga.</p></section>';
+  var pl=players(), to=ui.lotTo.filter(function(p){ return pl.indexOf(p)>=0; }), L=main.lots.filter(function(l){ return l.to.length; }).slice(-8).reverse();
+  out+='<p class="hint">Ein Los geht auf dem Handy von selbst auf. Den Gewinn zieht der Server, auch du kennst ihn vorher nicht.</p>'+(ui.msg?'<p class="okmsg" role="status">'+h(ui.msg)+'</p>':"")+
+    '<section class="card"><h3>Wer bekommt eins?</h3><div class="tgls lotp">'+pl.map(function(p){ return '<button class="tgl" data-act="lot-to" data-v="'+h(p)+'" aria-pressed="'+(to.indexOf(p)>=0)+'"><span class="tg-box" aria-hidden="true"></span>'+ava(p)+'<span data-notx>'+pname(p)+(p===ME?" (du)":"")+'</span></button>'; }).join("")+'</div>'+
+    '<label class="f">Anlass (optional)<input type="text" id="lot-msg" data-keep maxlength="36" autocomplete="off" placeholder="Für die beste Ausrede"></label><div class="actions"><button class="btn big primary" data-act="lot-give"'+(to.length?"":" disabled")+'>'+(to.length?(to.length>1?to.length+" Lose verteilen":"1 Los verteilen"):"Wähl jemanden aus")+'</button><button class="btn" data-act="rub-test">Probelos ansehen</button></div></section>';
+  if(L.length) out+='<section class="card"><h3>Verteilt</h3>'+L.map(function(l){ var open=l.to.filter(function(p){ return !lotDone(p,l.id)&&pl.indexOf(p)>=0; }); return '<div class="lotr"><div class="lotr-h"><b>'+(l.msg?h(l.msg):"Rubbellos")+'</b><small>'+ago(srvNow()-l.at)+'</small></div><div class="lotr-c">'+l.to.filter(function(p){ return joined().indexOf(p)>=0; }).map(function(p){ var x=lotOf(p,l.id), d=x&&x.done; return '<span class="chip-pc '+pcls(p)+(d?"":" no")+'">'+dot(p)+pname(p)+' '+(d?(x.win?"+"+x.win+" T$":"Niete"):"noch zu")+'</span>'; }).join("")+'</div>'+(open.length?(ui.confirm==="lot-"+l.id?'<button class="btn sm danger" data-act="lot-back" data-v="'+h(l.id)+'">'+(open.length>1?open.length+" Lose wirklich zurückziehen":"Wirklich zurückziehen")+'</button>':'<button class="btn sm" data-act="lot-ask" data-v="'+h(l.id)+'">Zurückziehen</button>'):"")+'</div>'; }).join("")+'</section>';
+  return out+'<section class="card"><h3>Gewinnplan</h3><div class="sum">'+LOTP.map(function(p){ return '<div><span>'+(p[0]?p[0]+' T$':"Niete")+'</span><span>'+p[1]+' von 100 Losen</span></div>'; }).join("")+'</div><p class="hint">Die Gewinne kommen von der Bank und zählen voll zum Kontostand.</p></section>';
+}
+function rubLater(){ var R=RUB; if(R&&!R.test&&R.st!=="done") ui.rubLater=(ui.rubLater||[]).concat([R.id]); rubClose(); render(); }
+
 /* ================= render ================= */
 var bootAt=Date.now(), fxTimer=null;
 var fxFree=0;
-function queueFx(fn2){ var now=Date.now(), at=Math.max(now,fxFree); fxFree=at+3300; setTimeout(function(){ if(!SHOW&&!GM&&main&&!ui.bform&&!ui.mk&&!ui.txEdit) fn2(); },at-now); }
+function queueFx(fn2){ var now=Date.now(), at=Math.max(now,fxFree); fxFree=at+3300; setTimeout(function(){ if(!SHOW&&!GM&&!RUB&&main&&!ui.bform&&!ui.mk&&!ui.txEdit) fn2(); },at-now); }
 function leader(){ var rk=ranking(); return rk.length>1&&total(rk[0])>total(rk[1])?rk[0]:null; }
 function leadCheck(){
-  if(!main||main.phase==="join") return;
+  if(!main||main.phase==="join"||RUB) return;
   if(ranking().length<2||(main.blitz||[]).some(function(b){ return b.state==="done"&&!blitzReady(b); })) return;
   var ld=leader(), prev=ui.lastLead;
   if(SHOW||GM){ ui.lastLead=ld; return; }
@@ -4172,7 +4348,7 @@ function render(){
   else if(!main) html=viewLoading();
   else if(joined().indexOf(ME)<0) html=viewRemoved();
   else {
-    if(!SHOW && !GM && !ui.textMode){ var ps=pendingShow(); if(ps) startShow(ps); else if(ui.screen==="home" && !introSeen()) startHow(); }
+    if(!SHOW && !GM && !RUB && !ui.textMode){ var ps=pendingShow(); if(ps) startShow(ps); else if(ui.screen==="home" && !introSeen()) startHow(); }
     blitzFx(); leadCheck();
     if(ui.screen==="table") html=viewTable();
     else if(ui.screen==="season") html=viewSeason();
@@ -4180,6 +4356,7 @@ function render(){
     else if(ui.screen==="rules") html=viewRules();
     else if(ui.screen==="share") html=viewShare();
     else if(ui.screen==="hud") html=viewHud();
+    else if(ui.screen==="lots") html=viewLots();
     else if(ui.screen==="admin") html=viewAdmin();
     else if(ui.screen==="slip") html=viewBetslip();
     else if(ui.screen==="board") html=viewBoard();
@@ -4207,7 +4384,7 @@ function syncBz(){ if(!ui.bform) return; var a=document.getElementById("bz-q"), 
 function syncMk(){ if(!ui.mk) return; var a=document.getElementById("mk-q"), b=document.getElementById("mk-h"), c=document.getElementById("mk-o"); if(a) ui.mk.q=a.value; if(b) ui.mk.hint=b.value; if(c) ui.mk.optsText=c.value; }
 function go(screen){ ui.screen=screen; ui.key=""; render(); goTop(); }
 function epStatus(f,s){ ep(f).status=s; ui.key=""; commitMain(); goTop(); }
-document.addEventListener("keydown",function(evt){ if(evt.key==="Enter" && evt.target && evt.target.id==="pfname" && !evt.isComposing){ evt.preventDefault(); var sb=document.querySelector("[data-act=nm-save]"); evt.target.blur(); if(sb) sb.click(); return; } if(evt.key==="Escape" && GM){ if(GM.demo||GM.scr==="res"||GM.scr==="off"||gPids().indexOf(gMe())<0) leaveGame(); return; } if(evt.key==="Escape" && CROP){ closeCrop(); return; } if(evt.key==="Escape" && SHOW){ finishShow(); return; } if(evt.key==="Escape" && (ui.sheet||ui.txEdit)){ ui.sheet=null; ui.txEdit=null; render(); } });
+document.addEventListener("keydown",function(evt){ if(evt.key==="Enter" && evt.target && evt.target.id==="pfname" && !evt.isComposing){ evt.preventDefault(); var sb=document.querySelector("[data-act=nm-save]"); evt.target.blur(); if(sb) sb.click(); return; } if(evt.key==="Escape" && RUB){ rubLater(); return; } if(evt.key==="Escape" && GM){ if(GM.demo||GM.scr==="res"||GM.scr==="off"||gPids().indexOf(gMe())<0) leaveGame(); return; } if(evt.key==="Escape" && CROP){ closeCrop(); return; } if(evt.key==="Escape" && SHOW){ finishShow(); return; } if(evt.key==="Escape" && (ui.sheet||ui.txEdit)){ ui.sheet=null; ui.txEdit=null; render(); } });
 document.addEventListener("click",function(evt){
   if(!ui.textMode||!isAdmin()) return;
   var t=evt.target; if(!t||!t.closest) return;
@@ -4310,6 +4487,18 @@ document.addEventListener("click",function(evt){
         render(); pullInfo();
       });
       return;
+    case "rub-later": rubLater(); return;
+    case "rub-all": rubAll(); return;
+    case "rub-again": $g("tk-b").innerHTML='<button class="btn" disabled>Alles aufdecken</button>'; $g("tk-x").innerHTML=""; rubDraw(); return;
+    case "rub-test": sndWake(); rubOpen("0",true); return;
+    case "rub-open": case "rub-next": ui.rubLater=[]; rubClose(); render(); var nl=myLots()[0]; if(nl&&!RUB&&!SHOW) rubOpen(nl.id); return;
+    case "lot-to": var li=ui.lotTo.indexOf(v); if(li>=0) ui.lotTo.splice(li,1); else ui.lotTo.push(v); ui.msg=""; render(); return;
+    case "lot-give":
+      if(!isAdmin()||main.phase==="done") return; var lt=players().filter(function(p){ return ui.lotTo.indexOf(p)>=0; }); if(!lt.length) return;
+      main.lots.push({id:String(main.lots.reduce(function(mx,x){ return Math.max(mx,+x.id||0); },0)+1),at:srvNow(),to:lt,msg:val("lot-msg").slice(0,36),by:ME}); ui.lotTo=[]; ui.confirm=null; ui.dropKeep=true;
+      ui.msg=lt.length>1?lt.length+" Lose sind raus.":(lt[0]===ME?"Dein Los kommt gleich.":"Das Los für "+pnameRaw(lt[0])+" ist raus."); commitMain(); goTop(); return;
+    case "lot-ask": ui.confirm="lot-"+v; render(); return;
+    case "lot-back": if(!isAdmin()) return; main.lots.forEach(function(l){ if(l.id===v) l.to=l.to.filter(function(p){ return lotDone(p,l.id); }); }); ui.confirm=null; ui.msg="Zurückgezogen."; commitMain(); return;
     case "nm-edit": ui.nameEdit=true; ui.err=""; ui.msg=""; render(); var ne=document.getElementById("pfname"); if(ne){ ne.focus(); try{ ne.select(); }catch(x){} } return;
     case "nm-cancel": ui.nameEdit=false; ui.err=""; render(); return;
     case "nm-save":
@@ -4565,6 +4754,7 @@ setInterval(function(){
   pull();
 },500);
 document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") pull(); });
+setInterval(rubWatch,700);
 window.addEventListener("hashchange",function(){ if(HUD||/[#&]hud=/.test(location.hash||"")){ location.reload(); return; } var c=codeFromHash(); if(c && c!==CODE){ setCode(c); render(); pull(); } });
 })();
 
