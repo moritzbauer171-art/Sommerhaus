@@ -1500,7 +1500,8 @@ function defaultMarkets(){ return [
   {id:"traenen",scope:"ep",on:true,q:"Bei welchem Paar fließen Tränen?",hint:"Mehrere Antworten können richtig sein",type:"couples",opts:[],none:true,multi:true,jackpot:false,perCouple:false},
   {id:"paar",scope:"season",on:true,q:"gemeinsam oder getrennt?",hint:"",type:"custom",opts:[{id:"together",label:"Gemeinsam"},{id:"apart",label:"Getrennt"}],none:false,multi:false,jackpot:false,perCouple:true},
   {id:"abbruch",scope:"season",on:true,q:"Bricht ein Paar vorzeitig ab?",hint:"",type:"yesno",opts:[],none:false,multi:false,jackpot:false,perCouple:false},
-  {id:"erste",scope:"season",on:true,q:"Bei welchem Paar wird zuerst die Grenze überschritten?",hint:"Kuss oder mehr mit einem*r Verführer*in",type:"couples",opts:[],none:true,multi:false,jackpot:false,perCouple:false}
+  {id:"erste",scope:"season",on:true,q:"Bei welchem Paar wird zuerst die Grenze überschritten?",hint:"Kuss oder mehr mit einem*r Verführer*in",type:"couples",opts:[],none:true,multi:false,jackpot:false,perCouple:false},
+  {id:"traene",scope:"season",on:true,q:"Wer weint zuerst?",hint:"Es zählen nur die Vergebenen, nicht die Singles.",type:"people",opts:[],none:false,multi:false,jackpot:false,perCouple:false}
 ]; }
 function cleanId(x){ return String(x||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,24); }
 function normMarket(m){
@@ -2520,7 +2521,7 @@ function viewHome(){
 }
 function mySeasonStakes(){ return (E[ME]&&E[ME].season&&E[ME].season.stakes)||{}; }
 function seasonDone(){ return players().filter(function(pid){ var se=E[pid]&&E[pid].season; return !!se && (se.hidden || sumStakes(se.stakes)>0); }); }
-var LATE_IDS=["abbruch","erste"];
+var LATE_IDS=["abbruch","erste","traene"];
 function lateMarkets(){
   if(main.phase!=="join"||!isAdmin()||((ui.dset&&ui.dset.start)||main.start||tvNext())<4||lsGet(LS+":latehint:"+CODE)) return [];
   return main.markets.filter(function(m){ return m.on && LATE_IDS.indexOf(m.id)>=0 && !mkLocked(m); });
@@ -2541,7 +2542,7 @@ function joinCards(){
         np<2?"":'<div class="num-in"><span>Ihr spielt ab '+epDate(ui.dset.start)+'</span>'+plainStepper("set-start",ui.dset.start,epName(ui.dset.start))+'</div>'+
         (ui.confirm==="season-start"?'<p class="hint">Danach kann niemand mehr einsteigen, und die Langzeitwetten sind fest.</p><div class="actions"><button class="btn big primary" data-act="season-start-yes">Ja, Saison starten</button><button class="btn" data-act="cancel">Abbrechen</button></div>':abtn("season-start","Saison starten …",cur===2?"primary":"")))+
       '</ol></section>';
-    if(late.length) out+='<section class="card"><h3>Ihr steigt erst bei Folge '+ui.dset.start+' ein</h3><p class="hint">'+(late.length>1?"Diese Langzeitwetten könnten":"Diese Langzeitwette könnte")+' dann schon entschieden sein:</p><ul class="plainlist">'+late.map(function(m){ return '<li>'+h(m.q)+'</li>'; }).join("")+'</ul><div class="actions">'+abtn("late-drop",late.length>1?"Beide weglassen":"Weglassen","primary")+abtn("late-keep","Trotzdem behalten","")+'</div></section>';
+    if(late.length) out+='<section class="card"><h3>Ihr steigt erst bei Folge '+ui.dset.start+' ein</h3><p class="hint">'+(late.length>1?"Diese Langzeitwetten könnten":"Diese Langzeitwette könnte")+' dann schon entschieden sein:</p><ul class="plainlist">'+late.map(function(m){ return '<li>'+h(m.q)+'</li>'; }).join("")+'</ul><div class="actions">'+abtn("late-drop",late.length>2?"Alle weglassen":late.length>1?"Beide weglassen":"Weglassen","primary")+abtn("late-keep","Trotzdem behalten","")+'</div></section>';
   }
   return out+'<section class="card"><h3>Dabei ('+np+' von '+MAX_PLAYERS+')</h3>'+doneChips(done)+'<p class="hint">Der Haken heißt: Langzeitwetten abgegeben.</p>'+(photoOf(ME)?"":'<div class="actions">'+abtn("go","Mein Profilfoto hinzufügen","","profile")+'</div>')+'</section>';
 }
