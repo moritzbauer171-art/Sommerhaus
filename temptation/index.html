@@ -1437,6 +1437,8 @@ html.hud .shw.gm{background:radial-gradient(90vmax 60vmax at 50% -12%,#7A2F9B 0%
 @media (max-width:359px){.ap-dh>b:first-child{display:none}.ap-dh{justify-content:flex-end}.ap-r{gap:9px;padding:10px}}
 .grp .slipat{grid-template-columns:repeat(2,minmax(0,1fr))}.slipat button[aria-pressed="true"]{background:var(--goldgrad);color:#2B1305}
 .h-sl{color:#FFD98A!important;font-weight:700}
+.seg.mixseg{grid-template-columns:repeat(4,minmax(0,1fr))}.mixseg button[aria-pressed="true"]{background:var(--goldgrad);color:#2B1305}
+.drawbox{margin-top:4px}.drawbox .plainlist{margin:6px 0 0}
 </style>
 <div class="night-bg" aria-hidden="true"></div>
 <canvas class="night" id="palms" aria-hidden="true"></canvas>
@@ -1495,11 +1497,19 @@ function codeFromHash(){ var m=/(?:^|[#&])liga=([A-Za-z0-9_-]{16,64})/.exec(loca
 function parseCode(t){ t=String(t||"").trim(); var m=/(?:liga|hud)=([A-Za-z0-9_-]{16,64})/.exec(t); if(m) return m[1]; return /^[A-Za-z0-9_-]{16,64}$/.test(t)?t:null; }
 
 /* ================= model ================= */
-function defaultRules(){ return {bets:copyObj(DEF_BETS),treuOn:true}; }
+function defaultRules(){ return {bets:copyObj(DEF_BETS),treuOn:true,mix:3}; }
 var MK_TYPES=["couples","people","yesno","custom"];
 function defaultMarkets(){ return [
-  {id:"stufe",scope:"ep",on:true,q:"Wie weit geht es heute?",hint:"Die höchste Stufe, die ein*e Vergebene*r mit einem*r Verführer*in erreicht",type:"custom",opts:[{id:"flirt",label:"Nur Flirten"},{id:"kuscheln",label:"Kuscheln"},{id:"kuss",label:"Kuss"},{id:"nacht",label:"Gemeinsame Nacht"}],none:false,multi:false,jackpot:true,perCouple:false},
-  {id:"traenen",scope:"ep",on:true,q:"Bei welchem Paar fließen Tränen?",hint:"Mehrere Antworten können richtig sein",type:"couples",opts:[],none:true,multi:true,jackpot:false,perCouple:false},
+  {id:"stufe",grp:"naehe",scope:"ep",on:true,q:"Wie weit geht es heute?",hint:"Die höchste Stufe, die ein*e Vergebene*r mit einem*r Verführer*in erreicht",type:"custom",opts:[{id:"flirt",label:"Nur Flirten"},{id:"kuscheln",label:"Kuscheln"},{id:"kuss",label:"Kuss"},{id:"nacht",label:"Gemeinsame Nacht"}],none:false,multi:false,jackpot:true,perCouple:false},
+  {id:"traenen",grp:"weinen",scope:"ep",on:true,q:"Bei welchem Paar fließen Tränen?",hint:"Mehrere Antworten können richtig sein",type:"couples",opts:[],none:true,multi:true,jackpot:false,perCouple:false},
+  {id:"weintzuerst",grp:"weinen",scope:"ep",on:true,q:"Wer weint in dieser Folge als Erstes?",hint:"Es zählen nur die Vergebenen, nicht die Singles.",type:"people",opts:[],none:true,multi:false,jackpot:false,perCouple:false},
+  {id:"weinzahl",grp:"weinen",scope:"ep",on:true,q:"Wie viele Vergebene weinen?",hint:"",type:"custom",opts:[{id:"w01",label:"0 oder 1"},{id:"w23",label:"2 oder 3"},{id:"w4",label:"4 oder mehr"}],none:false,multi:false,jackpot:false,perCouple:false},
+  {id:"kracht",scope:"ep",on:true,q:"In welcher Villa kracht es zuerst?",hint:"Ein lauter Streit zählt, egal zwischen wem.",type:"custom",opts:[{id:"m",label:"Männervilla"},{id:"f",label:"Frauenvilla"},{id:"nix",label:"In keiner"}],none:false,multi:false,jackpot:false,perCouple:false},
+  {id:"feuer",scope:"ep",on:true,q:"Wer sieht am Lagerfeuer als Erstes Bilder?",hint:"Gibt es kein Lagerfeuer, ist „Niemand“ richtig.",type:"people",opts:[],none:true,multi:false,jackpot:false,perCouple:false},
+  {id:"ende",scope:"ep",on:true,q:"Womit endet die Folge?",hint:"Es zählt die letzte Szene vor Vorschau und Abspann.",type:"custom",opts:[{id:"feuer",label:"Lagerfeuer"},{id:"date",label:"Date"},{id:"m",label:"Männervilla"},{id:"f",label:"Frauenvilla"},{id:"sonst",label:"Woanders"}],none:false,multi:false,jackpot:false,perCouple:false},
+  {id:"date",scope:"ep",on:true,q:"Wer geht als Erstes auf ein Date?",hint:"Es zählt ein Date mit einem Single.",type:"people",opts:[],none:true,multi:false,jackpot:false,perCouple:false},
+  {id:"interview",scope:"ep",on:true,q:"Wer gibt das erste Interview?",hint:"Es zählen die Vergebenen. Der Rückblick am Anfang zählt nicht.",type:"people",opts:[],none:false,multi:false,jackpot:false,perCouple:false},
+  {id:"naehe",grp:"naehe",scope:"ep",on:true,q:"Wer kommt einem Single als Erstes näher?",hint:"Kuscheln, Kuss oder mehr zählt.",type:"people",opts:[],none:true,multi:false,jackpot:false,perCouple:false},
   {id:"paar",scope:"season",on:true,q:"gemeinsam oder getrennt?",hint:"",type:"custom",opts:[{id:"together",label:"Gemeinsam"},{id:"apart",label:"Getrennt"}],none:false,multi:false,jackpot:false,perCouple:true},
   {id:"abbruch",scope:"season",on:true,q:"Bricht ein Paar vorzeitig ab?",hint:"",type:"yesno",opts:[],none:false,multi:false,jackpot:false,perCouple:false},
   {id:"erste",scope:"season",on:true,q:"Bei welchem Paar wird zuerst die Grenze überschritten?",hint:"Kuss oder mehr mit einem*r Verführer*in",type:"couples",opts:[],none:true,multi:false,jackpot:false,perCouple:false},
@@ -1512,7 +1522,7 @@ function normMarket(m){
   var opts=t==="custom"?(Array.isArray(m.opts)?m.opts:[]).filter(function(o){ var id=o&&cleanId(o.id); if(!id||!o.label||seen[id]) return false; seen[id]=1; return true; }).slice(0,8).map(function(o){ return {id:cleanId(o.id),label:String(o.label).slice(0,40)}; }):[];
   if(t==="custom"&&opts.length<2) return null;
   var sc=m.scope==="season"?"season":"ep";
-  return {id:cleanId(m.id),scope:sc,on:m.on!==false,q:String(m.q||"").slice(0,100),hint:String(m.hint||"").slice(0,140),type:t,opts:opts,none:!!m.none&&(t==="couples"||t==="people"),multi:!!m.multi,jackpot:!!m.jackpot&&sc==="ep",perCouple:!!m.perCouple&&t!=="couples"};
+  return {id:cleanId(m.id),scope:sc,on:m.on!==false,q:String(m.q||"").slice(0,100),hint:String(m.hint||"").slice(0,140),type:t,opts:opts,none:!!m.none&&(t==="couples"||t==="people"),multi:!!m.multi,jackpot:!!m.jackpot&&sc==="ep",perCouple:!!m.perCouple&&t!=="couples",grp:cleanId(m.grp)};
 }
 function normSnap(qs){
   if(!Array.isArray(qs)) return null;
@@ -1539,6 +1549,32 @@ function buildQs(d,scope,f){
     else { var j=m.jackpot&&!jack; if(j) jack=true; out.push({id:m.id,mid:m.id,title:m.q,hint:m.hint,opts:base(null),multi:m.multi,jackpot:j}); }
   });
   return out.filter(function(q){ return q.opts.length>=2; });
+}
+/* the questions of one episode: none from the episode before, the least used first, at most one per topic */
+function epPool(d,f){ var by=[],ix={}; buildQs(d,"ep",f).forEach(function(q){ if(!ix[q.mid]){ ix[q.mid]={id:q.mid,qs:[]}; by.push(ix[q.mid]); } ix[q.mid].qs.push(q); }); return by; }
+function drawQs(d,f){
+  var by=epPool(d,f), mix=(d.rules&&d.rules.mix)|0, flat=function(l){ return [].concat.apply([],l.map(function(x){ return x.qs; })); };
+  if(!mix||by.length<=mix) return flat(by);
+  var use={}, last=null, es=d.episodes||{}, grp={}; (d.markets||[]).forEach(function(m){ grp[m.id]=m.grp||"="+m.id; });
+  Object.keys(es).map(Number).filter(function(k){ return k<f&&k<=40; }).sort(function(a,b){ return a-b; }).forEach(function(k){ last={}; (es[k].qs||[]).forEach(function(q){ if(!last[q.mid]){ last[q.mid]=1; use[q.mid]=(use[q.mid]||0)+1; } }); });
+  last=last||{}; by.forEach(function(x,i){ x.i=i; x.s=(use[x.id]||0)+Math.random()*.9; }); /* below 1, so the least used always come first */
+  var got=[], gs={}, order=by.slice().sort(function(a,b){ return a.s-b.s; });
+  [function(x){ return !last[x.id]&&!gs[grp[x.id]]; },function(x){ return !last[x.id]; },function(){ return true; }].forEach(function(ok){
+    order.forEach(function(x){ if(got.length<mix&&got.indexOf(x)<0&&ok(x)){ got.push(x); gs[grp[x.id]]=1; } }); });
+  got.sort(function(a,b){ return a.i-b.i; });
+  var qs=flat(got).map(function(q){ return JSON.parse(JSON.stringify(q)); });
+  if(!qs.some(function(q){ return q.jackpot; })){ var jq=null; qs.forEach(function(q){ if(!q.multi&&q.id===q.mid&&(!jq||q.opts.length>jq.opts.length)) jq=q; }); jq=jq||qs[0]; if(jq) jq.jackpot=true; } /* every episode has one question for the jackpot */
+  return qs;
+}
+/* what the admin sees before opening; stays the same until something changes or he draws again */
+function nextQs(n){
+  var key=n+JSON.stringify([main.markets,main.couples,main.rules.mix,CODE]);
+  if(!ui.draw||ui.draw.key!==key) ui.draw={key:key,qs:drawQs(main,n)};
+  return ui.draw.qs;
+}
+function drawBox(n){
+  var mix=main.rules.mix|0; if(!mix||epPool(main,n).length<=mix) return "";
+  return '<div class="drawbox"><span class="sublabel">Diese Fragen kommen dran</span><ul class="plainlist">'+nextQs(n).map(function(q){ return '<li>'+h(q.title)+'</li>'; }).join("")+'</ul></div>';
 }
 function defaultMain(){
   var persons=[], couples=[];
@@ -1586,6 +1622,7 @@ function normalizeMain(raw){
   });
   if(raw.texts && typeof raw.texts==="object") Object.keys(raw.texts).slice(0,600).forEach(function(k){ var x=raw.texts[k]; if(typeof x==="string" && k.length<=400) d.texts[k]=x.slice(0,400); });
   if(raw.rules && typeof raw.rules.treuOn==="boolean") d.rules.treuOn=raw.rules.treuOn;
+  d.rules.mix=raw.rules?Math.max(0,Math.min(6,Math.floor(+raw.rules.mix)||0)):0; /* questions per episode, 0 = all of them */
   if(raw.payout && typeof raw.payout==="object") Object.keys(raw.payout).forEach(function(k){ var x=raw.payout[k]; if(typeof x==="number"&&isFinite(x)) d.payout[k]=Math.round(x); });
   var pe=raw.episodes&&raw.episodes["99"], pl=pe?pe.live:raw.pbox;
   d.pbox=(Array.isArray(pl)?pl:[]).filter(function(x){ return x&&x.state==="open"&&/^\d{1,2}$/.test(String(x.id)); }).slice(0,1).map(function(x){ return {id:String(x.id),state:"open"}; });
@@ -2068,7 +2105,7 @@ function dBuildMid(db,me){
   d.order.forEach(function(pid){ dBotSeason(db,pid); });
   d.phase="season"; d.slip="start"; d.sqs=buildQs(d,"season");
   [1,2].forEach(function(f){
-    var e=d.episodes[f]={status:"open",finale:false,qs:buildQs(d,"ep",f),res:{},tr:{untreu:[],done:false},custom:[],live:[]};
+    var e=d.episodes[f]={status:"open",finale:false,qs:drawQs(d,f),res:{},tr:{untreu:[],done:false},custom:[],live:[]};
     if(f===2) e.custom.push({id:"demo1",q:"Wer bekommt das Gruppendate?",opts:[{id:"o0",label:"Gloria"},{id:"o1",label:"Tara"},{id:"o2",label:"Carina"}],win:null});
     d.order.forEach(function(pid){ dBotSlip(db,pid,f); });
     d.blitz.push({id:String(f),q:BLITZ_PRESETS[f-1],opts:[{id:"ja",label:"Ja"},{id:"nein",label:"Nein"}],until:Date.now()-60000,at:Date.now()-120000,f:f,state:"done",win:[dPick(["ja","nein"])]});
@@ -2591,7 +2628,7 @@ function seasonNow(){
   if(f==null){
     var n=nextToOpen(), jp=jackpotFor(n), lab=epDate(n)+' auf RTL+'+(jp?' · Jackpot '+tl(jp):'');
     if(!adm) return nowCard({label:lab,title:"Als Nächstes: "+epName(n),hint:"Sobald der Admin die Folge öffnet, kannst du tippen."});
-    return nowCard({label:lab,title:epName(n)+" öffnen",hint:"Mach das, bevor ihr schaut. Dann können alle ihren Wettschein ausfüllen.",mid:n>=10?finSeg("fin-next",finNext(n)):"",btns:abtn("ep-open",epName(n)+" öffnen","big primary")});
+    return nowCard({label:lab,title:epName(n)+" öffnen",hint:"Mach das, bevor ihr schaut. Dann können alle ihren Wettschein ausfüllen.",mid:(n>=10?finSeg("fin-next",finNext(n)):"")+drawBox(n),btns:abtn("ep-open",epName(n)+" öffnen","big primary")+(drawBox(n)?abtn("draw","Andere Fragen ziehen",""):"")});
   }
   var e=ep(f), nm=epName(f)+(e.finale?" · Finale":""), jp2=jackpotFor(f);
   if(e.status==="open"){
@@ -2913,6 +2950,7 @@ function viewRules(){
     '<section class="card"><h3>So läuft eine Folge</h3><ol class="todo plain"><li><span class="td-n">1</span><div class="td-b"><b>Tippen</b><small>Vor der Folge setzt du bis zu '+tl(BT.epn)+' auf das, was passiert.</small></div></li><li><span class="td-n">2</span><div class="td-b"><b>Schauen</b><small>Auf der Wett-Tafel siehst du, wer worauf gesetzt hat. Dazu kommen Blitzwetten.</small></div></li><li><span class="td-n">3</span><div class="td-b"><b>Auflösung</b><small>Der Admin trägt die Antworten ein. Dann startet auf allen Handys die Show.</small></div></li></ol></section>'+
     '<section class="card"><h3>Der Pott</h3><p class="hint">Alle Einsätze einer Frage landen in einem Pott. Wer richtig liegt, teilt ihn sich. Wer mehr gesetzt hat, bekommt mehr.</p>'+potPic()+'</section>'+
     '<section class="card"><h3>Außerdem</h3>'+
+      (main.rules.mix?row("Fragen","Jede Folge kommen "+main.rules.mix+" dran, gezogen aus einem größeren Topf."):"")+
       row("Jackpot","Liegt niemand richtig, wandert der Pott in die nächste Folge.")+
       (main.rules.treuOn?row("Treue-Tipp","Gratis. Richtig getippt bringt "+tl(BT.treu)+". Nicht zweimal hintereinander dieselbe Person."):"")+
       row("⚡ Blitzwette",(BT.bzn?"Während der Folge kann jede*r "+(BT.bzn>1?"bis zu "+BT.bzn:"eine")+" rausschicken.":"Schickt der Admin raus.")+" Ihr habt nur kurz Zeit und setzt bis zu "+tl(BT.blitz)+". Liegt niemand richtig, gibt es den Einsatz zurück.")+
@@ -2957,7 +2995,7 @@ function mkFromDraft(d){
     var keep=old.filter(function(o){ return o.label===l && !used[o.id]; })[0], id=keep?keep.id:null;
     if(!id){ var n=0; while(old.some(function(o){ return o.id==="o"+n; }) || opts.some(function(o){ return o.id==="o"+n; })) n++; id="o"+n; }
     used[id]=1; opts.push({id:id,label:l.slice(0,40)}); });
-  return normMarket({id:d.id,scope:d.scope,on:d.on,q:d.q,hint:d.hint,type:d.type,opts:opts,none:d.none,multi:d.multi,jackpot:d.jackpot,perCouple:d.perCouple});
+  return normMarket({id:d.id,scope:d.scope,on:d.on,q:d.q,hint:d.hint,type:d.type,opts:opts,none:d.none,multi:d.multi,jackpot:d.jackpot,perCouple:d.perCouple,grp:d.grp});
 }
 function mkPreview(d){
   var m=d.type==="custom"?mkFromDraft(d):normMarket({id:"preview",scope:d.scope,q:d.q,hint:d.hint,type:d.type,opts:[],none:d.none,multi:d.multi,jackpot:d.jackpot,perCouple:d.perCouple});
@@ -2985,8 +3023,9 @@ function mkEditor(){
 }
 function builderCard(){
   var out='<section class="card"><h3>Wetten-Baukasten</h3><p class="hint">Bau Wetten aus Frage und Antworten zusammen. Änderungen an Folgen-Wetten gelten ab der nächsten Folge, die du öffnest. Langzeitwetten kannst du ändern, bis jemand darauf gesetzt hat.</p>';
-  [["ep","Jede Folge"],["season","Langzeitwetten"]].forEach(function(g){
+  [["ep","Fragen für die Folgen"],["season","Langzeitwetten"]].forEach(function(g){
     var list=main.markets.filter(function(m){ return m.scope===g[0]; });
+    if(g[0]==="ep") out+='<div class="grp"><span class="sublabel">Fragen pro Folge</span><div class="seg mixseg" role="group" aria-label="Fragen pro Folge">'+[[2,"2"],[3,"3"],[4,"4"],[0,"Alle"]].map(function(o){ return '<button data-act="mix-set" data-v="'+o[0]+'" aria-pressed="'+(main.rules.mix===o[0])+'">'+o[1]+'</button>'; }).join("")+'</div><p class="hint">'+(main.rules.mix?"Die App zieht sie aus allen eingeschalteten Fragen. Was in der letzten Folge dran war, setzt aus, solange genug andere da sind.":"Alle eingeschalteten Fragen kommen in jeder Folge dran.")+'</p></div>';
     out+='<span class="sublabel">'+g[1]+'</span>'+(list.length?list.map(function(m,i){
       if(ui.mk&&!ui.mk.isNew&&ui.mk.id===m.id) return mkEditor();
       var fixed=m.scope==="season"&&slipState()==="closed";
@@ -4210,7 +4249,7 @@ function hudDemoStart(){
   var old=lsGet(LS+":huddemo"); if(old) dropCodeKeys(old); DEMO_BOTS=DEMO_BOTS.slice(0,3);
   var code=DEMO_PRE+makeCode(16), me="pbotmia0004", d=defaultMain(), t0=Date.now()-60000, db={code:code,data:wire(d),version:1,players:{},entries:{},seq:0,skip:{},nextBot:0};
   [[me,"Mia"]].concat(DEMO_BOTS).forEach(function(b,i){ db.players[b[0]]={s:dNorm(dSecret()),admin:!i}; dPut(db,b[0],"profile",{name:b[1],joined:t0+1000*i}); }); dBuildMid(db,me);
-  d=db.data; d.blitz.forEach(function(b){ b.state="done"; }); d.episodes[3]={status:"open",finale:false,qs:buildQs(d,"ep",3),res:{},tr:{untreu:[],done:false},custom:[],live:[]}; DEMO_BOTS=DEMO_BOTS.concat([[me,"Mia"]]); db.ask={3:1};
+  d=db.data; d.blitz.forEach(function(b){ b.state="done"; }); d.episodes[3]={status:"open",finale:false,qs:drawQs(d,3),res:{},tr:{untreu:[],done:false},custom:[],live:[]}; DEMO_BOTS=DEMO_BOTS.concat([[me,"Mia"]]); db.ask={3:1};
   lsSet(LS+":huddemo",code); lsSet(LS+":hudshown:"+code,'{"2":"*"}'); DDB=db; dSave(); HDD={n:0,next:0}; ui.shownFor=null; ui.gSkip=null; ui.lastLead=undefined; net.loaded=false; HD.seen=null; HD.ls=null; HD.lt=null; HD.q=[]; HD.cur=null; HD.was={}; HD.cl=null; HD.min={}; HD.pg=0; HD.val={}; net.pulling=false; setCode(code); pull(); render();
 }
 function hudDb(fn2){ var db=dLoad(CODE); if(!db) return; var m=normalizeMain(JSON.parse(JSON.stringify(db.data))); if(fn2(m,db)===false) return; db.data=wire(m); db.version++; dSave(); net.pulling=false; pull(); }
@@ -4698,9 +4737,11 @@ document.addEventListener("click",function(evt){
       ui.confirm=null; ui.key=""; commitMain(); goTop(); return;
 
     /* episodes (admin) */
+    case "draw": if(!isAdmin()||curEp()!=null) return; var dw=ui.draw&&ui.draw.qs.map(function(q){ return q.id; }).join(); for(var di=0;di<12;di++){ ui.draw=null; if(nextQs(nextToOpen()).map(function(q){ return q.id; }).join()!==dw) break; } render(); return;
+    case "mix-set": if(!isAdmin()) return; main.rules.mix=Math.max(0,Math.min(6,+v||0)); commitMain(); return;
     case "ep-open":
       if(!isAdmin()||curEp()!=null) return;
-      var n=nextToOpen(); main.episodes[n]={status:"open",finale:finNext(n),qs:buildQs(main,"ep",n),res:{},tr:{untreu:[],done:false},custom:[],live:[]}; ui.finNext=null; ui.cqForm=false; applyCap(); ui.key=""; commitMain(); goTop(); return;
+      var n=nextToOpen(); main.episodes[n]={status:"open",finale:finNext(n),qs:nextQs(n),res:{},tr:{untreu:[],done:false},custom:[],live:[]}; ui.finNext=null; ui.draw=null; ui.cqForm=false; applyCap(); ui.key=""; commitMain(); goTop(); return;
     case "ep-live": ui.confirm="ep-live"; render(); return;
     case "ep-live-yes": if(!isAdmin()||!e||e.status!=="open") return; ui.confirm=null; e.status="live"; if(!main.sqs&&f!==main.start) main.sqs=buildQs(main,"season"); ui.screen="home"; ui.key=""; commitMain(); goTop(); return;
     case "fin-set": if(!isAdmin()||!e) return; e.finale=(v==="1"); if(!e.finale){ main.couples.forEach(function(c){ c.final=null; }); main.sres={}; } applyCap(); commitMain(); return;
@@ -4757,7 +4798,7 @@ document.addEventListener("click",function(evt){
       if(!dm.q.trim()){ ui.err="Bitte eine Frage eintragen."; render(); return; }
       var nm;
       if(prev && mkLocked(prev)){ nm=JSON.parse(JSON.stringify(prev)); nm.q=dm.q.trim().slice(0,100); nm.hint=dm.hint.trim().slice(0,140); }
-      else { nm=mkFromDraft({id:dm.id,scope:dm.scope,on:dm.on!==false,q:dm.q.trim(),hint:dm.hint.trim(),type:dm.type,opts:prev?prev.opts:[],optsText:dm.optsText,none:dm.none,multi:dm.multi,jackpot:dm.jackpot,perCouple:dm.perCouple});
+      else { nm=mkFromDraft({id:dm.id,scope:dm.scope,on:dm.on!==false,q:dm.q.trim(),hint:dm.hint.trim(),type:dm.type,opts:prev?prev.opts:[],optsText:dm.optsText,none:dm.none,multi:dm.multi,jackpot:dm.jackpot,perCouple:dm.perCouple,grp:dm.grp});
         if(!nm){ ui.err="Eigene Antworten: Bitte mindestens zwei verschiedene Antworten eintragen, eine pro Zeile."; render(); return; } }
       if(nm.jackpot) main.markets.forEach(function(m){ if(m.id!==nm.id) m.jackpot=false; });
       if(prev) main.markets=main.markets.map(function(m){ return m.id===nm.id?nm:m; }); else main.markets.push(nm);
