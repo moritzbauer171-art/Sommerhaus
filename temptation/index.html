@@ -1435,6 +1435,8 @@ html.hud .shw.gm{background:radial-gradient(90vmax 60vmax at 50% -12%,#7A2F9B 0%
 .ap-sw{width:44px;height:26px;border-radius:13px;background:#30B455;position:relative;flex:0 0 auto}.ap-sw::after{content:"";position:absolute;right:2px;top:2px;width:22px;height:22px;border-radius:50%;background:#fff}
 .td-b .bigcode{font-size:clamp(24px,7.4vw,34px)}
 @media (max-width:359px){.ap-dh>b:first-child{display:none}.ap-dh{justify-content:flex-end}.ap-r{gap:9px;padding:10px}}
+.grp .slipat{grid-template-columns:repeat(2,minmax(0,1fr))}.slipat button[aria-pressed="true"]{background:var(--goldgrad);color:#2B1305}
+.h-sl{color:#FFD98A!important;font-weight:700}
 </style>
 <div class="night-bg" aria-hidden="true"></div>
 <canvas class="night" id="palms" aria-hidden="true"></canvas>
@@ -1520,7 +1522,7 @@ function normSnap(qs){
   });
 }
 function buildQs(d,scope,f){
-  var cs=(d.couples||[]).filter(function(c){ return scope==="season"||c.outIn==null||c.outIn>=f; });
+  var cs=(d.couples||[]).filter(function(c){ return (scope==="season"&&!(d.slip==="ep1"&&d.start&&d.phase!=="join"))||c.outIn==null||(scope==="season"?c.outIn>d.start:c.outIn>=f); }); /* a slip filled in after the first episode leaves out couples that are already gone */
   var pp=function(c){ return [c.a,c.b].map(function(id){ return (d.persons||[]).filter(function(p){ return p.id===id; })[0]; }).filter(function(p){ return p; }); };
   var out=[], jack=false;
   (d.markets||[]).forEach(function(m){
@@ -1545,7 +1547,7 @@ function defaultMain(){
     [c[2],c[3]].forEach(function(p){ persons.push({id:p[0],name:p[1],full:p[2],kind:"v",sub:"Vergeben · "+c[1],couple:c[0],inFrom:1,outIn:null,outType:null,custom:false}); });
   });
   TEMPTERS.forEach(function(t){ persons.push({id:"t-"+slug(t[0]),name:t[0],full:t[0],kind:"t",sub:(t[2]==="m"?"Verführer · ":"Verführerin · ")+t[1],couple:null,inFrom:1,outIn:null,outType:null,custom:false}); });
-  return {v:5,app:APP,phase:"join",start:null,order:[],persons:persons,couples:couples,episodes:{},rules:defaultRules(),markets:defaultMarkets(),sqs:null,texts:{},blitz:[],lots:[],payout:{},sres:{},removed:[],pbox:[{id:"1",state:"open"}],games:[],updated:0};
+  return {v:5,app:APP,phase:"join",start:null,order:[],persons:persons,couples:couples,episodes:{},rules:defaultRules(),markets:defaultMarkets(),slip:"ep1",sqs:null,texts:{},blitz:[],lots:[],payout:{},sres:{},removed:[],pbox:[{id:"1",state:"open"}],games:[],updated:0};
 }
 function normalizeMain(raw){
   if(!raw || raw.app!==APP || !Array.isArray(raw.persons)) return null;
@@ -1577,7 +1579,7 @@ function normalizeMain(raw){
   if(raw.sres && typeof raw.sres==="object") Object.keys(raw.sres).forEach(function(k){ var x=raw.sres[k]; if(typeof x==="string") d.sres[k]=[x]; else if(Array.isArray(x)&&x.length) d.sres[k]=x.map(String).slice(0,20); });
   d.couples.forEach(function(c){ if(c.final && !d.sres["paar:"+c.id]) d.sres["paar:"+c.id]=[c.final]; });
   if(Array.isArray(raw.markets)) d.markets=raw.markets.map(normMarket).filter(function(m){ return m; }).slice(0,30);
-  d.sqs=normSnap(raw.sqs);
+  d.sqs=normSnap(raw.sqs); d.slip=raw.slip==="ep1"?"ep1":"start";
   if(Array.isArray(raw.blitz)) d.blitz=raw.blitz.filter(function(b){ return b&&b.id&&Array.isArray(b.opts); }).slice(-200).map(function(b){
     return {id:String(b.id).replace(/[^0-9]/g,"").slice(0,4)||"0",q:String(b.q||"").slice(0,100),opts:b.opts.filter(function(o){ return o&&o.id; }).slice(0,14).map(function(o){ return {id:String(o.id).slice(0,30),label:String(o.label||"").slice(0,40)}; }),
       until:typeof b.until==="number"&&isFinite(b.until)?b.until:null,at:typeof b.at==="number"?b.at:0,f:b.f>=1?b.f|0:null,by:typeof b.by==="string"?b.by.slice(0,40):null,src:typeof b.src==="string"?b.src.slice(0,60):null,state:["open","closed","done"].indexOf(b.state)>=0?b.state:"closed",win:Array.isArray(b.win)&&b.win.length?b.win.map(String):null};
@@ -1961,10 +1963,11 @@ function dBots(db){
       act(); return; }
   }
   if(d.phase==="join"){
-    var bs=bots.filter(function(b){ return !dEnt(db,b,"season"); })[0];
+    var bs=slipStateOf(d)==="open"&&bots.filter(function(b){ return !dEnt(db,b,"season"); })[0];
     if(bs){ dBotSeason(db,bs); act(); } return;
   }
   if(d.phase!=="season") return;
+  if(slipStateOf(d)==="open"){ var bl=bots.filter(function(b){ return !dEnt(db,b,"season"); })[0]; if(bl){ dBotSeason(db,bl); act(); return; } }
   Object.keys(d.episodes).forEach(function(f){
     if(acted) return; var e=d.episodes[f];
     if(e.status==="open"){ var bb=bots.filter(function(b){ return !dEnt(db,b,"bet:"+f); })[0]; if(bb){ dBotSlip(db,bb,+f); act(); } }
@@ -1981,7 +1984,7 @@ function dSaveEntry(db,b){
   var sp=k.split(":"), f=sp[1], tot;
   if(sp[0]==="bet"){ if(!d.episodes[f]||d.episodes[f].status!=="open") return false; tot=dTotal(data.stakes); }
   else if(sp[0]==="live"){ if(!dLiveOpen(d,f,sp[2])) return false; tot=dTotal(data.stake); }
-  else if(k==="season"){ if(d.phase!=="join") return false; tot=dTotal(data.stakes); if(tot>dBud(d,"season",30)) return false; }
+  else if(k==="season"){ if(slipStateOf(d)!=="open") return false; tot=dTotal(data.stakes); if(tot>dBud(d,"season",30)) return false; }
   else if(sp[0]==="blitz"){ if(!dBlitzOpen(d,sp[1],3000)) return false; tot=dTotal(data.stake); if(tot>dBud(d,"blitz",10)) return false; }
   if(dIsBet(k)){
     if(tot<0) return false;
@@ -2063,7 +2066,7 @@ function demoRpc(fn,b){
 function dBuildMid(db,me){
   var d=db.data; d.order=dShuffle([me].concat(DEMO_BOTS.map(function(b){ return b[0]; }))); d.start=1;
   d.order.forEach(function(pid){ dBotSeason(db,pid); });
-  d.phase="season"; d.sqs=buildQs(d,"season");
+  d.phase="season"; d.slip="start"; d.sqs=buildQs(d,"season");
   [1,2].forEach(function(f){
     var e=d.episodes[f]={status:"open",finale:false,qs:buildQs(d,"ep",f),res:{},tr:{untreu:[],done:false},custom:[],live:[]};
     if(f===2) e.custom.push({id:"demo1",q:"Wer bekommt das Gruppendate?",opts:[{id:"o0",label:"Gloria"},{id:"o1",label:"Tara"},{id:"o2",label:"Carina"}],win:null});
@@ -2106,7 +2109,7 @@ function demoBar(){ return '<div class="demobar" role="note"><span><b>Demo</b> N
 function viewDemo(){
   enter("demo");
   return flowHead("home","Demo")+'<h2 class="q">Demo ausprobieren</h2><p class="hint">Spiel die Liga mit drei ausgedachten Mitspieler*innen durch. Paula, Kenan und Lotte setzen und wetten von selbst, du bist Admin. Alles bleibt auf diesem Handy'+(CODE&&!isDemo()?', deine echte Liga bleibt unberührt':'')+'.</p>'+
-    '<section class="card"><h3>Von vorn</h3><p class="hint">Du gibst deine Langzeitwetten ab, startest die Saison und öffnest die erste Folge.</p><div class="actions"><button class="btn big primary" data-act="demo-go" data-v="fresh">Demo von vorn</button></div></section>'+
+    '<section class="card"><h3>Von vorn</h3><p class="hint">Du startest die Saison und öffnest die erste Folge. Danach füllst du den Langzeitschein aus.</p><div class="actions"><button class="btn big primary" data-act="demo-go" data-v="fresh">Demo von vorn</button></div></section>'+
     '<section class="card"><h3>Mitten in der Staffel</h3><p class="hint">Zwei Folgen sind schon gespielt. Du siehst Tabelle und Quittungen und öffnest Folge 3.</p><div class="actions"><button class="btn big" data-act="demo-go" data-v="mid">Mitten einsteigen</button></div></section>'+
     '<section class="card"><h3>HUD fürs iPad</h3><p class="hint">Der zweite Bildschirm neben dem Fernseher. Vier ausgedachte Leute spielen eine Folge von selbst.</p><div class="actions"><button class="btn big" data-act="hud-open" data-v="demo">HUD-Demo starten</button></div></section>';
 }
@@ -2464,7 +2467,7 @@ function lateCard(){
   var out='<section class="card"><h3>Nachzügler</h3>';
   if(n>=MAX_PLAYERS) out+='<p class="hint">Die Liga ist mit '+MAX_PLAYERS+' Leuten voll.</p>';
   else if(main.late) out+='<p><b>Die Anmeldung ist offen.</b></p><p class="hint">'+n+' von '+MAX_PLAYERS+' sind dabei. Wer den Link öffnet, kann jetzt einen Namen eingeben. Nach einem Tag schließt sie von selbst.</p><div class="actions"><button class="btn big" data-act="late-off">Anmeldung schließen</button></div>';
-  else out+='<p class="hint">Die Saison läuft, deshalb ist die Anmeldung zu. Du kannst sie noch einmal öffnen. Neue starten mit '+tl(main.rules.bets.start)+' und wetten ab der nächsten offenen Folge mit, nur nicht mehr bei den Langzeitwetten.</p><div class="actions"><button class="btn big primary" data-act="late-on">Anmeldung öffnen</button></div>';
+  else out+='<p class="hint">Die Saison läuft, deshalb ist die Anmeldung zu. Du kannst sie noch einmal öffnen. Neue starten mit '+tl(main.rules.bets.start)+' und wetten ab der nächsten offenen Folge mit'+(slipState()==="closed"?", nur nicht mehr bei den Langzeitwetten":"")+'.</p><div class="actions"><button class="btn big primary" data-act="late-on">Anmeldung öffnen</button></div>';
   if(nw.length) out+='<div>'+nw.map(function(p){ return '<div class="admrow"><span class="nm">'+pname(p)+'</span><span class="hint">neu</span>'+(ui.confirm==="rm-"+p?'<button class="btn sm danger" data-act="rm-yes" data-v="'+h(p)+'">Wirklich?</button>':'<button class="btn sm" data-act="rm-ask" data-v="'+h(p)+'">Entfernen</button>')+'</div>'; }).join("")+'</div>';
   return out+'</section>';
 }
@@ -2499,6 +2502,7 @@ function viewHome(){
   if(main.phase==="join") out+=joinCards();
   else if(main.phase==="done") out+=championCard();
   else {
+    out+=slipCard();
     var urgent=(main.blitz||[]).some(function(b){ return blitzOpen(b)||(isAdmin()&&b.state!=="done"); }), bc=blitzCard();
     out+=(urgent?bc:"")+seasonNow()+(f!=null?gameCard(f):"")+ticker(tickerItems(f))+(urgent?"":bc);
     if(e&&e.status!=="open") out+=tafelCard(f);
@@ -2519,6 +2523,19 @@ function viewHome(){
     '<button class="link" data-act="go" data-v="demo"><span>'+(isDemo()?"Demo neu starten":"Demo ausprobieren")+'</span><span>›</span></button></section>';
   return out;
 }
+function slipStateOf(d){
+  var ph=d.ph||d.phase, es=d.episodes||{}, a=es[d.start]; if(d.slip!=="ep1") return ph==="join"?"open":"closed";
+  if(ph==="join") return "before"; if(ph!=="season"||Object.keys(es).some(function(k){ return +k>d.start&&+k<=40&&es[k].status!=="open"; })) return "closed";
+  return a&&a.status==="done"?"open":"before";
+}
+function slipState(){ return slipStateOf(main); }
+function slipFrom(){ return main.slip==="ep1"&&main.start?main.start+1:null; }
+function slipCard(){
+  if(main.phase!=="season"||main.slip!=="ep1"||slipState()!=="open"||joined().indexOf(ME)<0) return "";
+  var done=seasonDone(), miss=players().filter(function(p){ return done.indexOf(p)<0; }), n=slipFrom();
+  if(done.indexOf(ME)<0) return nowCard({label:epName(n-1)+" ist vorbei",title:"Füll deinen Langzeitschein aus",hint:"Wette darauf, wie es ab "+epName(n)+" weitergeht. Das geht, bis "+epName(n)+" startet.",mid:doneChips(done),btns:abtn("go","Langzeitschein ausfüllen","big primary","season")});
+  return '<section class="card"><h3>Dein Langzeitschein ist drin ✓</h3><p class="hint">'+(miss.length?"Es fehlt noch: "+names(miss)+". ":"Alle haben abgegeben. ")+'Ändern geht, bis '+epName(n)+' startet.</p><div class="actions">'+abtn("go","Langzeitschein ändern","","season")+'</div></section>';
+}
 function mySeasonStakes(){ return (E[ME]&&E[ME].season&&E[ME].season.stakes)||{}; }
 function seasonDone(){ return players().filter(function(pid){ var se=E[pid]&&E[pid].season; return !!se && (se.hidden || sumStakes(se.stakes)>0); }); }
 var LATE_IDS=["abbruch","erste","traene"];
@@ -2528,35 +2545,39 @@ function lateMarkets(){
 }
 function joinCards(){
   var np=players().length, mine=sumStakes(mySeasonStakes())>0, done=seasonDone(), out="", late=lateMarkets();
+  var aft=main.slip==="ep1";
   if(!isAdmin()){
-    out+=mine?nowCard({label:"Du bist dabei",title:"Alles erledigt ✓",hint:"Sobald alle so weit sind, startet der Admin die Saison.",btns:abtn("go","Langzeitwetten ändern","","season")})
+    out+=aft?nowCard({label:"Du bist dabei",title:"Alles erledigt ✓",hint:"Sobald alle da sind, startet der Admin die Saison. Den Langzeitschein füllt ihr nach eurer ersten Folge aus."}):mine?nowCard({label:"Du bist dabei",title:"Alles erledigt ✓",hint:"Sobald alle so weit sind, startet der Admin die Saison.",btns:abtn("go","Langzeitwetten ändern","","season")})
       :nowCard({label:"Jetzt dran",title:"Gib deine Langzeitwetten ab",hint:"Sie gelten für die ganze Staffel und gehen nur vor dem Start.",btns:abtn("go","Langzeitwetten ausfüllen","big primary","season")});
   } else {
     if(!ui.dset) ui.dset={start:main.start||tvNext()};
-    var cur=np<2?0:(!mine?1:2), miss=players().filter(function(p){ return done.indexOf(p)<0; });
-    var li=function(i,ok,title,sub,body){ return '<li class="'+(ok?"ok":(i===cur?"on":""))+'"><span class="td-n" aria-hidden="true">'+(ok?"✓":i+1)+'</span><div class="td-b"><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+(body||'')+'</div></li>'; };
-    out+='<section class="card now"><span class="label">Jetzt dran</span><h2 class="bigtitle">In 3 Schritten zum Start</h2><ol class="todo">'+
+    var cur=np<2?0:(!mine&&!aft?1:2), miss=players().filter(function(p){ return done.indexOf(p)<0; });
+    var li=function(i,ok,title,sub,body){ return '<li class="'+(ok?"ok":(i===cur?"on":""))+'"><span class="td-n" aria-hidden="true">'+(ok?"✓":aft&&i?i:i+1)+'</span><div class="td-b"><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+(body||'')+'</div></li>'; };
+    out+='<section class="card now"><span class="label">Jetzt dran</span><h2 class="bigtitle">In '+(aft?2:3)+' Schritten zum Start</h2><ol class="todo">'+
       li(0,np>=2,"Freund*innen einladen",np+" von "+MAX_PLAYERS+" sind dabei",abtn("go","Link teilen",cur===0?"primary":"sm","share"))+
-      li(1,mine,"Langzeitwetten abgeben",mine?"Dein Schein ist drin":"Sie gelten für die ganze Staffel",abtn("go",mine?"Ändern":"Ausfüllen",cur===1?"primary":"sm","season"))+
-      li(2,false,"Saison starten",np<2?"Geht ab 2 Leuten":(miss.length?"Langzeitwetten fehlen noch von "+names(miss,"dir"):"Alle haben getippt"),
+      (aft?"":li(1,mine,"Langzeitwetten abgeben",mine?"Dein Schein ist drin":"Sie gelten für die ganze Staffel",abtn("go",mine?"Ändern":"Ausfüllen",cur===1?"primary":"sm","season")))+
+      li(2,false,"Saison starten",np<2?"Geht ab 2 Leuten":aft?"":(miss.length?"Langzeitwetten fehlen noch von "+names(miss,"dir"):"Alle haben getippt"),
         np<2?"":'<div class="num-in"><span>Ihr spielt ab '+epDate(ui.dset.start)+'</span>'+plainStepper("set-start",ui.dset.start,epName(ui.dset.start))+'</div>'+
-        (ui.confirm==="season-start"?'<p class="hint">Danach kann niemand mehr einsteigen, und die Langzeitwetten sind fest.</p><div class="actions"><button class="btn big primary" data-act="season-start-yes">Ja, Saison starten</button><button class="btn" data-act="cancel">Abbrechen</button></div>':abtn("season-start","Saison starten …",cur===2?"primary":"")))+
+        '<div class="grp"><span class="sublabel">Langzeitwetten ausfüllen</span><div class="seg seg2 slipat" role="group" aria-label="Langzeitwetten ausfüllen"><button data-act="slip-at" data-v="ep1" aria-pressed="'+aft+'">Nach '+epName(ui.dset.start)+'</button><button data-act="slip-at" data-v="start" aria-pressed="'+(!aft)+'">Vor dem Start</button></div></div>'+
+        (aft&&ui.confirm==="season-start"&&ui.dset.start>=FINALE_EP?'<p class="hint"><b>'+epName(ui.dset.start)+' ist das Finale.</b> Danach ist es für Langzeitwetten zu spät.</p><div class="actions"><button class="btn big primary" data-act="slip-at" data-v="start">Vor dem Start ausfüllen</button><button class="btn" data-act="season-start-yes">Ohne Langzeitwetten starten</button><button class="btn" data-act="cancel">Abbrechen</button></div>':
+        ui.confirm==="season-start"?'<p class="hint">Danach kann niemand mehr einsteigen'+(aft?". Den Langzeitschein füllt ihr nach "+epName(ui.dset.start)+" aus.":", und die Langzeitwetten sind fest.")+'</p><div class="actions"><button class="btn big primary" data-act="season-start-yes">Ja, Saison starten</button><button class="btn" data-act="cancel">Abbrechen</button></div>':abtn("season-start","Saison starten …",cur===2?"primary":"")))+
       '</ol></section>';
     if(late.length) out+='<section class="card"><h3>Ihr steigt erst bei Folge '+ui.dset.start+' ein</h3><p class="hint">'+(late.length>1?"Diese Langzeitwetten könnten":"Diese Langzeitwette könnte")+' dann schon entschieden sein:</p><ul class="plainlist">'+late.map(function(m){ return '<li>'+h(m.q)+'</li>'; }).join("")+'</ul><div class="actions">'+abtn("late-drop",late.length>2?"Alle weglassen":late.length>1?"Beide weglassen":"Weglassen","primary")+abtn("late-keep","Trotzdem behalten","")+'</div></section>';
   }
-  return out+'<section class="card"><h3>Dabei ('+np+' von '+MAX_PLAYERS+')</h3>'+doneChips(done)+'<p class="hint">Der Haken heißt: Langzeitwetten abgegeben.</p>'+(photoOf(ME)?"":'<div class="actions">'+abtn("go","Mein Profilfoto hinzufügen","","profile")+'</div>')+'</section>';
+  return out+'<section class="card"><h3>Dabei ('+np+' von '+MAX_PLAYERS+')</h3>'+(aft?'<div class="donelist">'+joined().map(function(pid){ return chip(pid,pid===ME?"(du)":""); }).join("")+'</div>':doneChips(done)+'<p class="hint">Der Haken heißt: Langzeitwetten abgegeben.</p>')+(photoOf(ME)?"":'<div class="actions">'+abtn("go","Mein Profilfoto hinzufügen","","profile")+'</div>')+'</section>';
 }
 function viewSeason(){
   var my=mySeasonStakes();
   enter("season",function(){ ui.stips=JSON.parse(JSON.stringify(my)); });
   var sq=seasonQuestions(), pots=(net.pots&&net.pots.season)||{}, B=seasonBudget();
-  if(main.phase!=="join"){
+  if(slipState()==="before") return flowHead("home","Langzeitwetten")+'<h2 class="q">Den Schein gibt es nach '+(main.start?epName(main.start):"der ersten Folge")+'</h2><p class="hint">Schaut euch erst die Leute an. Danach wettet ihr mit bis zu '+tl(main.rules.bets.season)+' darauf, wie die Staffel weitergeht:</p><section class="card"><ul class="plainlist">'+main.markets.filter(function(m){ return m.on&&m.scope==="season"; }).map(function(m){ return '<li>'+h(m.perCouple?"Pro Paar: "+m.q:m.q)+'</li>'; }).join("")+'</ul></section>';
+  if(slipState()!=="open"){
     var rows=selections(sq,my).map(function(x){ return '<div class="res-q"><span><b>'+h(x.q.title)+'</b><small>'+h(x.o.label)+'</small></span><span class="num">'+tl(x.n)+'</span></div>'; }).join("");
     return flowHead("home","Langzeitwetten")+'<h2 class="q">Deine Langzeitwetten</h2><p class="hint">Sie sind fest und werden nach dem Finale ausgezahlt. Erst dann siehst du auch die der anderen.</p><section class="card">'+(rows||'<p class="hint">Du hast keine Langzeitwetten abgegeben.</p>')+'</section>';
   }
   if(!ui.stips) ui.stips={};
   var left=B-sumStakes(ui.stips), dirty=JSON.stringify(ui.stips)!==JSON.stringify(my), has=sumStakes(my)>0; ui.leftNow=left;
-  var out=flowHead("home","Langzeitwetten")+'<h2 class="q">Wetten auf die ganze Staffel</h2><p class="hint">Du musst nicht überall tippen. Ausgezahlt wird nach dem Finale.</p>'+stepRow(left);
+  var out=flowHead("home","Langzeitwetten")+'<h2 class="q">Wetten auf die ganze Staffel</h2><p class="hint">Du musst nicht überall tippen. '+(slipFrom()?"<b>Es zählt, was ab "+epName(slipFrom())+" passiert.</b> ":"")+'Ausgezahlt wird nach dem Finale.</p>'+stepRow(left);
   sq.forEach(function(q){ out+=marketCard("season",q,ui.stips,oddsFor("season",q.id),pots[q.id]|0,q.hint?h(q.hint):""); });
   var cfg={scope:"season",title:"Langzeitschein",sub:"Temptation Island VIP, Staffel 7",qs:sq,map:ui.stips,left:left,max:main.rules.bets.season,no:ticketNo(null),saveAct:"season-save",
     stampOn:has&&!dirty,disabled:!dirty||!sumStakes(ui.stips)||left<0,short:left<0?"Zu viel":(dirty?"Abgeben":(has?"Abgegeben ✓":"Abgeben")),
@@ -2575,7 +2596,7 @@ function seasonNow(){
   var e=ep(f), nm=epName(f)+(e.finale?" · Finale":""), jp2=jackpotFor(f);
   if(e.status==="open"){
     var has=function(pid){ return !!(E[pid]&&E[pid].bets[f]); }, done=players().filter(has), miss=players().filter(function(p){ return !has(p); }), mb=has(ME);
-    var close=ui.confirm==="ep-live"?'<p class="hint"><b>Wetten schließen?</b> '+(miss.length?"Ohne Schein: "+names(miss,"du")+". ":"")+'Danach kann niemand mehr etwas ändern.</p><button class="btn big primary" data-act="ep-live-yes">Ja, Folge starten</button><button class="btn" data-act="cancel">Abbrechen</button>':'';
+    var close=ui.confirm==="ep-live"?'<p class="hint"><b>Wetten schließen?</b> '+(miss.length?"Ohne Schein: "+names(miss,"du")+". ":"")+(main.slip==="ep1"&&slipState()==="open"?"Damit schließen auch die Langzeitwetten. "+(seasonDone().length<players().length?"Dort fehlt noch: "+names(players().filter(function(p){ return seasonDone().indexOf(p)<0; }),"du")+". ":""):"")+'Danach kann niemand mehr etwas ändern.</p><button class="btn big primary" data-act="ep-live-yes">Ja, Folge starten</button><button class="btn" data-act="cancel">Abbrechen</button>':'';
     return nowCard({ph:0,label:nm+", "+epDate(f)+(jp2?' · Jackpot '+tl(jp2):''),title:mb?"Dein Schein ist drin ✓":"Füll deinen Wettschein aus",
       hint:(e.finale?"Heute kannst du bis zu <b>"+tl(main.rules.bets.ep)+"</b> setzen. ":"")+(mb?(miss.length?"Es fehlt noch: "+names(miss)+".":(adm?(canSpin(f)?"Alle haben abgegeben. Dreht zusammen das Rad, es wählt euer Minispiel.":"Alle haben abgegeben. Ihr könnt loslegen."):"Alle haben abgegeben. Gleich geht es los.")):"Das geht, bis die Folge startet."),
       mid:doneChips(done),
@@ -2813,7 +2834,7 @@ function viewBoard(){
       '<div class="tiles ask"><button class="tile'+(!e.finale?" on":"")+'" data-act="fin-set" data-v="0" aria-pressed="'+(!e.finale)+'"><span class="tl-l">Nein</span></button><button class="tile'+(e.finale?" on":"")+'" data-act="fin-set" data-v="1" aria-pressed="'+e.finale+'"><span class="tl-l">Ja, das Finale</span></button></div>'+nextBtn(true);
   } else if(st.k==="season"){
     var sq=st.q, sw=seasonWinner(sq)||[];
-    out+='<span class="label">'+wl+' · Langzeitwette</span><h2 class="q">'+h(sq.title)+'</h2><p class="hint">'+(sq.hint?h(sq.hint)+'. ':'')+coinTxt(potOf("season",sq.id))+' im Pott.</p>'+big("sres-set",sq.id,sq.opts,sw,sq.multi)+nextBtn(sw.length>0);
+    out+='<span class="label">'+wl+' · Langzeitwette</span><h2 class="q">'+h(sq.title)+'</h2><p class="hint">'+(sq.hint?h(sq.hint.replace(/\.$/,""))+'. ':'')+(slipFrom()?"Es zählt, was ab "+epName(slipFrom())+" passiert ist. ":"")+coinTxt(potOf("season",sq.id))+' im Pott.</p>'+big("sres-set",sq.id,sq.opts,sw,sq.multi)+nextBtn(sw.length>0);
   } else {
     var left=openAnswers(f);
     out+='<h2 class="q">Bereit für die Show?</h2><p class="hint">'+(left?"Es "+(left>1?"sind noch "+left+" Fragen":"ist noch eine Frage")+" offen. Geh zurück und beantworte sie.":"Bisher weiß niemand, wer gewonnen hat. Mit dem Start läuft die Auflösung auf allen Handys.")+'</p>';
@@ -2861,7 +2882,7 @@ function viewRules(){
       row("⚡ Blitzwette",(BT.bzn?"Während der Folge kann jede*r "+(BT.bzn>1?"bis zu "+BT.bzn:"eine")+" rausschicken.":"Schickt der Admin raus.")+" Ihr habt nur kurz Zeit und setzt bis zu "+tl(BT.blitz)+". Liegt niemand richtig, gibt es den Einsatz zurück.")+
       row("🎡 Minispiel","Vor der Folge dreht der Admin das Rad. Es wählt eins von drei Spielen, und alle spielen gleichzeitig. Mitmachen kostet "+tl(BT.game)+" und ist freiwillig. Was niemand gewinnt, geht in den Jackpot der Folge.")+
       row("🎟️ Rubbellos","Verteilt der Admin, wann er will. Drei gleiche Beträge gewinnen bis zu "+tl(LOTP[0][0])+", etwa jedes dritte Los ist eine Niete. Das Geld kommt von der Bank.")+
-      row("Langzeitwetten","Vor dem Saisonstart, bis zu "+tl(BT.season)+". Ausgezahlt wird nach dem Finale.")+
+      row("Langzeitwetten",(main.slip==="ep1"?"Nach der ersten Folge":"Vor dem Saisonstart")+", bis zu "+tl(BT.season)+". Ausgezahlt wird nach dem Finale.")+
       row("Finale","Hier kannst du bis zu "+tl(Math.max(BT.fin,BT.epn))+" setzen.")+
       row("Pleite?","Nur wer Geld hat, kann setzen. "+(main.rules.treuOn?"Mit dem Treue-Tipp kommst du zurück.":""))+'</section>'+
     '<section class="card"><h3>Diese Fragen gibt es jede Folge</h3>'+ql(on("ep"))+'</section>'+
@@ -2889,7 +2910,7 @@ function mkSummary(m){
 }
 function mkLocked(m){
   if(!m||m.scope!=="season") return false;
-  if(main.phase!=="join") return true;
+  if(slipState()==="closed") return true;
   var p=(net.pots&&net.pots.season)||{};
   return Object.keys(p).some(function(k){ return (k===m.id||k.indexOf(m.id+":")===0) && (p[k]|0)>0; });
 }
@@ -2915,7 +2936,7 @@ function mkEditor(){
   var out='<div class="editor mk-ed" data-notx>'+(locked?'<p class="hint">Auf diese Langzeitwette wurde schon gesetzt. Du kannst nur noch Frage und Erklärung ändern.</p>':'')+
     '<label class="f">Frage<input type="text" id="mk-q" maxlength="100" autocomplete="off" value="'+h(d.q)+'" placeholder="Zum Beispiel: Wer bekommt ein Date?"></label>'+
     '<label class="f">Erklärung (optional)<input type="text" id="mk-h" maxlength="140" autocomplete="off" value="'+h(d.hint)+'"></label>'+
-    '<div class="grp"><span class="sublabel">Wann</span><div class="seg seg2" role="group" aria-label="Wann"><button data-act="mk-set" data-c="scope" data-v="ep" aria-pressed="'+(d.scope==="ep")+'"'+(locked?" disabled":"")+'>Jede Folge</button><button data-act="mk-set" data-c="scope" data-v="season" aria-pressed="'+(d.scope==="season")+'"'+(locked||main.phase!=="join"?" disabled":"")+'>Langzeitwette</button></div></div>'+
+    '<div class="grp"><span class="sublabel">Wann</span><div class="seg seg2" role="group" aria-label="Wann"><button data-act="mk-set" data-c="scope" data-v="ep" aria-pressed="'+(d.scope==="ep")+'"'+(locked?" disabled":"")+'>Jede Folge</button><button data-act="mk-set" data-c="scope" data-v="season" aria-pressed="'+(d.scope==="season")+'"'+(locked||slipState()==="closed"?" disabled":"")+'>Langzeitwette</button></div></div>'+
     '<div class="grp"><span class="sublabel">Antworten</span><div class="chips">'+[["couples","Paare"],["people","Vergebene"],["yesno","Ja / Nein"],["custom","Eigene Antworten"]].map(function(t){ return '<button class="chip'+(d.type===t[0]?" on":"")+'" data-act="mk-set" data-c="type" data-v="'+t[0]+'" aria-pressed="'+(d.type===t[0])+'"'+(locked?" disabled":"")+'>'+t[1]+'</button>'; }).join("")+'</div>'+
     (d.type==="custom"?'<label class="f">Eine Antwort pro Zeile (2 bis 8)<textarea id="mk-o" rows="4"'+(locked?" disabled":"")+'>'+h(d.optsText||"")+'</textarea></label>':'')+'</div>'+
     '<div class="tgls">'+tgl("none",d.type==="couples"?"Antwort „Bei keinem“ dazu":"Antwort „Niemand“ dazu",d.type==="couples"||d.type==="people")+
@@ -2927,12 +2948,12 @@ function mkEditor(){
   return out;
 }
 function builderCard(){
-  var out='<section class="card"><h3>Wetten-Baukasten</h3><p class="hint">Bau Wetten aus Frage und Antworten zusammen. Änderungen an Folgen-Wetten gelten ab der nächsten Folge, die du öffnest. Langzeitwetten kannst du bis zum Saisonstart ändern.</p>';
+  var out='<section class="card"><h3>Wetten-Baukasten</h3><p class="hint">Bau Wetten aus Frage und Antworten zusammen. Änderungen an Folgen-Wetten gelten ab der nächsten Folge, die du öffnest. Langzeitwetten kannst du ändern, bis jemand darauf gesetzt hat.</p>';
   [["ep","Jede Folge"],["season","Langzeitwetten"]].forEach(function(g){
     var list=main.markets.filter(function(m){ return m.scope===g[0]; });
     out+='<span class="sublabel">'+g[1]+'</span>'+(list.length?list.map(function(m,i){
       if(ui.mk&&!ui.mk.isNew&&ui.mk.id===m.id) return mkEditor();
-      var fixed=m.scope==="season"&&main.phase!=="join";
+      var fixed=m.scope==="season"&&slipState()==="closed";
       return '<div class="mkrow'+(m.on?"":" off")+'"><div class="mk-info"><b>'+h(m.perCouple?"Pro Paar: "+m.q:m.q)+'</b><small>'+h(mkSummary(m))+(m.on?"":", ausgeschaltet")+'</small></div><div class="mk-btns">'+
         (i>0?'<button class="btn sm" data-act="mk-up" data-v="'+h(m.id)+'" aria-label="Nach oben">↑</button>':'')+
         (fixed?'<span class="hint">fest</span>':'<button class="btn sm" data-act="mk-toggle" data-v="'+h(m.id)+'">'+(m.on?"Ausschalten":"Einschalten")+'</button><button class="btn sm" data-act="mk-edit" data-v="'+h(m.id)+'">Bearbeiten</button>')+'</div></div>';
@@ -4064,7 +4085,7 @@ function hudStage(k){
   else if(k==="off") t='<div class="hs"><h1>Keine Verbindung</h1><p>Prüf das WLAN. Das HUD verbindet sich von selbst wieder.</p></div>';
   else if(k==="none") t='<div class="hs"><h1>Diese Liga gibt es nicht</h1><p>Scann den HUD-Code noch einmal: Er steht in TippTation unter „HUD fürs iPad“.</p><button class="btn big" data-hud="exit">Zur Startseite</button></div>';
   else if(k==="start"){ pl=players(); t='<div class="hs h-start"><span class="label">'+(isDemo()?"Demo, zählt nicht":"HUD für eure Liga")+'</span><h1>Stell das iPad neben den Fernseher</h1><p>Blitzwetten springen hier groß auf, dazu Kontostand und Minispiele. Getippt wird weiter auf den Handys.</p><div class="hfs">'+pl.map(function(p){ return '<span class="hf ok '+pcls(p)+'">'+ava(p)+'<small>'+pname(p)+'</small></span>'; }).join("")+'</div><button class="btn big primary" data-hud="go">HUD starten</button><small class="h-note">'+(navigator.wakeLock?"Der Bildschirm bleibt an, solange das HUD offen ist.":"Damit der Bildschirm anbleibt: Einstellungen, Anzeige &amp; Helligkeit, Automatische Sperre, „Nie“.")+'</small></div>'; }
-  else if(k==="join"){ t='<div class="hs h-join"><div><span class="label">'+joined().length+' von '+MAX_PLAYERS+' sind dabei</span><h1>Scannen und mitspielen</h1><p>Handykamera draufhalten, Namen eingeben, Langzeitwetten abgeben. Dann startet der Admin die Saison.</p></div>'+(isDemo()?"":qrSvg(hudUrl().replace("#hud=","#liga=")))+'</div>'; key+=joined().length; }
+  else if(k==="join"){ t='<div class="hs h-join"><div><span class="label">'+joined().length+' von '+MAX_PLAYERS+' sind dabei</span><h1>Scannen und mitspielen</h1><p>Handykamera draufhalten, Namen eingeben'+(main.slip==="ep1"?"":", Langzeitwetten abgeben")+'. Dann startet der Admin die Saison.</p></div>'+(isDemo()?"":qrSvg(hudUrl().replace("#hud=","#liga=")))+'</div>'; key+=joined().length; }
   else if(k==="open"){ pl=players(); miss=pl.filter(function(p){ return !(E[p]&&E[p].bets[f]); }); var pots=(net.pots&&net.pots.bet)||{}, S=0, jp=jackpotFor(f); Object.keys(pots).forEach(function(x){ if(x.indexOf(f+":")===0) S+=pots[x]|0; });
     t='<div class="hs"><span class="label">'+epName(f)+(ep(f).finale?", das Finale":"")+'</span><h1>'+(miss.length?"Die Wetten sind offen":"Alle haben abgegeben")+'</h1><p>'+(miss.length?(miss.length===pl.length?"Füllt auf euren Handys den Wettschein aus.":(miss.length>1?"Es fehlen noch ":"Es fehlt noch ")+names(miss)+"."):"Es kann losgehen.")+'</p><div class="hfs big">'+hudFaces(pl,function(p){ return miss.indexOf(p)<0; })+'</div><div class="hn">'+(S?'<div><b>'+coinTxt(S)+'</b><small>im Spiel</small></div>':"")+(jp?'<div><b>'+coinTxt(jp)+'</b><small>im Jackpot</small></div>':"")+'</div></div>'; }
   else if(k==="live"){ var P=hudLivePages(f); HD.pages=P.length;
@@ -4073,7 +4094,7 @@ function hudStage(k){
   else if(k==="review") t='<div class="hs"><span class="label">'+epName(f)+'</span><h1>Gleich kommt die Auflösung</h1><p>Der Admin trägt gerade ein, was passiert ist.</p><div class="shw-pile" aria-hidden="true">'+coins(7)+'</div></div>';
   else if(k==="show"){ n=pendingShow(); t='<div class="hs"><span class="label">'+epName(n)+(ep(n).finale?", das Finale":"")+'</span><h1>Die Auflösung ist da</h1><p>Schaut sie zusammen hier oder jede*r für sich auf dem Handy.</p><button class="btn big primary" data-hud="show">Auflösung starten</button><button class="h-lnk" data-hud="showskip">Überspringen</button></div>'; }
   else if(k==="between"){ n=nextToOpen(); var l=lastDone(), Tt=l&&l>=(main.start||1)?epTitles(l):{}, jp2=jackpotFor(n);
-    t='<div class="hs h-btw"><span class="label">'+(hudDays(n)?hudDays(n)+", "+epDate(n)+" auf RTL+":"Als Nächstes")+'</span><h1>'+epName(n)+'</h1><p>'+(jp2?tl(jp2)+" warten im Jackpot.":"Der Admin öffnet die Wetten, bevor ihr schaut.")+'</p>'+(Object.keys(Tt).length?'<div class="hts">'+players().filter(function(p){ return Tt[p]; }).map(function(p){ return '<div class="ht '+pcls(p)+'">'+avBadge(p,Tt[p].e)+'<span><b>'+h(Tt[p].n)+'</b><small>'+h(Tt[p].why)+'</small></span></div>'; }).join("")+'</div>':"")+(l?'<button class="h-lnk" data-hud="show">Auflösung von '+epName(l)+' noch einmal</button>':"")+'</div>'; }
+    t='<div class="hs h-btw"><span class="label">'+(hudDays(n)?hudDays(n)+", "+epDate(n)+" auf RTL+":"Als Nächstes")+'</span><h1>'+epName(n)+'</h1><p>'+(jp2?tl(jp2)+" warten im Jackpot.":"Der Admin öffnet die Wetten, bevor ihr schaut.")+'</p>'+(main.slip==="ep1"&&slipState()==="open"?'<p class="h-sl">'+(seasonDone().length<players().length?"Füllt jetzt euren Langzeitschein aus. Es fehlt noch: "+names(players().filter(function(p){ return seasonDone().indexOf(p)<0; }))+".":"Alle Langzeitscheine sind drin.")+'</p>':"")+(Object.keys(Tt).length?'<div class="hts">'+players().filter(function(p){ return Tt[p]; }).map(function(p){ return '<div class="ht '+pcls(p)+'">'+avBadge(p,Tt[p].e)+'<span><b>'+h(Tt[p].n)+'</b><small>'+h(Tt[p].why)+'</small></span></div>'; }).join("")+'</div>':"")+(l?'<button class="h-lnk" data-hud="show">Auflösung von '+epName(l)+' noch einmal</button>':"")+'</div>'; }
   else if(k==="done"){ var rk=ranking(), w=leader(); t='<div class="hs h-win'+(w?" "+pcls(w):"")+'"><span class="fx-crown">'+CROWN_SVG+'</span>'+(w?ava(w,"xl"):"")+'<h1>'+(w?pname(w)+" gewinnt TippTation":"Unentschieden")+'</h1><p>'+(rk.length?tl(total(rk[0]))+" am Ende der Staffel":"")+'</p><button class="h-lnk" data-hud="show">Letzte Auflösung noch einmal</button></div>'; }
   var e=$g("h-stage"); e.className="h-stage k-"+k+(HD.pages>1?" tap":""); hudSet("h-stage",t,key);
 }
@@ -4087,7 +4108,7 @@ function hudRank(){
     var x=[].slice.call(host.children).filter(function(y){ return y.pid===p; })[0], ip=mon(p).inPlay;
     if(!x){ x=document.createElement("div"); x.pid=p; x.innerHTML='<i class="hr-p num" data-notx></i><span class="hr-a"></span><span class="hr-n"><b data-notx></b><small></small></span><span class="hr-m num" data-notx></span><span class="hr-d num" data-notx></span>'; host.appendChild(x); }
     x.className="hr "+pcls(p)+(p===lead?" lead":""); x.style.setProperty("--i",i); var q=x.children, a=ava(p); if(x.av!==a){ x.av=a; q[1].innerHTML=a; }
-    q[0].textContent=o.filter(function(y){ return V[y]>V[p]; }).length+1; q[2].children[0].textContent=pnameRaw(p); q[2].children[1].textContent=join?(sd.indexOf(p)>=0?"hat getippt":"tippt noch"):(ip&&!ps?ip+" T$ gesetzt":"");
+    q[0].textContent=o.filter(function(y){ return V[y]>V[p]; }).length+1; q[2].children[0].textContent=pnameRaw(p); q[2].children[1].textContent=join?(main.slip==="ep1"?"ist dabei":sd.indexOf(p)>=0?"hat getippt":"tippt noch"):(ip&&!ps?ip+" T$ gesetzt":"");
     var was=HD.val[p]; if(was!==V[p]){ HD.val[p]=V[p]; if(was==null||!HD.on) q[3].textContent=V[p]; else { animateNum(q[3],was,V[p],900); var d=V[p]-was; q[4].textContent=sgn(d); q[4].className="hr-d num"; void q[4].offsetWidth; q[4].className="hr-d num go "+(d>0?"up":"dn"); } }
   });
   hudSet("h-rt",join?"Dabei":"Kontostand in T$");
@@ -4633,9 +4654,10 @@ document.addEventListener("click",function(evt){
 
     /* season */
     case "season-start": ui.confirm="season-start"; render(); return;
+    case "slip-at": if(!isAdmin()||main.phase!=="join") return; main.slip=v==="ep1"?"ep1":"start"; ui.confirm=null; commitMain(); return;
     case "season-start-yes":
       if(!isAdmin()||main.phase!=="join"||joined().length<2) return;
-      main.order=joined().slice(); main.start=(ui.dset&&ui.dset.start)||main.start||tvNext(); main.phase="season"; main.sqs=buildQs(main,"season");
+      main.order=joined().slice(); main.start=(ui.dset&&ui.dset.start)||main.start||tvNext(); main.phase="season"; main.sqs=main.slip==="ep1"?null:buildQs(main,"season"); /* later: when the slip closes */
       ui.confirm=null; ui.key=""; commitMain(); goTop(); return;
 
     /* episodes (admin) */
@@ -4643,7 +4665,7 @@ document.addEventListener("click",function(evt){
       if(!isAdmin()||curEp()!=null) return;
       var n=nextToOpen(); main.episodes[n]={status:"open",finale:finNext(n),qs:buildQs(main,"ep",n),res:{},tr:{untreu:[],done:false},custom:[],live:[]}; ui.finNext=null; ui.cqForm=false; applyCap(); ui.key=""; commitMain(); goTop(); return;
     case "ep-live": ui.confirm="ep-live"; render(); return;
-    case "ep-live-yes": if(!isAdmin()||!e||e.status!=="open") return; ui.confirm=null; e.status="live"; ui.screen="home"; ui.key=""; commitMain(); goTop(); return;
+    case "ep-live-yes": if(!isAdmin()||!e||e.status!=="open") return; ui.confirm=null; e.status="live"; if(!main.sqs&&f!==main.start) main.sqs=buildQs(main,"season"); ui.screen="home"; ui.key=""; commitMain(); goTop(); return;
     case "fin-set": if(!isAdmin()||!e) return; e.finale=(v==="1"); if(!e.finale){ main.couples.forEach(function(c){ c.final=null; }); main.sres={}; } applyCap(); commitMain(); return;
     case "b-live-done":
       if(!isAdmin()||!e||e.status!=="live") return;
@@ -4698,7 +4720,7 @@ document.addEventListener("click",function(evt){
     case "mk-del-yes":
       if(!isAdmin()||!ui.mk) return; var md=main.markets.filter(function(m){ return m.id===ui.mk.id; })[0]; if(!md||mkLocked(md)) return;
       main.markets=main.markets.filter(function(m){ return m.id!==md.id; }); ui.mk=null; ui.confirm=null; ui.msg="Wette gelöscht."; commitMain(); return;
-    case "mk-toggle": if(!isAdmin()) return; main.markets.forEach(function(m){ if(m.id===v && !(m.scope==="season"&&main.phase!=="join")) m.on=!m.on; }); commitMain(); return;
+    case "mk-toggle": if(!isAdmin()) return; main.markets.forEach(function(m){ if(m.id===v && !(m.scope==="season"&&slipState()==="closed")) m.on=!m.on; }); commitMain(); return;
     case "mk-up":
       if(!isAdmin()) return; var mi=-1; main.markets.forEach(function(m,ix){ if(m.id===v) mi=ix; }); if(mi<0) return;
       var mm=main.markets[mi], pj=-1; for(var k2=mi-1;k2>=0;k2--){ if(main.markets[k2].scope===mm.scope){ pj=k2; break; } }

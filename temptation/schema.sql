@@ -204,6 +204,15 @@ begin
   return w;
 end $$;
 
+-- the slip for the whole season: open before the start, or (slip = ep1) from the end of the first episode until the next one begins
+create or replace function tt.slip_open(d jsonb) returns boolean language sql immutable set search_path = '' as $$
+  select case when d ->> 'slip' = 'ep1' then
+    coalesce(d ->> 'ph', d ->> 'phase') = 'season' and coalesce(d #>> array['episodes', d ->> 'start', 'status'], '') = 'done'
+    and not exists (select 1 from jsonb_each(case when jsonb_typeof(d -> 'episodes') = 'object' then d -> 'episodes' else '{}'::jsonb end) e
+      where case when e.key ~ '^\d{1,2}$' then e.key::int <= 40 and e.key::int > tt.num(d -> 'start', 0) and e.value ->> 'status' in ('live', 'review', 'done') else false end)
+  else coalesce(d ->> 'ph', d ->> 'phase', '') = 'join' end
+$$;
+
 -- one entry of one person: true = saved, false = not allowed any more (closed, over the limit, not enough money)
 create or replace function public.tl_save_entry(p_code text, p_player text, p_secret text, p_key text, p_data jsonb, p_as text default null) returns boolean
 language plpgsql security definer set search_path = '' as $$
@@ -221,7 +230,7 @@ begin
   if t < 0 then return false; end if;
   if kind = 'bet' then if d #>> array['episodes', f, 'status'] is distinct from 'open' then return false; end if;
   elsif kind = 'live' then if not tt.live_open(d, f, i) then return false; end if;
-  elsif kind = 'season' then if d ->> 'phase' is distinct from 'join' or t > tt.bud(d, 'season', 30) then return false; end if;
+  elsif kind = 'season' then if not coalesce(tt.slip_open(d), false) or t > tt.bud(d, 'season', 30) then return false; end if;
   else if not tt.blitz_open(d, f, 3000) or t > tt.bud(d, 'blitz', 10) then return false; end if;
   end if;
   if t > 0 then
