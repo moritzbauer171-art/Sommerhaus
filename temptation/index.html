@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="TippTation: das Wettspiel für 2 bis 6 Leute zu Temptation Island VIP, Staffel 7.">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TippTation">
@@ -1414,6 +1416,25 @@ html.hud .shw.gm{background:radial-gradient(90vmax 60vmax at 50% -12%,#7A2F9B 0%
 .hl em.n{background:rgba(58,11,43,.12);color:#6E3A55;font-size:calc(var(--u)*2.3);animation:popIn .5s cubic-bezier(.2,1.5,.3,1)}
 @keyframes hlFoil{from{background-position:200% 0}to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.tk,.tk-f.op>*,.tk-f.hit,.tk-x b,.hl em{animation:none!important}}
+
+/* ================= install as an app ================= */
+.ap-h{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:start}
+.ap-h h3{margin:3px 0 3px}.ap-h .hint{margin:0}
+.ap-i{display:block;width:60px;height:60px;border-radius:22%}.ap-i.s{width:30px;height:30px}
+.seg.ap-os{grid-template-columns:repeat(2,minmax(0,1fr))}.ap-os button[aria-pressed="true"]{background:var(--goldgrad);color:#2B1305}
+.ap-p{display:flex;flex-direction:column;gap:8px;background:#EFEAF3;color:#231A2B;border-radius:18px;padding:14px;font:600 15px/1.2 var(--round)}
+.ap-p i{font-style:normal}.ap-p svg{width:22px;height:22px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ap-bar{display:flex;gap:8px;align-items:center}
+.ap-b{width:42px;height:42px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:24px}
+.ap-u{flex:1 1 auto;min-width:0;height:42px;border-radius:21px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:#6B6174}
+.ap-d{width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:-7px 0 currentColor,7px 0 currentColor}.ap-d.v{box-shadow:0 -7px currentColor,0 7px currentColor}
+.ap-r{display:flex;gap:12px;align-items:center;background:#fff;border-radius:13px;padding:11px 13px;min-height:44px}.ap-r b{flex:1 1 auto;min-width:0;font-weight:600}
+.ap-p .hit{box-shadow:0 0 0 3px #E0327F}
+.ap-dl{display:flex;flex-direction:column;gap:9px}.ap-dh{display:flex;justify-content:space-between;align-items:center;padding:2px 3px 2px 6px}
+.ap-dh .hit{background:#fff;border-radius:999px;padding:8px 14px}
+.ap-sw{width:44px;height:26px;border-radius:13px;background:#30B455;position:relative;flex:0 0 auto}.ap-sw::after{content:"";position:absolute;right:2px;top:2px;width:22px;height:22px;border-radius:50%;background:#fff}
+.td-b .bigcode{font-size:clamp(24px,7.4vw,34px)}
+@media (max-width:359px){.ap-dh>b:first-child{display:none}.ap-dh{justify-content:flex-end}.ap-r{gap:9px;padding:10px}}
 </style>
 <div class="night-bg" aria-hidden="true"></div>
 <canvas class="night" id="palms" aria-hidden="true"></canvas>
@@ -2422,15 +2443,17 @@ function viewNotFound(){
 function viewWho(){
   enter("who");
   var inf=net.info, open=inf&&inf.phase==="join"&&inf.players<MAX_PLAYERS, card=function(t,b){ return '<section class="card"><h3>'+t+'</h3>'+b+'</section>'; }, out='<h2 class="q">Willkommen bei TippTation</h2>';
+  var known=INST.on&&INST.ios&&!!inf, login=card(known?"Einmal einloggen":"Ich spiele schon mit",'<p class="hint">'+(known?"Du spielst schon mit? Gib hier deinen Anmeldecode ein. Du findest ihn in Safari in eurer Liga unter „Link &amp; Mitspieler*innen“.":"Mit deinem Anmeldecode kommst du auch auf einem neuen Handy wieder rein.")+'</p><label class="f">Anmeldecode<input type="text" id="lcode" data-keep maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" class="codein"></label>'+
+    (ui.err&&ui.errAt==="login"?'<p class="err" role="alert">'+h(ui.err)+'</p>':"")+'<div class="actions"><button class="btn'+(open&&!known?"":" big primary")+'" data-act="login"'+(ui.busy?" disabled":"")+'>Einloggen</button></div>');
   if(ui.whoMsg) out+='<p class="err" role="alert">'+h(ui.whoMsg)+'</p>';
+  if(known) out+=login;
   if(open) out+=card("Neu dabei?",'<p class="hint">Gib deinen Namen ein, mehr brauchst du nicht. '+inf.players+' von '+MAX_PLAYERS+' Plätzen sind vergeben.</p><label class="f">Dein Name<input type="text" id="jname" data-keep maxlength="16" autocomplete="off" placeholder="Name"></label>'+
-      (ui.err&&ui.errAt==="join"?'<p class="err" role="alert">'+h(ui.err)+'</p>':"")+'<div class="actions"><button class="btn big primary" data-act="join-new"'+(ui.busy?" disabled":"")+'>Mitspielen</button></div>');
+      (ui.err&&ui.errAt==="join"?'<p class="err" role="alert">'+h(ui.err)+'</p>':"")+'<div class="actions"><button class="btn'+(known?"":" big primary")+'" data-act="join-new"'+(ui.busy?" disabled":"")+'>Mitspielen</button></div>');
   else if(!inf) out+=net.mode==="offline"?card("Keine Verbindung zur Liga",'<p class="hint">Neu anmelden geht erst, wenn die Verbindung steht. Prüf dein Internet und versuch es noch einmal.</p><div class="actions"><button class="btn big primary" data-act="retry-info">Noch einmal versuchen</button></div>'):'<p class="hint">Liga wird geladen …</p>';
   else if(inf.phase==="season") out+=card("Neu dabei?",'<p>Die Anmeldung ist gerade geschlossen, weil die Saison schon läuft.</p><p class="hint">Der Admin kann sie noch einmal öffnen: unter „Link &amp; Mitspieler*innen“ mit „Anmeldung öffnen“. Danach erscheint hier das Feld für deinen Namen.</p>');
   else if(inf.phase==="done") out+=card("Die Saison ist vorbei",'<p class="hint">In dieser Liga kann niemand mehr neu einsteigen.</p>');
   else out+=card("Die Liga ist voll",'<p class="hint">Alle '+MAX_PLAYERS+' Plätze sind vergeben.</p>');
-  out+=card("Ich spiele schon mit",'<p class="hint">Mit deinem Anmeldecode kommst du auch auf einem neuen Handy wieder rein.</p><label class="f">Anmeldecode<input type="text" id="lcode" data-keep maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" class="codein"></label>'+
-    (ui.err&&ui.errAt==="login"?'<p class="err" role="alert">'+h(ui.err)+'</p>':"")+'<div class="actions"><button class="btn'+(open?"":" big primary")+'" data-act="login"'+(ui.busy?" disabled":"")+'>Einloggen</button></div>');
+  if(!known) out+=login;
   return out+'<div class="actions"><button class="btn" data-act="leave-league">Andere Liga öffnen</button></div>';
 }
 /* admin: let somebody in although the season is running */
@@ -2482,7 +2505,7 @@ function viewHome(){
     out+=rankingCard();
     if(e&&e.status==="open"&&isAdmin()) out+=adminEpCard(f);
   }
-  out+='<section class="card linkrow">'+
+  out+=appCard()+'<section class="card linkrow">'+
     (isAdmin()&&main.phase!=="done"?'<button class="link" data-act="go" data-v="lots"><span>Rubbellose verteilen</span><span>›</span></button>':"")+
     '<button class="link" data-act="go" data-v="rules"><span>So funktioniert’s</span><span>›</span></button>'+
     (main.phase!=="join"?'<button class="link" data-act="go" data-v="table"><span>Alle Folgen im Detail</span><span>›</span></button>':"")+
@@ -2490,6 +2513,7 @@ function viewHome(){
     '<button class="link" data-act="go" data-v="profile"><span>Mein Profil</span><span>›</span></button>'+
     '<button class="link" data-act="go" data-v="share"><span>Link &amp; Mitspieler*innen</span><span>›</span></button>'+
     '<button class="link" data-act="go" data-v="hud"><span>HUD fürs iPad</span><span>›</span></button>'+
+    (INST.on?"":'<button class="link" data-act="go" data-v="app"><span>Als App installieren</span><span>›</span></button>')+
     (isAdmin()?'<button class="link" data-act="go" data-v="admin"><span>Adminmodus</span><span>›</span></button>':"")+
     '<button class="link" data-act="go" data-v="demo"><span>'+(isDemo()?"Demo neu starten":"Demo ausprobieren")+'</span><span>›</span></button></section>';
   return out;
@@ -4253,6 +4277,66 @@ function viewLots(){
 }
 function rubLater(){ var R=RUB; if(R&&!R.test&&R.st!=="done") ui.rubLater=(ui.rubLater||[]).concat([R.id]); rubClose(); render(); }
 
+/* ================= as an app on the home screen ================= */
+var INST=(function(){
+  var ua=(typeof navigator!=="undefined"&&navigator.userAgent)||"", a={evt:null,done:false};
+  a.ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&(navigator.maxTouchPoints|0)>1); a.pad=a.ios&&!/iPhone|iPod/.test(ua); a.android=/Android/.test(ua);
+  try{ a.on=navigator.standalone===true||["standalone","fullscreen","minimal-ui"].some(function(m){ return window.matchMedia("(display-mode: "+m+")").matches; })&&!document.fullscreenElement; }catch(e){ a.on=false; }
+  return a;
+})();
+/* iOS keeps the storage of an installed page apart, so it has to start with the link of the league. A manifest would replace that link by start_url. */
+if(!INST.ios&&typeof document.createElement==="function"&&document.head&&/^http/.test(location.protocol)) (function(){ var l=document.createElement("link"); l.rel="manifest"; l.href="manifest.webmanifest"; document.head.appendChild(l); })();
+function appShow(){ if(!GM&&!SHOW&&!RUB&&!HUD&&(ui.screen==="home"||ui.screen==="app")&&!inputFocused()&&!document.querySelector(".sheet-wrap")) render(); }
+window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); INST.evt=e; appShow(); });
+window.addEventListener("appinstalled",function(){ INST.evt=null; INST.done=true; appShow(); });
+function appIcon(c){ return '<img class="ap-i'+(c?" "+c:"")+'" src="icons/icon-192.png" alt="" width="60" height="60">'; }
+function appCard(){
+  if(INST.on||INST.done||isDemo()||!(INST.ios||INST.android||INST.evt)||lsGet(LS+":appcard")==="1") return "";
+  return '<section class="card apc"><div class="ap-h">'+appIcon()+'<div><h3>TippTation als App</h3><p class="hint">Mit Symbol auf dem Homescreen, ohne Browserleiste.</p></div><button class="xbtn" data-act="app-hide" aria-label="Hinweis ausblenden">×</button></div>'+
+    '<div class="actions">'+(INST.evt?abtn("app-go","App installieren","big primary"):abtn("go","So geht’s","","app"))+'</div></section>';
+}
+var AP_SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M8.5 10H6v11h12V10h-2.5"/></svg>', AP_PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+function appPic(k){
+  var dots=function(v){ return '<i class="ap-d'+(v?" v":"")+'"></i>'; }, row=function(ic,t,on){ return '<span class="ap-r'+(on?" hit":"")+'">'+ic+'<b>'+t+'</b></span>'; };
+  var x={
+    bar:'<span class="ap-bar"><i class="ap-b">‹</i><i class="ap-u">github.io</i><i class="ap-b hit">'+dots()+'</i></span>',
+    pad:'<span class="ap-bar"><i class="ap-b">‹</i><i class="ap-u">github.io</i><i class="ap-b hit">'+AP_SHARE+'</i></span>',
+    share:row(AP_SHARE,"Teilen",true),
+    home:row(AP_PLUS,"Zum Home-Bildschirm",true),
+    add:'<span class="ap-dl"><span class="ap-dh"><b>TippTation</b><b class="hit">Hinzufügen</b></span><span class="ap-r">'+appIcon("s")+'<b>Als Web-App öffnen</b><i class="ap-sw"></i></span></span>',
+    menu:'<span class="ap-bar"><i class="ap-u">github.io</i><i class="ap-b hit">'+dots(1)+'</i></span>',
+    start:row(AP_PLUS,"Zum Startbildschirm hinzufügen",true),
+    ok:'<span class="ap-dl"><span class="ap-r">'+appIcon("s")+'<b>TippTation</b></span><span class="ap-dh"><b></b><b class="hit">Installieren</b></span></span>'
+  };
+  return '<div class="ap-p" aria-hidden="true" data-notx>'+k.split(" ").map(function(n){ return x[n]; }).join("")+'</div>';
+}
+function appStep(n,t,s,pic,more){ return '<li><span class="td-n">'+n+'</span><div class="td-b"><b>'+t+'</b>'+(s?'<small>'+s+'</small>':"")+(pic?appPic(pic):"")+(more||"")+'</div></li>'; }
+function viewApp(){
+  enter("app",function(){ ui.appOs=INST.android?"android":"ios"; });
+  var os=ui.appOs, real=!isDemo()&&!!SECRET, out=flowHead("home","Als App")+'<h2 class="q">TippTation als App</h2>';
+  if(INST.on) return out+'<section class="card"><p><b>Du nutzt TippTation gerade schon als App.</b></p></section>';
+  if(isDemo()) return out+'<section class="card"><p class="hint">Installier die App am besten aus deiner echten Liga heraus. Dann öffnet sie sich gleich dort.</p></section>';
+  if(INST.done) return out+'<section class="card"><p><b>Die App ist installiert.</b></p><p class="hint">Du findest TippTation jetzt bei deinen Apps. Du bist dort schon eingeloggt.</p></section>';
+  if(INST.evt) out+='<section class="card apc"><div class="ap-h">'+appIcon()+'<div><h3>Auf diesem Gerät</h3><p class="hint">Du bleibst eingeloggt.</p></div></div><div class="actions">'+abtn("app-go","App installieren","big primary")+'</div></section>';
+  out+='<div class="seg ap-os" role="group" aria-label="Gerät">'+[["ios","iPhone &amp; iPad"],["android","Android"]].map(function(o){ return '<button data-act="app-os" data-v="'+o[0]+'" aria-pressed="'+(os===o[0])+'">'+o[1]+'</button>'; }).join("")+'</div>';
+  if(os==="ios") out+='<section class="card"><p class="hint">Das klappt am besten in Safari. Hast du den Link in einer anderen App geöffnet, wechsle zuerst zu Safari.</p><ol class="todo plain">'+
+      (INST.pad?appStep(1,"Tippe oben auf das Teilen-Symbol","","pad"):appStep(1,"Tippe auf die drei Punkte und dann auf „Teilen“","Siehst du das Teilen-Symbol schon in der Leiste, tippe direkt darauf.","bar share"))+
+      appStep(2,"Wähle „Zum Home-Bildschirm“","Steht es nicht gleich da, scroll weiter nach unten.","home")+
+      appStep(3,"Tippe auf „Hinzufügen“","Lass „Als Web-App öffnen“ eingeschaltet, falls der Schalter erscheint.","add")+
+      appStep(4,"Öffne die App und logge dich einmal ein","Das iPhone trennt die App von Safari. Deshalb brauchst du dort einmal deinen Anmeldecode.","",real&&INST.ios?(ui.appCode?'<div class="bigcode num" data-notx>'+h(SECRET)+'</div>':"")+'<div class="actions"><button class="btn" data-act="app-code">Anmeldecode '+(ui.appCode?"kopieren":"zeigen und kopieren")+'</button></div>':"")+
+      '</ol>'+msgs()+'</section>';
+  else out+='<section class="card"><p class="hint">Das klappt am besten in Chrome.'+(INST.android&&!INST.evt?" Oft erscheint hier nach einer halben Minute auch ein Knopf zum Installieren.":"")+'</p><ol class="todo plain">'+
+      appStep(1,"Tippe oben rechts auf die drei Punkte","","menu")+
+      appStep(2,"Wähle „Zum Startbildschirm hinzufügen“","Manchmal heißt es auch „App installieren“.","start")+
+      appStep(3,"Tippe auf „Installieren“","Du bleibst eingeloggt.","ok")+'</ol>'+msgs()+'</section>';
+  return out;
+}
+function appInstall(){
+  var e=INST.evt; if(!e) return; INST.evt=null; /* the browser lets us ask only once per event */
+  try{ e.prompt(); if(e.userChoice) e.userChoice.then(function(r){ if(r&&r.outcome==="accepted"){ INST.done=true; ui.msg="TippTation wird installiert."; } appShow(); },function(){}); }catch(x){}
+  if(ui.screen!=="app"){ ui.screen="app"; ui.key=""; } render(); goTop();
+}
+
 /* ================= render ================= */
 var bootAt=Date.now(), fxTimer=null;
 var fxFree=0;
@@ -4357,6 +4441,7 @@ function render(){
     else if(ui.screen==="share") html=viewShare();
     else if(ui.screen==="hud") html=viewHud();
     else if(ui.screen==="lots") html=viewLots();
+    else if(ui.screen==="app") html=viewApp();
     else if(ui.screen==="admin") html=viewAdmin();
     else if(ui.screen==="slip") html=viewBetslip();
     else if(ui.screen==="board") html=viewBoard();
@@ -4499,6 +4584,10 @@ document.addEventListener("click",function(evt){
       ui.msg=lt.length>1?lt.length+" Lose sind raus.":(lt[0]===ME?"Dein Los kommt gleich.":"Das Los für "+pnameRaw(lt[0])+" ist raus."); commitMain(); goTop(); return;
     case "lot-ask": ui.confirm="lot-"+v; render(); return;
     case "lot-back": if(!isAdmin()) return; main.lots.forEach(function(l){ if(l.id===v) l.to=l.to.filter(function(p){ return lotDone(p,l.id); }); }); ui.confirm=null; ui.msg="Zurückgezogen."; commitMain(); return;
+    case "app-go": appInstall(); return;
+    case "app-hide": lsSet(LS+":appcard","1"); render(); return;
+    case "app-os": ui.appOs=v; ui.msg=""; render(); return;
+    case "app-code": ui.appCode=true; ui.msg=""; try{ navigator.clipboard.writeText(SECRET).then(function(){ ui.msg="Code kopiert."; render(); },function(){}); }catch(x){} render(); return;
     case "nm-edit": ui.nameEdit=true; ui.err=""; ui.msg=""; render(); var ne=document.getElementById("pfname"); if(ne){ ne.focus(); try{ ne.select(); }catch(x){} } return;
     case "nm-cancel": ui.nameEdit=false; ui.err=""; render(); return;
     case "nm-save":
