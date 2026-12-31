@@ -2602,8 +2602,8 @@ function seasonNow(){
       mid:doneChips(done),
       btns:close||((mb?(adm?(canSpin(f)?abtn("gm-spin","Rad der Versuchung drehen",miss.length?"":"big primary"):"")+abtn("ep-live","Folge starten",miss.length||canSpin(f)?"":"big primary"):"")+abtn("go-slip","Wettschein ändern",""):abtn("go-slip","Wettschein ausfüllen","big primary")+(adm?abtn("ep-live","Folge starten …",""):"")))});
   }
-  if(e.status==="live") return nowCard({ph:1,label:nm,title:adm?"Schaut die Folge":"Lehn dich zurück",hint:adm?"Bahnt sich etwas an? Dann schick eine Blitzwette raus. Wenn die Folge vorbei ist, trägst du die Antworten ein.":"Blitzwetten springen von selbst auf, also lass die Seite offen."+(main.rules.bets.bzn?" Bahnt sich etwas an? Dann schick selbst eine raus.":""),
-    btns:(adm||canBlitz()?abtn("bz-form",BOLT+"Blitzwette rausschicken","big primary"):"")+(adm?abtn("b-live-done","Folge ist vorbei",""):tokenLine())});
+  if(e.status==="live") return nowCard({ph:1,label:nm,title:adm?"Schaut die Folge":"Lehn dich zurück",hint:adm?"Bahnt sich etwas an? Dann schick eine Blitzwette raus. Was schon feststeht, kannst du vormerken.":"Blitzwetten springen von selbst auf, also lass die Seite offen."+(main.rules.bets.bzn?" Bahnt sich etwas an? Dann schick selbst eine raus.":""),
+    btns:(adm||canBlitz()?abtn("bz-form",BOLT+"Blitzwette rausschicken","big primary"):"")+(adm?(noteSteps(f).length?abtn("go","Antworten vormerken ("+noteDone(f)+" von "+noteSteps(f).length+")","","notes"):"")+abtn("b-live-done","Folge ist vorbei",""):tokenLine())});
   return nowCard({ph:2,label:nm,title:adm?"Wie ist die Folge ausgegangen?":"Gleich kommt die Auflösung",hint:adm?"Trag die Antworten ein. Erst danach startet bei allen die Show.":"Der Admin trägt gerade die Antworten ein. Lass die Seite offen, dann startet die Show von selbst.",
     btns:adm?abtn("go-board","Antworten eintragen","big primary"):""});
 }
@@ -2798,6 +2798,42 @@ function blitzCard(){
 
 
 
+
+/* ================= notes: answers the admin taps while watching ================= */
+var NOTES={};
+function noteKey(f){ return LS+":notes:"+(CODE||"")+":"+f; }
+function noteGet(f){
+  var k=noteKey(f), e=ep(f), n=NOTES[k]; if(n) return n;
+  if(!isDemo()){ try{ n=JSON.parse(lsGet(k)||"null"); }catch(x){ n=null; } }
+  if(!n||typeof n!=="object"||!n.q||typeof n.q!=="object"){ n={q:{},treu:e.tr.done?e.tr.untreu.slice():null}; epQuestions(f).forEach(function(q){ var w=q.custom?q.custom.win:e.res[q.id]; if(w&&w.length) n.q[q.id]=w.slice(); }); }
+  return NOTES[k]=n;
+}
+function notePut(f){ if(!isDemo()) lsSet(noteKey(f),JSON.stringify(NOTES[noteKey(f)])); }
+function noteSteps(f){ return resolveSteps(f).filter(function(st){ return st.k==="q"||st.k==="treu"; }); }
+function noteDone(f){ var n=noteGet(f); return noteSteps(f).filter(function(st){ return st.k==="q"?(n.q[st.q.id]||[]).length:Array.isArray(n.treu); }).length; }
+/* the episode is over: the notes become the first answers, and the admin still goes through them one by one */
+function noteApply(f){
+  var k=noteKey(f), e=ep(f), n; if(!NOTES[k]&&(isDemo()||!lsGet(k))) return; n=noteGet(f);
+  noteSteps(f).forEach(function(st){
+    if(st.k==="treu"){ if(Array.isArray(n.treu)){ var ps=treuPicks(f); e.tr.untreu=n.treu.filter(function(p){ return ps.indexOf(p)>=0; }); e.tr.done=true; } return; }
+    var q=st.q, ids=q.opts.map(function(o){ return o.id; }), w=(Array.isArray(n.q[q.id])?n.q[q.id]:[]).filter(function(x){ return ids.indexOf(x)>=0; });
+    if(q.custom) q.custom.win=w.length?[w[0]]:null; else if(w.length) e.res[q.id]=w; else delete e.res[q.id];
+  });
+  delete NOTES[k]; lsSet(k,null);
+}
+function viewNotes(){
+  var f=curEp(), e=f&&ep(f); if(!e||e.status!=="live"||!isAdmin()){ ui.screen="home"; return viewHome(); }
+  enter("notes-"+f,function(){});
+  var n=noteGet(f), steps=noteSteps(f), out=flowHead("home",epName(f))+'<h2 class="q">Antworten vormerken</h2>';
+  if(!steps.length) return out+'<section class="card"><p class="hint">In dieser Folge hat niemand auf eine Frage gesetzt.</p></section>';
+  out+='<p class="hint">Tipp an, was schon passiert ist. Das siehst nur du, und du kannst es jederzeit ändern. Nach der Folge sind diese Antworten schon ausgewählt.</p>';
+  var tile=function(act,c,v,l,on){ return '<button class="tile'+(on?" on":"")+'" data-act="'+act+'" data-c="'+h(c)+'" data-v="'+h(v)+'" aria-pressed="'+!!on+'"><span class="tl-l">'+h(l)+'</span></button>'; };
+  steps.forEach(function(st){
+    if(st.k==="treu"){ var t=n.treu; out+='<section class="card"><h3>Wer ist heute weiter als Flirten gegangen?</h3><p class="hint">Kuscheln, Kuss oder mehr zählt.</p><div class="tiles many ask">'+treuPicks(f).map(personById).filter(Boolean).map(function(p){ return tile("note-treu","",p.id,p.name,t&&t.indexOf(p.id)>=0); }).join("")+'</div><div class="tiles ask">'+tile("note-none","","","Alle blieben treu",t&&!t.length)+'</div></section>'; return; }
+    var q=st.q, w=n.q[q.id]||[]; out+='<section class="card"><h3>'+h(q.title)+'</h3>'+(q.hint?'<p class="hint">'+h(q.hint)+'</p>':q.multi?'<p class="hint">Mehrere Antworten möglich</p>':"")+'<div class="tiles'+(q.opts.length>4?" many":"")+' ask">'+q.opts.map(function(o){ return tile("note-q",q.id,o.id,o.label,w.indexOf(o.id)>=0); }).join("")+'</div></section>';
+  });
+  return out+'<div class="actions"><button class="btn big primary" data-act="home">Fertig</button></div>';
+}
 
 /* ================= board: live bets + resolution ================= */
 
@@ -4464,6 +4500,7 @@ function render(){
     else if(ui.screen==="hud") html=viewHud();
     else if(ui.screen==="lots") html=viewLots();
     else if(ui.screen==="app") html=viewApp();
+    else if(ui.screen==="notes") html=viewNotes();
     else if(ui.screen==="admin") html=viewAdmin();
     else if(ui.screen==="slip") html=viewBetslip();
     else if(ui.screen==="board") html=viewBoard();
@@ -4544,7 +4581,7 @@ document.addEventListener("click",function(evt){
     case "r-jump": ui.rstep=+v||0; render(); goTop(); return;
     case "bz-ans": if(!isAdmin()||!e||e.status!=="review") return; (main.blitz||[]).forEach(function(x){ if(x.id===cid&&!blitzOpen(x)){ x.state="done"; x.win=[v]; } }); commitMain(); return;
     case "go-welcome": ui.screen="home"; ui.key=""; render(); return;
-    case "demo-go": demoStart(v); return;
+    case "demo-go": NOTES={}; demoStart(v); return;
     case "demo-end": demoEnd(); return;
     case "demo-resolve":
       if(!isDemo()||!isAdmin()||!e||e.status!=="review") return;
@@ -4671,7 +4708,7 @@ document.addEventListener("click",function(evt){
       if(!isAdmin()||!e||e.status!=="live") return;
       e.live.forEach(function(l){ if(l.state==="open") l.state="closed"; });
       (main.blitz||[]).forEach(function(x){ if(x.state==="done") return; x.state="closed"; x.until=Math.min(x.until||srvNow(),srvNow()); });
-      ui.screen="board"; epStatus(f,"review"); return;
+      noteApply(f); ui.screen="board"; epStatus(f,"review"); return;
     case "res-set":
       if(!isAdmin()||!e||e.status!=="review") return;
       var rq=epQuestions(f).filter(function(x){ return x.id===cid; })[0]; if(!rq) return;
@@ -4681,6 +4718,15 @@ document.addEventListener("click",function(evt){
       else rc=rc[0]===v?[]:[v];
       if(rc.length) e.res[cid]=rc; else delete e.res[cid];
       commitMain(); return;
+    case "note-q": case "note-treu": case "note-none":
+      if(!isAdmin()||!e||e.status!=="live") return;
+      var nt=noteGet(f);
+      if(act==="note-none") nt.treu=nt.treu&&!nt.treu.length?null:[];
+      else if(act==="note-treu"){ var nl=(nt.treu||[]).slice(), nx=nl.indexOf(v); if(nx>=0) nl.splice(nx,1); else nl.push(v); nt.treu=nl.length?nl:null; }
+      else { var nq=epQuestions(f).filter(function(x){ return x.id===cid; })[0]; if(!nq) return; var nw=(nt.q[cid]||[]).slice(), ni=nw.indexOf(v);
+        if(!nq.multi) nw=ni>=0?[]:[v]; else if(ni>=0) nw.splice(ni,1); else nw=v==="none"?["none"]:nw.filter(function(x){ return x!=="none"; }).concat([v]);
+        nt.q[cid]=nw; }
+      notePut(f); render(); return;
     case "untreu-tog":
       if(!isAdmin()||!e||e.status!=="review") return; var ut=e.tr.untreu.slice(), ui2=ut.indexOf(v); if(ui2>=0) ut.splice(ui2,1); else ut.push(v);
       e.tr.untreu=ut; e.tr.done=true; commitMain(); return;
