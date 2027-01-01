@@ -1790,7 +1790,7 @@ function betLedger(){
     if(!jq) r.roll+=carry;
     carry=r.roll;
   });
-  out.nextBank=carry;
+  out.nextBank=carry+(GL[nextToOpen()]||0); /* a game between two episodes fills the jackpot of the next one */
   C.bl=out; return out;
 }
 function betPts(pid,f){ var r=betLedger().ep[f]; return (r&&r.pay[pid])||0; }
@@ -1857,7 +1857,7 @@ function boxAsks(pid){ /* requests of a player that did not become a bet yet */
 }
 function blitzUsed(pid,f){ return (main.blitz||[]).filter(function(b){ return b.by===pid&&b.f===f; }).length; }
 function blitzTokens(){ var f=curEp(); return f?Math.max(0,main.rules.bets.bzn-blitzUsed(ME,f)-boxAsks(ME).length):0; }
-function canBlitz(){ if(!main||!ME) return false; if(isAdmin()) return main.phase==="season"; return !!openBox()&&blitzTokens()>0&&!boxAsks(ME).length; }
+function canBlitz(){ if(!main||!ME) return false; if(activeGame()) return false; if(isAdmin()) return main.phase==="season"; return !!openBox()&&blitzTokens()>0&&!boxAsks(ME).length; }
 function cleanAsk(a){
   if(!a||typeof a!=="object") return null; var seen={}, q=String(a.q||"").trim().slice(0,100);
   var opts=(Array.isArray(a.opts)?a.opts:[]).filter(function(o){ var id=o&&cleanId(o.id); if(!id||!o.label||seen[id]) return false; seen[id]=1; return true; }).slice(0,14).map(function(o){ return {id:cleanId(o.id),label:String(o.label).slice(0,40)}; });
@@ -1870,7 +1870,7 @@ function addBlitz(q,opts,dur,by,src){
 function serveBox(){ /* admin's phone: collect requests, keep one box open */
   if(!main||!isAdmin()||mainBusy()||net.mainFailed) return;
   var ch=servePhotos(); if(main.late&&(srvNow()-main.late>864e5||joined().length>=MAX_PLAYERS)){ delete main.late; ch=true; } /* closes by itself after a day */
-  var f=main.phase==="season"?curEp():null, e=f&&ep(f); if(!e||e.status!=="live"){ if(ch) commitQuiet(); return; }
+  var f=main.phase==="season"?curEp():null, e=f&&ep(f); if(!e||e.status!=="live"||activeGame()){ if(ch) commitQuiet(); return; } /* during a game nobody would see a new flash bet */
   players().forEach(function(pid){ if(pid===ME) return; boxAsks(pid).forEach(function(a){
     var ok=cleanAsk(a.ask); if(!ok||blitzUsed(pid,f)>=main.rules.bets.bzn) return;
     addBlitz(ok.q,ok.opts,ok.dur,pid,a.src); ch=true; }); });
@@ -2541,7 +2541,7 @@ function viewHome(){
   else {
     out+=slipCard();
     var urgent=(main.blitz||[]).some(function(b){ return blitzOpen(b)||(isAdmin()&&b.state!=="done"); }), bc=blitzCard();
-    out+=(urgent?bc:"")+seasonNow()+(f!=null?gameCard(f):"")+ticker(tickerItems(f))+(urgent?"":bc);
+    out+=(urgent?bc:"")+seasonNow()+gameCard(f)+spinCard(f)+ticker(tickerItems(f))+(urgent?"":bc);
     if(e&&e.status!=="open") out+=tafelCard(f);
     if(f==null&&lastDone()) out+=lastEpCard(lastDone());
     out+=rankingCard();
@@ -2635,9 +2635,9 @@ function seasonNow(){
     var has=function(pid){ return !!(E[pid]&&E[pid].bets[f]); }, done=players().filter(has), miss=players().filter(function(p){ return !has(p); }), mb=has(ME);
     var close=ui.confirm==="ep-live"?'<p class="hint"><b>Wetten schließen?</b> '+(miss.length?"Ohne Schein: "+names(miss,"du")+". ":"")+(main.slip==="ep1"&&slipState()==="open"?"Damit schließen auch die Langzeitwetten. "+(seasonDone().length<players().length?"Dort fehlt noch: "+names(players().filter(function(p){ return seasonDone().indexOf(p)<0; }),"du")+". ":""):"")+'Danach kann niemand mehr etwas ändern.</p><button class="btn big primary" data-act="ep-live-yes">Ja, Folge starten</button><button class="btn" data-act="cancel">Abbrechen</button>':'';
     return nowCard({ph:0,label:nm+", "+epDate(f)+(jp2?' · Jackpot '+tl(jp2):''),title:mb?"Dein Schein ist drin ✓":"Füll deinen Wettschein aus",
-      hint:(e.finale?"Heute kannst du bis zu <b>"+tl(main.rules.bets.ep)+"</b> setzen. ":"")+(mb?(miss.length?"Es fehlt noch: "+names(miss)+".":(adm?(canSpin(f)?"Alle haben abgegeben. Dreht zusammen das Rad, es wählt euer Minispiel.":"Alle haben abgegeben. Ihr könnt loslegen."):"Alle haben abgegeben. Gleich geht es los.")):"Das geht, bis die Folge startet."),
+      hint:(e.finale?"Heute kannst du bis zu <b>"+tl(main.rules.bets.ep)+"</b> setzen. ":"")+(mb?(miss.length?"Es fehlt noch: "+names(miss)+".":(adm?(firstSpin(f)?"Alle haben abgegeben. Dreht zusammen das Rad, es wählt euer Minispiel.":"Alle haben abgegeben. Ihr könnt loslegen."):"Alle haben abgegeben. Gleich geht es los.")):"Das geht, bis die Folge startet."),
       mid:doneChips(done),
-      btns:close||((mb?(adm?(canSpin(f)?abtn("gm-spin","Rad der Versuchung drehen",miss.length?"":"big primary"):"")+abtn("ep-live","Folge starten",miss.length||canSpin(f)?"":"big primary"):"")+abtn("go-slip","Wettschein ändern",""):abtn("go-slip","Wettschein ausfüllen","big primary")+(adm?abtn("ep-live","Folge starten …",""):"")))});
+      btns:close||((mb?(adm?(firstSpin(f)?abtn("gm-spin","Rad der Versuchung drehen",miss.length?"":"big primary"):"")+abtn("ep-live","Folge starten",miss.length||firstSpin(f)?"":"big primary"):"")+abtn("go-slip","Wettschein ändern",""):abtn("go-slip","Wettschein ausfüllen","big primary")+(adm?abtn("ep-live","Folge starten …",""):"")))});
   }
   if(e.status==="live") return nowCard({ph:1,label:nm,title:adm?"Schaut die Folge":"Lehn dich zurück",hint:adm?"Bahnt sich etwas an? Dann schick eine Blitzwette raus. Was schon feststeht, kannst du vormerken.":"Blitzwetten springen von selbst auf, also lass die Seite offen."+(main.rules.bets.bzn?" Bahnt sich etwas an? Dann schick selbst eine raus.":""),
     btns:(adm||canBlitz()?abtn("bz-form",BOLT+"Blitzwette rausschicken","big primary"):"")+(adm?(noteSteps(f).length?abtn("go","Antworten vormerken ("+noteDone(f)+" von "+noteSteps(f).length+")","","notes"):"")+abtn("b-live-done","Folge ist vorbei",""):tokenLine())});
@@ -2651,7 +2651,19 @@ function tokenLine(){
   if(t&&!openBox()) return '<p class="hint tok">Gleich kannst du selbst eine rausschicken. Dafür muss der Admin die App offen haben.</p>';
   return '<p class="hint tok">'+(t?"Du hast noch "+t+" von "+main.rules.bets.bzn+" für diese Folge.":"Deine "+main.rules.bets.bzn+" Blitzwetten für diese Folge sind raus.")+'</p>';
 }
-function canSpin(f){ var e=ep(f); return !!e&&e.status==="open"&&players().length>1&&!gameFor(f); }
+/* which jackpot gets what nobody wins: the open episode, otherwise the next one (in the finale there is no next one) */
+function spinEp(){ var f=curEp(), e=f!=null&&ep(f); if(!e) return nextToOpen(); return e.status==="open"||e.finale?f:f+1; }
+function canSpin(){
+  var f=curEp(), e=f!=null&&ep(f); if(!main||main.phase!=="season"||players().length<2||activeGame()||(main.blitz||[]).some(blitzOpen)) return false;
+  return !(e&&e.finale&&e.status==="review")&&(main.games||[]).every(function(g){ return g.id<98; });
+}
+/* the first one of an episode belongs to the steps before it starts */
+function firstSpin(f){ var e=ep(f); return !!e&&e.status==="open"&&canSpin()&&!gameFor(f); }
+function spinCard(f){
+  if(!isAdmin()||main.phase!=="season"||activeGame()) return ""; var e=f!=null&&ep(f), bz=(main.blitz||[]).some(blitzOpen);
+  if(!canSpin()&&!bz||(f!=null&&firstSpin(f)&&E[ME]&&E[ME].bets[f]&&ui.confirm!=="ep-live")) return "";
+  return '<section class="card gmc"><div class="mk-h"><h3>🎡 Rad der Versuchung</h3>'+(bz?'':'<button class="btn sm" data-act="gm-spin">Rad drehen</button>')+'</div><p class="hint">'+(bz?"Geht wieder, sobald die Blitzwette geschlossen ist.":e&&e.status==="live"?"Das Spiel öffnet sich sofort auf allen Handys. Drückt beim Fernseher vorher auf Pause.":"Das Spiel öffnet sich sofort auf allen Handys.")+'</p></section>';
+}
 function finNext(n){ return ui.finNext!=null?ui.finNext:n===FINALE_EP; }
 function adminEpCard(f){
   var e=ep(f), pots=(net.pots&&net.pots.bet)||{};
@@ -2954,7 +2966,7 @@ function viewRules(){
       row("Jackpot","Liegt niemand richtig, wandert der Pott in die nächste Folge.")+
       (main.rules.treuOn?row("Treue-Tipp","Gratis. Richtig getippt bringt "+tl(BT.treu)+". Nicht zweimal hintereinander dieselbe Person."):"")+
       row("⚡ Blitzwette",(BT.bzn?"Während der Folge kann jede*r "+(BT.bzn>1?"bis zu "+BT.bzn:"eine")+" rausschicken.":"Schickt der Admin raus.")+" Ihr habt nur kurz Zeit und setzt bis zu "+tl(BT.blitz)+". Liegt niemand richtig, gibt es den Einsatz zurück.")+
-      row("🎡 Minispiel","Vor der Folge dreht der Admin das Rad. Es wählt eins von drei Spielen, und alle spielen gleichzeitig. Mitmachen kostet "+tl(BT.game)+" und ist freiwillig. Was niemand gewinnt, geht in den Jackpot der Folge.")+
+      row("🎡 Minispiel","Der Admin kann jederzeit das Rad drehen. Es wählt eins von drei Spielen, und alle spielen gleichzeitig. Mitmachen kostet "+tl(BT.game)+" und ist freiwillig. Was niemand gewinnt, geht in den nächsten Jackpot.")+
       row("🎟️ Rubbellos","Verteilt der Admin, wann er will. Drei gleiche Beträge gewinnen bis zu "+tl(LOTP[0][0])+", etwa jedes dritte Los ist eine Niete. Das Geld kommt von der Bank.")+
       row("Langzeitwetten",(main.slip==="ep1"?"Nach der ersten Folge":"Vor dem Saisonstart")+", bis zu "+tl(BT.season)+". Ausgezahlt wird nach dem Finale.")+
       row("Finale","Hier kannst du bis zu "+tl(Math.max(BT.fin,BT.epn))+" setzen.")+
@@ -3942,7 +3954,7 @@ function scRes(g){
   var ord=pids.slice().sort(function(a,b){ return (r.pay[b]||0)-(r.pay[a]||0)||(r.val[b]||0)-(r.val[a]||0); }), win=ord.filter(function(p){ return r.pay[p]>0; }), tie=win.length>1&&r.val[win[0]]===r.val[win[1]];
   var neu=g.type==="koko"&&!r.old, stat=function(p){ var w=gRow(p,2); if(g.type==="koko"&&!neu) return r.val[p]!=null?gcs(r.val[p]):"getroffen"; if(g.type==="lauf") return w&&+w.tm?secs(+w.tm)+" s":(w&&w.st?w.st+" Schritte":"nicht gelaufen"); return (r.val[p]||0)+" Punkte"; };
   var head=!inn?(win.length?gName(win[0])+" gewinnt":"Niemand gewinnt"):(got?"Du bekommst "+tl(got):"Deine "+tl(g.stake)+" sind weg"), sub;
-  if(r.lost) sub="Niemand hat es geschafft. "+tl(r.lost)+" gehen in den Jackpot dieser Folge."; else if(neu) sub=win[0]===me?"Du hast die besten Nerven.":gName(win[0])+" hat die besten Nerven."; else if(g.type==="koko") sub=Object.keys(r.val).length<pids.length?"Der Affe warf nach "+gcs(r.crash)+".":"Alle waren schneller als der Affe."; else sub=tie?(win.indexOf(me)>=0?"Gleichstand! Ihr teilt euch den Pott.":"Gleichstand! "+gList(win)+" teilen sich den Pott."):(win[0]===me?(g.type==="lauf"?"Du warst am schnellsten.":"Du hast am besten geworfen."):gName(win[0])+(g.type==="lauf"?" war am schnellsten.":" hat am besten geworfen."));
+  if(r.lost) sub="Niemand hat es geschafft. "+tl(r.lost)+" gehen in den Jackpot."; else if(neu) sub=win[0]===me?"Du hast die besten Nerven.":gName(win[0])+" hat die besten Nerven."; else if(g.type==="koko") sub=Object.keys(r.val).length<pids.length?"Der Affe warf nach "+gcs(r.crash)+".":"Alle waren schneller als der Affe."; else sub=tie?(win.indexOf(me)>=0?"Gleichstand! Ihr teilt euch den Pott.":"Gleichstand! "+gList(win)+" teilen sich den Pott."):(win[0]===me?(g.type==="lauf"?"Du warst am schnellsten.":"Du hast am besten geworfen."):gName(win[0])+(g.type==="lauf"?" war am schnellsten.":" hat am besten geworfen."));
   /* a little story from the numbers, and records */
   var fun="", rowsF=pids.map(function(p){ return {p:p,w:gRow(p,2)||{}}; }), most=function(k,min){ var b=null; rowsF.forEach(function(x){ var v=+x.w[k]||0; if(v>=min&&(!b||v>b.v)) b={p:x.p,v:v}; }); return b; }, wer=function(p){ return p===me?"Du":gName(p); };
   if(g.type==="ring"){ var ms1=most("m",3); if(ms1) fun="Längste Serie: "+(ms1.p===me?"du":gName(ms1.p))+" mit "+ms1.v+" Treffern in Folge."; }
@@ -4014,7 +4026,7 @@ function dBotGame(db,now){
 }
 /* ---------- cards ---------- */
 function gameCard(f){
-  var g=((main.games)||[]).filter(function(x){ return x.f===f&&x.state!=="off"; }).slice(-1)[0]; if(!g) return "";
+  var g=((main.games)||[]).filter(function(x){ return x.state!=="off"; }).slice(-1)[0]; if(!g||(g.state==="done"&&g.f<(f!=null?f:nextToOpen()))) return "";
   if(g.state!=="done"||!gameLedger().q[g.id]) return '<section class="card gmc"><div class="mk-h"><h3>'+(srvNow()<g.at+SPIN?"🎡 Rad der Versuchung":GT[g.type].e+" "+GT[g.type].n)+'</h3><button class="btn sm primary" data-act="gm-open">'+(g.state==="wheel"?"Mitmachen":"Zuschauen")+'</button></div></section>';
   var r=gameLedger().q[g.id]; return '<section class="card gmc"><div class="mk-t"><h3>'+GT[g.type].e+" "+GT[g.type].n+'</h3><small>'+(r.lost?tl(r.lost)+" gingen in den Jackpot.":"Der Pott ist verteilt.")+'</small></div><div class="tf-c">'+r.pids.slice().sort(function(a,b){ return gameNet(b,g)-gameNet(a,g); }).map(function(p){ return '<span class="chip-pc bet '+pcls(p)+(p===ME?" me":"")+'">'+avs(p)+pname(p)+' <b>'+sgn(gameNet(p,g))+'</b></span>'; }).join("")+'</div></section>';
 }
@@ -4595,7 +4607,7 @@ document.addEventListener("click",function(evt){
     case "cancel": ui.confirm=null; render(); return;
     case "go-create": ui.screen="create"; ui.key=""; render(); return;
     case "show-next": showNext(); return;
-    case "gm-spin": if(!isAdmin()||!f||!canSpin(f)) return; if(newGame(f)){ var ng=activeGame(); commitMain(); goTop(); openGame(ng.id); } return;
+    case "gm-spin": if(!isAdmin()||!canSpin()) return; if(newGame(spinEp())){ var ng=activeGame(); commitMain(); goTop(); openGame(ng.id); } return;
     case "gm-open": ui.gSkip=null; var og=activeGame(); if(og) openGame(og.id); return;
     case "gm-close": leaveGame(); return;
     case "gm-demo": openDemo(v); return;
